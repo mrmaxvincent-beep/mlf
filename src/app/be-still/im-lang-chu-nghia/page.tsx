@@ -295,7 +295,7 @@ export default function ImLangChuNghiaPage() {
         <Reveal style={{ border: "1px solid var(--color-mist)", padding: "1.6rem 1.8rem" }}>
           <span style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: "0.64rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", marginBottom: "0.7rem" }}>ưu tiên cho học viên</span>
           <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.92rem", lineHeight: 1.8, color: "var(--color-ink)", margin: 0 }}>
-            Học viên lớp sẽ được ưu tiên tham gia ban biên tập tạp chí <Link href={routes.journal} style={{ color: "var(--color-cham-dem)" }}>mlf journal</Link>, ấn bản phát hành mỗi dịp Tết.
+            Học viên lớp sẽ được ưu tiên mời tham gia ban biên tập tạp chí <Link href={routes.journal} style={{ color: "var(--color-cham-dem)", textDecoration: "underline", textUnderlineOffset: "3px" }}>mlf journal</Link>, ấn bản phát hành mỗi dịp Tết.
           </p>
         </Reveal>
       </div>

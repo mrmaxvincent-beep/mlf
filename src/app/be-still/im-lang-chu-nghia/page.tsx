@@ -291,6 +291,14 @@ export default function ImLangChuNghiaPage() {
         <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.95rem", color: "var(--color-ink)", marginBottom: "0.4rem" }}>Lớp học giới hạn cho 10 người</span>
         <span style={{ display: "block", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.5rem", color: "var(--color-cham-dem)" }}>Học phí: 08 triệu đồng</span>
       </div>
+      <div className="wrap" style={{ marginBottom: "3rem" }}>
+        <Reveal style={{ border: "1px solid var(--color-mist)", padding: "1.6rem 1.8rem" }}>
+          <span style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: "0.64rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", marginBottom: "0.7rem" }}>ưu tiên cho học viên</span>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.92rem", lineHeight: 1.8, color: "var(--color-ink)", margin: 0 }}>
+            Học viên lớp sẽ được ưu tiên tham gia ban biên tập tạp chí <Link href={routes.journal} style={{ color: "var(--color-cham-dem)" }}>mlf journal</Link>, ấn bản phát hành mỗi dịp Tết.
+          </p>
+        </Reveal>
+      </div>
 
       <div className="wrap" style={{ marginBottom: "1.2rem" }}>
         <span className="sec-title">lịch các khóa</span>

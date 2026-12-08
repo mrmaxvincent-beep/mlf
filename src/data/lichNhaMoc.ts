@@ -97,8 +97,9 @@ export const events: CalEvent[] = [
   { program: "nhat-hien", title: "hoàn ngươn", start: "2027-12-01", end: "2028-02-29" },
 
   // lớp học viết im lặng chữ nghĩa 2027
-  { program: "be-still", title: "lớp học viết khóa 4", note: "online", start: "2027-06-05", end: "2027-07-05", href: routes.imLangChuNghia },
-  { program: "be-still", title: "lớp học viết khóa 5", note: "online", start: "2027-10-02", end: "2027-11-02", href: routes.imLangChuNghia },
+  { program: "be-still", title: "lớp học viết khóa 4", note: "online", start: "2027-03-06", end: "2027-04-06", href: routes.imLangChuNghia },
+  { program: "be-still", title: "lớp học viết khóa 5", note: "online", start: "2027-06-05", end: "2027-07-05", href: routes.imLangChuNghia },
+  { program: "be-still", title: "lớp học viết khóa 6", note: "online", start: "2027-10-02", end: "2027-11-02", href: routes.imLangChuNghia },
 
   // hàm-dưỡng 2027: mới biết tháng, ngày cụ thể cập nhật sau
   { program: "ham-duong", title: "retreat mùa xuân", note: "ngày cụ thể sẽ cập nhật", month: "2027-03" },

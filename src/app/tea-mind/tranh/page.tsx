@@ -93,7 +93,7 @@ export default function TeaMindTranhPage() {
       </div>
       <div className="wrap" style={{ marginBottom: "1.6rem" }}>
         <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.95rem", lineHeight: 1.9, color: "var(--color-stone)", maxWidth: "56ch", margin: 0 }}>
-          một bạn trẻ đang làm nghiên cứu ở Singapore nhờ Vũ vẽ hai bức tranh tặng hai cô giáo, nhân dịp trở về Việt Nam và gần đến Giáng sinh. Bạn mới làm việc cùng hai cô khoảng sáu tháng, nhưng nhớ về hai cô bằng những điều rất nhỏ: một cuộc điện thoại hỏi thăm, những buổi sửa bài đến khuya, một nụ cười khi học trò mắc lỗi, thói quen quên đọc email sau giờ làm.
+          một bạn trẻ đang là nghiên cứu sinh ở Singapore nhờ Vũ vẽ hai bức tranh tặng hai cô giáo, nhân dịp trở về Việt Nam và gần đến Giáng sinh. Bạn mới làm việc cùng hai cô khoảng sáu tháng, nhưng nhớ về hai cô bằng những điều rất nhỏ: một cuộc điện thoại hỏi thăm, những buổi sửa bài đến khuya, một nụ cười khi học trò mắc lỗi, thói quen quên đọc email sau giờ làm.
         </p>
       </div>
 

@@ -314,19 +314,92 @@ export function VignetteRiver() {
   );
 }
 
-/** ngày 02 · bồi đắp: đồng bằng nhiều dải ruộng, mương nước mảnh, nhà và người làm đồng. */
+/** nhà nhìn từ trên xuống: mái nâu, vách trắng lộ một cạnh, cửa nhỏ màu vàng. */
+function TopHouse({ x, y, s = 1, rot = 0 }: { x: number; y: number; s?: number; rot?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} strokeLinejoin="round">
+      <rect x={-15} y={-9} width={30} height={19} fill={C.white} />
+      <rect x={-15} y={-9} width={30} height={13} fill={C.roof} />
+      <path d="M-15 -2.5 L15 -2.5" stroke="#8d6a54" strokeWidth={1.2} />
+      <rect x={-2} y={5} width={3.6} height={5} fill={C.lemon} />
+    </g>
+  );
+}
+
+/** cây nhìn từ trên xuống: tán tròn có vòng đồng tâm và vài quả. */
+function TopTree({ x, y, s = 1, fill = C.leaf4 }: { x: number; y: number; s?: number; fill?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <circle r={13} fill={fill} stroke={C.white} strokeWidth={2.4} />
+      <circle r={8.5} fill="none" stroke={C.leaf2} strokeWidth={1.1} opacity={0.8} />
+      {[[-5, -4], [4, -6], [6, 3], [-3, 6], [0, 0]].map(([dx, dy]) => (
+        <circle key={`${dx}${dy}`} cx={dx} cy={dy} r={1.5} fill={C.silt} />
+      ))}
+    </g>
+  );
+}
+
+/** chùa nhìn từ trên xuống: các tầng mái vuông thu nhỏ dần, xoay nhẹ, đặt trên sân trắng. */
+function TopPagoda({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} strokeLinejoin="round">
+      <rect x={-26} y={-26} width={52} height={52} fill={C.roof} stroke={C.white} strokeWidth={2} />
+      <rect x={-19} y={-19} width={38} height={38} fill="#8d6a54" stroke={C.white} strokeWidth={1.4} />
+      <rect x={-12} y={-12} width={24} height={24} fill={C.roof} stroke={C.white} strokeWidth={1.2} />
+      <rect x={-5} y={-5} width={10} height={10} fill={C.white} />
+      <path d="M-26 -26 L26 26 M26 -26 L-26 26" stroke="#8d6a54" strokeWidth={0.9} opacity={0.7} />
+    </g>
+  );
+}
+
+/** ngày 02 · bồi đắp: nhìn từ trên xuống, đồng bằng ghép từ những thửa ruộng có nét gạch, đường làng trắng, nhà, chùa giữa sân cây, một dòng sông uốn ngang và ao nước. */
 export function VignettePlain() {
-  const d = "M-30 156 C90 140 180 168 300 152 S500 138 640 158";
+  const river = "M-20 114 C90 98 170 142 292 124 S486 86 620 106";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <Strata y0={70} step={11} n={14} amp={5} seed={13} colors={[C.leaf1, C.lemon, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2]} />
-      <Stream d={d} w={14} />
-      <House x={150} y={ridgeY(4, 150, 70, 11, 5, 13) + 2} s={0.9} />
-      <House x={430} y={ridgeY(3, 430, 70, 11, 5, 13) + 2} s={1} />
-      <House x={540} y={ridgeY(11, 540, 70, 11, 5, 13) + 3} s={0.85} />
-      <Figure x={260} y={ridgeY(5, 260, 70, 11, 5, 13) + 3} s={0.75} />
-      <Figure x={360} y={ridgeY(9, 360, 70, 11, 5, 13) + 3} s={0.8} flip />
-      <Palm x={86} y={ridgeY(6, 86, 70, 11, 5, 13) + 4} s={0.7} />
+      <g filter="url(#ps-wobble-s)">
+        <rect x={-20} y={-20} width={650} height={260} fill={C.white} />
+        {/* hàng trên */}
+        <Patch d="M-10 -10 L120 -10 L112 66 L-10 74Z" fill={C.leaf3} />
+        <Patch d="M120 -10 L230 -10 L244 60 L112 66Z" fill={C.leaf2} />
+        <Patch d="M230 -10 L340 -10 L350 50 L244 60Z" fill={C.leaf4} />
+        <Patch d="M340 -10 L470 -10 L462 62 L350 50Z" fill={C.leaf2} />
+        <Patch d="M470 -10 L610 -10 L610 72 L462 62Z" fill={C.leaf3} />
+        {/* hàng giữa */}
+        <Patch d="M-10 74 L112 66 L130 130 L-10 138Z" fill={C.leaf2} />
+        <Patch d="M112 66 L244 60 L262 126 L130 130Z" fill={C.leaf3} />
+        <Patch d="M244 60 L350 50 L372 120 L262 126Z" fill={C.leaf1} />
+        <Patch d="M350 50 L462 62 L480 118 L372 120Z" fill={C.leaf4} />
+        <Patch d="M462 62 L610 72 L610 132 L480 118Z" fill={C.leaf2} />
+        {/* hàng dưới */}
+        <Patch d="M-10 138 L130 130 L150 230 L-10 230Z" fill={C.leaf3} />
+        <Patch d="M130 130 L262 126 L280 230 L150 230Z" fill={C.leaf2} />
+        <Patch d="M262 126 L372 120 L396 230 L280 230Z" fill={C.leaf4} />
+        <Patch d="M372 120 L480 118 L500 230 L396 230Z" fill={C.leaf3} />
+        <Patch d="M480 118 L610 132 L610 230 L500 230Z" fill={C.leaf1} />
+        {/* hạt trắng li ti như tranh in */}
+        <path d="M-10 74 L112 66 L130 130 L-10 138Z M372 120 L480 118 L500 230 L396 230Z M150 230 L280 230 L262 126 L130 130Z" fill="url(#ps-fleck)" opacity={0.55} />
+        {/* ao nước */}
+        <path d="M512 160 C528 146 574 148 592 160 C608 172 596 200 560 204 C528 208 500 190 512 160Z" fill={C.river} stroke={C.white} strokeWidth={4} />
+        <path d="M512 160 C528 146 574 148 592 160 C608 172 596 200 560 204 C528 208 500 190 512 160Z" fill="url(#ps-fleck)" opacity={0.8} />
+        {/* sân trắng quanh chùa */}
+        <ellipse cx={300} cy={92} rx={64} ry={46} fill={C.white} />
+      </g>
+      <Stream d={river} w={16} />
+      {/* chùa giữa vòng cây */}
+      <TopPagoda x={300} y={90} s={0.78} />
+      <TopTree x={252} y={70} s={0.8} />
+      <TopTree x={256} y={112} s={0.7} fill={C.leaf5} />
+      <TopTree x={346} y={68} s={0.75} fill={C.leaf5} />
+      <TopTree x={350} y={110} s={0.85} />
+      <TopTree x={300} y={44} s={0.7} />
+      {/* nhà dọc theo đường làng */}
+      <TopHouse x={58} y={36} s={1} rot={-4} />
+      <TopHouse x={176} y={32} s={0.85} rot={3} />
+      <TopHouse x={540} y={34} s={1} rot={4} />
+      <TopHouse x={80} y={176} s={0.95} rot={-3} />
+      <TopHouse x={214} y={176} s={0.85} rot={2} />
+      <TopHouse x={440} y={172} s={0.9} rot={-2} />
       <Grain w={600} h={220} />
     </svg>
   );

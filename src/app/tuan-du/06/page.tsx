@@ -66,7 +66,7 @@ export default function TuanDu06Page() {
       </div>
 
       {/* ============ THÂN TRANG: dòng sông chạy dọc lề trái ============ */}
-      <div style={{ position: "relative" }}>
+      <div style={{ position: "relative", overflowX: "clip" }}>
         <RiverLine />
 
         {/* lời ngỏ */}

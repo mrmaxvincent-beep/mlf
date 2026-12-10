@@ -4237,7 +4237,7 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 .td6-col {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 0 1.5rem 0 6.2rem;
+  padding: 0 1.5rem 0 7rem;
   position: relative;
 }
 .td6-dot {
@@ -4252,7 +4252,7 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
   box-sizing: border-box;
 }
 @media (max-width: 760px) {
-  .td6-col { padding-left: 4.9rem; }
+  .td6-col { padding-left: 5.4rem; }
   .td6-dot { left: calc(-1.5rem - 5px); }
 }
 .td6-flow { animation: td6-drift 16s linear infinite; }

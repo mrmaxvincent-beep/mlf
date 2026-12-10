@@ -70,7 +70,7 @@ export function RiverLine() {
       ref={svgRef}
       aria-hidden="true"
       preserveAspectRatio="none"
-      style={{ position: "absolute", left: "calc(max(0px, (100% - 46rem) / 2) + 0.35rem)", top: 0, width: W, height: "100%", pointerEvents: "none", overflow: "visible", zIndex: 1 }}
+      style={{ position: "absolute", left: "calc(max(0px, (100% - 46rem) / 2) - 1.1rem)", top: 0, width: W, height: "100%", pointerEvents: "none", overflow: "visible", zIndex: 1 }}
     >
       <path data-r fill="none" stroke="#bcd6c6" strokeWidth={22} strokeLinecap="round" opacity={0.6} />
       <path data-r data-main fill="none" stroke="#bfe0e8" strokeWidth={14} strokeLinecap="round" />

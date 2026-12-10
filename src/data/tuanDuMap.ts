@@ -25,8 +25,9 @@ export const trips: MapTrip[] = [
   { num: "04", status: "done", stops: ["suoi-rao"] },
   { num: "05", status: "upcoming", stops: ["chua-huong", "van-long", "chau-son", "bac-trach", "chua-keo", "ngoa-van", "thanh-mai", "phu-lang"] },
   { num: "06", status: "planned", stops: ["that-son"] },
-  { num: "07", status: "planned", stops: ["an-do", "nepal"] },
-  { num: "08", status: "planned", stops: ["himalaya"] },
+  { num: "07", status: "planned", stops: ["ba-be", "cao-bang"] },
+  { num: "08", status: "planned", stops: ["an-do", "nepal"] },
+  { num: "09", status: "planned", stops: ["himalaya"] },
 ];
 
 export const regions: MapRegion[] = [
@@ -34,6 +35,7 @@ export const regions: MapRegion[] = [
   { id: "hoi-an", name: "Hội An", bounds: [[108.24, 15.83], [108.42, 15.93]], anchor: [110.4, 13.4], compactAnchor: [110.6, 14.2] },
   { id: "hue", name: "Huế", bounds: [[107.49, 16.34], [107.64, 16.53]], anchor: [109.5, 18.6] },
   { id: "nam-bo", name: "Nam Bộ", bounds: [[104.6, 9.9], [107.6, 11.3]], anchor: [108.9, 9.3] },
+  { id: "ba-be-cao-bang", name: "Ba Bể · Cao Bằng", bounds: [[105.5, 22.35], [106.8, 22.95]], anchor: [108.7, 23.1] },
   { id: "an-do-nepal", name: "Ấn Độ · Nepal", bounds: [[82.2, 24.0], [86.4, 29.2]], anchor: [88.4, 31.0] },
 ];
 
@@ -91,6 +93,9 @@ export const landmarks: Landmark[] = [
   { id: "phu-lang", name: "làng gốm Phù Lãng", area: "Bắc Ninh", pos: [106.275, 21.165], region: "bac-bo" },
 
   { id: "that-son", name: "Thất Sơn", area: "An Giang", pos: [104.99, 10.51], region: "nam-bo" },
+
+  { id: "ba-be", name: "hồ Ba Bể", area: "Bắc Kạn", pos: [105.62, 22.42], region: "ba-be-cao-bang" },
+  { id: "cao-bang", name: "Cao Bằng", area: "Cao Bằng", pos: [106.26, 22.67], region: "ba-be-cao-bang" },
 
   { id: "an-do", name: "Ấn Độ", area: "Ấn Độ", pos: [84.99, 24.7], region: "an-do-nepal" },
   { id: "nepal", name: "Nepal", area: "Nepal", pos: [83.28, 27.47], region: "an-do-nepal" },

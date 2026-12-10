@@ -70,7 +70,7 @@ export const days: Day[] = [
       ["22:00", "ngủ"],
     ],
     photos: [
-      { src: "/assets/chonoi.webp", alt: "xuồng bán hàng trên sông nhìn từ cao", caption: "chợ nổi, bán hàng trên xuồng" },
+      { src: "/assets/chonoi.webp", alt: "xuồng bán hàng trên sông nhìn từ cao", caption: "chợ nổi, bán hàng trên xuồng", focus: "50% 45%" },
       { src: "/assets/chonoilongxuyen.webp", alt: "chợ nổi Long Xuyên lúc bình minh", caption: "chợ nổi Long Xuyên" },
       { src: "/assets/langdetchauphong.webp", alt: "hai cô gái Chăm bên khung dệt Châu Phong", caption: "làng dệt Châu Phong" },
     ],
@@ -117,6 +117,7 @@ export const days: Day[] = [
       ["13:00", "về TP.HCM, dự kiến tới nơi khoảng 18:30 đến 20:00"],
     ],
     photos: [
+      { src: "/assets/congtroitriton.webp", alt: "cổng chùa Khmer ba tháp, xe máy chạy qua giữa đồng", caption: "cổng trời Tri Tôn", focus: "50% 62%" },
       { src: "/assets/chuatapa.webp", alt: "chùa Khmer vàng trên đồi dưới chân núi Tà Pạ", caption: "chùa Tà Pạ" },
       { src: "/assets/nuisap.webp", alt: "con kênh uốn giữa cánh đồng lúa nhìn từ trên cao", caption: "cánh đồng nhìn từ núi Sập" },
     ],

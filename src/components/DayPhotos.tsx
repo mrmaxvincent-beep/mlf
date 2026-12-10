@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type DayPhoto = { src?: string; alt: string; caption?: string };
+export type DayPhoto = { src?: string; alt: string; caption?: string; /** vùng giữ lại khi cắt theo khung ngang, ví dụ "50% 70%" */ focus?: string };
 
 const INTERVAL = 4500;
 /** Điểm dừng dự kiến của một cú vuốt: v (px/s) trượt dần theo tỉ lệ giảm tốc 0.998, như cuộn của hệ thống. */
@@ -134,7 +134,7 @@ export function DayPhotos({ photos, ratio = "3 / 2" }: { photos: DayPhoto[]; rat
           {photos.map((p, k) => (
             <div key={p.src ?? p.alt} aria-hidden={k !== i} style={{ position: "relative", flex: "0 0 100%", height: "100%" }}>
               {p.src ? (
-                <Image src={p.src} alt={p.alt} fill draggable={false} sizes="(max-width: 760px) 100vw, 40rem" style={{ objectFit: "cover" }} />
+                <Image src={p.src} alt={p.alt} fill draggable={false} sizes="(max-width: 760px) 100vw, 40rem" style={{ objectFit: "cover", objectPosition: p.focus ?? "50% 50%" }} />
               ) : (
                 <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem", textAlign: "center", border: "1px dashed var(--color-stone)", fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", background: "repeating-linear-gradient(135deg, transparent 0 14px, rgba(0,0,0,0.025) 14px 15px)" }}>
                   ảnh · {p.alt}

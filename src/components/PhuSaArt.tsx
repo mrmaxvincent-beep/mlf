@@ -264,6 +264,10 @@ export function HeroScene() {
 /* Bốn tranh nhỏ cho bốn khúc sông                                      */
 /* ------------------------------------------------------------------ */
 const vb = "0 0 600 220";
+/** cover: tranh phủ kín khung cha (làm nền), cắt hai bên thay vì co lại. */
+export type VignetteProps = { cover?: boolean };
+const coverStyle = { display: "block", position: "absolute", inset: 0, width: "100%", height: "100%" } as const;
+const svgProps = (cover?: boolean) => (cover ? ({ style: coverStyle, preserveAspectRatio: "xMidYMid slice" } as const) : ({ style: vignetteStyle } as const));
 const vignetteStyle = { display: "block", width: "100%", height: "auto", borderRadius: 6, background: C.paper } as const;
 
 /** hệ dải ruộng của tranh nhỏ: nhiều lớp xếp từ xa tới gần, ngăn nhau bằng khe trắng như ở hero. */
@@ -291,11 +295,11 @@ function Stream({ d, w, flow = true }: { d: string; w: number; flow?: boolean })
 }
 
 /** ngày 01 · theo dòng: sông Hậu rộng chảy ngang giữa hai miền ruộng; giữa sông là cù lao, một ốc đảo xanh có nước ôm quanh. */
-export function VignetteRiver() {
+export function VignetteRiver({ cover }: VignetteProps) {
   const d = "M-30 146 C110 118 200 176 330 148 S520 120 640 150";
   const isle = "M284 150 C288 139 316 136 336 138 C358 139 376 143 378 150 C375 159 356 163 332 163 C310 163 288 160 284 150Z";
   return (
-    <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
+    <svg viewBox={vb} aria-hidden="true" {...svgProps(cover)}>
       <circle cx={470} cy={42} r={22} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
       <Strata y0={78} step={10} n={14} amp={6} seed={7} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1]} />
       <Stream d={d} w={64} />
@@ -353,10 +357,10 @@ function TopPagoda({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 /** ngày 02 · bồi đắp: nhìn từ trên xuống, đồng bằng ghép từ những thửa ruộng có nét gạch, đường làng trắng, nhà, chùa giữa sân cây, một dòng sông uốn ngang và ao nước. */
-export function VignettePlain() {
+export function VignettePlain({ cover }: VignetteProps) {
   const river = "M-20 114 C90 98 170 142 292 124 S486 86 620 106";
   return (
-    <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
+    <svg viewBox={vb} aria-hidden="true" {...svgProps(cover)}>
       <g filter="url(#ps-wobble-s)">
         <rect x={-20} y={-20} width={650} height={260} fill={C.white} />
         {/* hàng trên */}
@@ -428,12 +432,12 @@ function Melaleuca({ x, base, h, r, fill = C.leaf5, reflect = true }: { x: numbe
 }
 
 /** ngày 03 · lắng đọng: rừng tràm ngập nước, thân cây đứng dày trong nước xanh thẫm, bóng đổ dưới mặt nước, vài mảng bèo nhỏ và chiếc xuồng ba lá len giữa các gốc tràm. */
-export function VignetteForest() {
+export function VignetteForest({ cover }: VignetteProps) {
   const xsFar = [14, 52, 96, 140, 186, 232, 280, 330, 380, 426, 470, 514, 556, 592];
   const xsMid = [30, 88, 150, 214, 262, 346, 404, 462, 526, 580];
   const bem: [number, number, number][] = [[70, 150, 22], [180, 176, 16], [250, 138, 14], [420, 160, 20], [480, 190, 14], [540, 142, 16]];
   return (
-    <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
+    <svg viewBox={vb} aria-hidden="true" {...svgProps(cover)}>
       {/* sương mờ và khối tán rừng dày phía xa */}
       <rect width={600} height={112} fill={C.mist} />
       <g filter="url(#ps-wobble-s)">
@@ -500,10 +504,10 @@ const palmRows: [number, number, number[]][] = [
 ];
 
 /** ngày 04 · hoà điệu: núi nét mảnh, nắng sớm, dải ruộng chân núi, thốt nốt và người đi giữa đồng. */
-export function VignetteMountain() {
+export function VignetteMountain({ cover }: VignetteProps) {
   const d = "M-30 208 C100 194 200 216 320 204 S520 194 640 210";
   return (
-    <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
+    <svg viewBox={vb} aria-hidden="true" {...svgProps(cover)}>
       <circle cx={474} cy={62} r={26} fill={C.silt} opacity={0.55} filter="url(#ps-wobble-s)" />
       <g filter="url(#ps-wobble-s)">
         <Mountain cx={190} base={116} w={210} h={100} n={7} />

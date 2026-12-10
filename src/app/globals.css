@@ -4289,3 +4289,43 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 .td6-rflow { stroke-dasharray: 16 22; animation: td6-rdash 5s linear infinite; }
 @keyframes td6-rdash { to { stroke-dashoffset: -76; } }
 @media (prefers-reduced-motion: reduce) { .td6-rflow { animation: none; } }
+
+/* ---------- tuần-du 06: cảm giác khi chạm, chuyển động và vật liệu ---------- */
+/* phản hồi ngay lúc nhấn, không chờ nhả tay */
+.td6-scope .cta-btn,
+.td6-scope .td6-nav button,
+.td6-scope .td6-fab .cta-btn { transition: transform 100ms ease-out; }
+.td6-scope .cta-btn:active,
+.td6-fab .cta-btn:active { transform: scale(0.97); }
+.td6-scope .td6-nav button:active { transform: scale(0.9); }
+.td6-scope summary:active,
+.td6-scope button[aria-expanded]:active { opacity: 0.6; }
+
+/* các khối hiện dần: con của khối hiện lần lượt, tiêu đề chậm hơn, chữ thường nhanh hơn */
+.td6-scope [data-reveal] { opacity: 1; transform: none; transition: none; }
+.td6-scope [data-reveal] > * { transition: opacity .8s var(--ease-standard), transform .8s var(--ease-standard); }
+.td6-scope [data-reveal="false"] > * { opacity: 0; transform: translateY(16px); }
+.td6-scope [data-reveal] > :nth-child(2) { transition-delay: .07s; }
+.td6-scope [data-reveal] > :nth-child(3) { transition-delay: .14s; }
+.td6-scope [data-reveal] > :nth-child(4) { transition-delay: .2s; }
+.td6-scope [data-reveal] > :nth-child(n+5) { transition-delay: .26s; }
+.td6-scope [data-reveal] > :is(h2, h3) { transition-duration: 1.1s; }
+
+/* mục gập native mở ra bằng chuyển động chiều cao (trình duyệt cũ thì mở bật ra như thường) */
+.td6-scope { interpolate-size: allow-keywords; }
+.td6-scope details::details-content { height: 0; overflow: clip; transition: height .45s cubic-bezier(.2,.8,.2,1), content-visibility .45s allow-discrete; }
+.td6-scope details[open]::details-content { height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .td6-scope [data-reveal] > * { transition: opacity .2s linear; transition-delay: 0s !important; }
+  .td6-scope [data-reveal="false"] > * { transform: none; }
+  .td6-scope details::details-content { transition: none; }
+  .td6-nav { transform: none !important; }
+  .td6-fab { transform: translate(-50%, 0) !important; transition: opacity .2s linear !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .td6-glass { background: #faf8f3 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+}
+@media (prefers-contrast: more) {
+  .td6-glass { background: #faf8f3 !important; border-color: var(--color-ink) !important; }
+}

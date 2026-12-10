@@ -8,11 +8,14 @@ export function Disclosure({
   triggerStyle,
   children,
   border = true,
+  animated = false,
 }: {
   trigger: ReactNode;
   triggerStyle?: CSSProperties;
   children: ReactNode;
   border?: boolean;
+  /** mở ra bằng chuyển động chiều cao thay vì hiện bật ra */
+  animated?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -49,7 +52,15 @@ export function Disclosure({
           ▾
         </span>
       </button>
-      {open ? <div style={{ paddingBottom: border ? "1.2rem" : 0 }}>{children}</div> : null}
+      {animated ? (
+        <div style={{ display: "grid", gridTemplateRows: open ? "1fr" : "0fr", transition: "grid-template-rows .45s cubic-bezier(.2,.8,.2,1)" }}>
+          <div style={{ overflow: "hidden", minHeight: 0 }} inert={!open} aria-hidden={!open}>
+            <div style={{ paddingBottom: border ? "1.2rem" : 0, opacity: open ? 1 : 0, transition: "opacity .35s ease" }}>{children}</div>
+          </div>
+        </div>
+      ) : open ? (
+        <div style={{ paddingBottom: border ? "1.2rem" : 0 }}>{children}</div>
+      ) : null}
     </div>
   );
 }

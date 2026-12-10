@@ -36,7 +36,7 @@ const tones = [
 const mono: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: "0.7rem",
-  letterSpacing: "0.16em",
+  letterSpacing: "0.12em",
   textTransform: "uppercase",
   color: "var(--color-stone)",
 };
@@ -60,7 +60,7 @@ export default function TuanDu06Page() {
         <div className="wrap" style={{ paddingTop: "6.5rem", textAlign: "center" }}>
           <Breadcrumb trail={[{ label: "tuần-du", href: routes.tuanDu }, { label: "tuần-du 06" }]} />
           <span className="eyebrow td6-rise" style={{ marginTop: "3rem", animationDelay: "0.1s" }}>{hero.number}</span>
-          <h1 className="td6-rise" style={{ animationDelay: "0.3s", fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.8rem, 9vw, 4.8rem)", lineHeight: 1.05, color: "var(--color-ink)", margin: "0 0 1.4rem" }}>
+          <h1 className="td6-rise" style={{ animationDelay: "0.3s", fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.8rem, 9vw, 4.8rem)", lineHeight: 1.02, letterSpacing: "-0.02em", color: "var(--color-ink)", margin: "0 0 1.4rem" }}>
             {hero.title}
           </h1>
           <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.5, color: "var(--color-ink)", margin: "0 0 1.6rem" }}>
@@ -76,7 +76,7 @@ export default function TuanDu06Page() {
       </div>
 
       {/* ============ THÂN TRANG: dòng sông chạy dọc lề trái ============ */}
-      <div style={{ position: "relative", overflowX: "clip" }}>
+      <div className="td6-scope" style={{ position: "relative", overflowX: "clip" }}>
         <RiverLine />
         <TuanDu06Nav days={days.length} formHref="https://forms.gle/fBbYr3dUDHqZkh9bA" />
 
@@ -115,7 +115,7 @@ export default function TuanDu06Page() {
                   <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(4.2rem, 16vw, 6.6rem)", lineHeight: 0.85, color: "var(--color-cham-dem)", opacity: 0.32 }}>{d.n.replace("ngày ", "")}</span>
                   <span style={{ ...mono, color: "var(--color-cham-dem)" }}>{d.n} · {tones[i].terrain}</span>
                 </div>
-                <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.08, color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
+                <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.06, letterSpacing: "-0.015em", color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
                 <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-stone)", margin: "0 0 1.2rem" }}>{d.sub}</p>
                 <p style={{ ...mono, letterSpacing: "0.08em", textTransform: "none", margin: "0 0 1.6rem" }}>{d.route}</p>
               </div>
@@ -247,7 +247,7 @@ export default function TuanDu06Page() {
             <span className="eyebrow">chú ý</span>
             <div style={{ borderTop: "1px solid var(--color-mist)" }}>
               {notes.map((n) => (
-                <Disclosure key={n.title} trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>{n.title}</span>}>
+                <Disclosure animated key={n.title} trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>{n.title}</span>}>
                   {n.body.map((p) => (
                     <p key={p} style={{ ...body, fontSize: "0.95rem", margin: "0 0 0.9rem" }}>{p}</p>
                   ))}

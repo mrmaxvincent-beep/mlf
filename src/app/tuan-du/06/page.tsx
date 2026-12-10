@@ -16,7 +16,7 @@ import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
-import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm, notes, refunds, makeNen, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
+import { hero, loiNgo, days, stayIntro, stays, faqs, closing, routeStops, routeTotalKm, notes, refunds, makeNen, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
 
 export const metadata: Metadata = {
   title: "tuần-du 06 · điệu hoà phù sa",
@@ -176,16 +176,6 @@ export default function TuanDu06Page() {
                 );
               })}
             </div>
-          </Reveal>
-        </section>
-
-        {/* dành cho ai */}
-        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
-          <Reveal>
-            <span className="eyebrow">dành cho ai</span>
-            {forWhom.map((p) => (
-              <p key={p} style={body}>{p}</p>
-            ))}
           </Reveal>
         </section>
 

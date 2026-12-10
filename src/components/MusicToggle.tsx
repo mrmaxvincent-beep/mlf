@@ -19,7 +19,6 @@ declare global {
 }
 
 const VIDEO_ID = "ejUX9yli1ao";
-const CREDIT = "Lý chèo đưa Cá Ông (một phiên bản khác) · mer, prod. Hoan Le";
 
 function loadYT(): Promise<YTNamespace> {
   return new Promise((resolve) => {
@@ -39,23 +38,44 @@ function loadYT(): Promise<YTNamespace> {
 }
 
 /**
- * Nút bật tắt nhạc nền. Trình phát YouTube chỉ được tải khi người xem bấm lần đầu,
- * không tự phát, nên trang không nặng thêm và không bất ngờ phát tiếng.
+ * Nhạc nền: tự phát khi trang mở. Trình duyệt thường chặn tiếng tự phát khi người xem chưa chạm vào trang,
+ * nên nếu bị chặn thì nhạc sẽ bắt đầu ở lần chạm hoặc bấm phím đầu tiên. Luôn có nút tắt, và một dòng
+ * nhắc ngắn cho người xem biết trang có nhạc và nút điều khiển nằm ở đâu.
  */
 export function MusicToggle() {
   const [on, setOn] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [hint, setHint] = useState<string | null>(null);
   const host = useRef<HTMLDivElement>(null);
   const player = useRef<YTPlayer | null>(null);
+  const userOff = useRef(false);
+  const playing = useRef(false);
 
-  useEffect(() => () => player.current?.destroy(), []);
+  useEffect(() => {
+    let cancelled = false;
+    let hintTimer: ReturnType<typeof setTimeout> | undefined;
+    let blockTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const toggle = async () => {
-    if (busy) return;
-    if (!player.current) {
-      setBusy(true);
-      const YT = await loadYT();
-      if (!host.current) return;
+    const markPlaying = () => {
+      playing.current = true;
+      setOn(true);
+      setHint("trang có nhạc nền · bấm nút này để tắt");
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => setHint(null), 7000);
+    };
+
+    const onGesture = (e: Event) => {
+      const t = e.target as Element | null;
+      if (t?.closest?.(".td6-music")) return;
+      if (userOff.current || playing.current) return;
+      player.current?.playVideo();
+    };
+    const bind = () => {
+      window.addEventListener("pointerdown", onGesture, { once: true, passive: true });
+      window.addEventListener("keydown", onGesture, { once: true });
+    };
+
+    loadYT().then((YT) => {
+      if (cancelled || !host.current) return;
       const mount = document.createElement("div");
       host.current.appendChild(mount);
       player.current = new YT.Player(mount, {
@@ -63,21 +83,49 @@ export function MusicToggle() {
         videoId: VIDEO_ID,
         width: "1",
         height: "1",
-        playerVars: { controls: 0, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0, disablekb: 1, modestbranding: 1 },
+        playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: VIDEO_ID, playsinline: 1, rel: 0, disablekb: 1, modestbranding: 1 },
         events: {
           onReady: () => {
             player.current?.setVolume(55);
             player.current?.playVideo();
-            setOn(true);
-            setBusy(false);
+            // nếu sau một lúc chưa phát được thì trình duyệt đang chặn tiếng tự phát
+            blockTimer = setTimeout(() => {
+              if (!playing.current && !userOff.current) {
+                setHint("chạm vào trang để bật nhạc nền");
+                bind();
+              }
+            }, 1800);
+          },
+          onStateChange: (e: { data: number }) => {
+            if (e.data === 1) markPlaying();
           },
         },
       });
-      return;
+    });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(hintTimer);
+      clearTimeout(blockTimer);
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("keydown", onGesture);
+      player.current?.destroy();
+    };
+  }, []);
+
+  const toggle = () => {
+    const p = player.current;
+    if (!p) return;
+    if (on) {
+      userOff.current = true;
+      playing.current = false;
+      p.pauseVideo();
+      setOn(false);
+      setHint(null);
+    } else {
+      userOff.current = false;
+      p.playVideo();
     }
-    if (on) player.current.pauseVideo();
-    else player.current.playVideo();
-    setOn((v) => !v);
   };
 
   return (
@@ -89,8 +137,7 @@ export function MusicToggle() {
           onClick={toggle}
           aria-pressed={on}
           aria-label={on ? "tắt nhạc nền" : "bật nhạc nền"}
-          title={CREDIT}
-          style={{ width: 48, height: 48, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--color-ink)", background: "rgba(250,248,243,0.82)", backdropFilter: "blur(14px) saturate(160%)", WebkitBackdropFilter: "blur(14px) saturate(160%)", border: "1px solid var(--color-mist)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.7), 0 6px 22px rgba(40,40,30,0.08)", opacity: busy ? 0.6 : 1 }}
+          style={{ width: 48, height: 48, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--color-ink)", background: "rgba(250,248,243,0.82)", backdropFilter: "blur(14px) saturate(160%)", WebkitBackdropFilter: "blur(14px) saturate(160%)", border: "1px solid var(--color-mist)", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.7), 0 6px 22px rgba(40,40,30,0.08)", opacity: 1 }}
           className="td6-glass"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -105,8 +152,8 @@ export function MusicToggle() {
             )}
           </svg>
         </button>
-        {on ? (
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", maxWidth: "11rem", lineHeight: 1.4, textAlign: "right" }}>{CREDIT}</span>
+        {hint ? (
+          <span role="status" style={{ fontFamily: "var(--font-mono)", fontSize: "0.62rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-ink)", maxWidth: "11rem", lineHeight: 1.45, textAlign: "right", padding: "0.45rem 0.7rem", borderRadius: 6, background: "rgba(250,248,243,0.92)", border: "1px solid var(--color-mist)", boxShadow: "0 4px 16px rgba(40,40,30,0.1)" }}>{hint}</span>
         ) : null}
       </div>
     </>

@@ -199,6 +199,15 @@ export default function TuanDu06Page() {
           </Reveal>
         </section>
 
+        {/* giữ chỗ */}
+        <section className="td6-col" style={{ paddingBottom: "4.5rem" }}>
+          <Reveal>
+            <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 06" className="cta-btn cta-btn--solid">
+              giữ chỗ cho tuần-du 06 <span className="ar">→</span>
+            </RegistrationLink>
+          </Reveal>
+        </section>
+
         {/* chú ý: tinh thần, ăn uống, chỗ ở, năng lượng chung */}
         <section className="td6-col" style={{ paddingBottom: "2.6rem" }}>
           <Reveal>
@@ -245,14 +254,9 @@ export default function TuanDu06Page() {
         </section>
 
         {/* câu hỏi thường gặp */}
-        <section className="td6-col" style={{ paddingBottom: "4rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "2rem" }}>
           <Reveal>
             <FaqAccordion items={faqs} initialCount={faqs.length} />
-            <div style={{ marginTop: "2.6rem" }}>
-              <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 06" className="cta-btn cta-btn--solid">
-                giữ chỗ cho tuần-du 06 <span className="ar">→</span>
-              </RegistrationLink>
-            </div>
           </Reveal>
         </section>
       </div>

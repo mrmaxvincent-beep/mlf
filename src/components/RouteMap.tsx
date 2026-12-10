@@ -68,10 +68,10 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
     <div ref={box} style={{ position: "relative", height: h }}>
       <svg aria-hidden="true" width={W} height={h} viewBox={`0 0 ${W} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
         {/* một đường sáng duy nhất: vệt nền mờ cho chặng chưa tới, đường ánh sáng vàng vẽ dần có quầng sáng */}
-        <path d={d} fill="none" stroke="#e6c4a6" strokeWidth={2} strokeLinecap="round" opacity={0.5} />
-        <path ref={pathRef} d={d} fill="none" stroke="#c98a5c" strokeWidth={2.6} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 3px rgba(230,185,152,0.95)) drop-shadow(0 0 9px rgba(201,138,92,0.55))" }} />
+        <path d={d} fill="none" stroke="#efd9b4" strokeWidth={2} strokeLinecap="round" opacity={0.5} />
+        <path ref={pathRef} d={d} fill="none" stroke="#dcaa6a" strokeWidth={2.6} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 3px rgba(238,204,150,0.9)) drop-shadow(0 0 9px rgba(220,170,106,0.5))" }} />
         {stops.map((s, i) => (
-          <circle key={i} cx={xs[i]} cy={ys[i]} r={on(i) ? 5.5 : 4} fill={on(i) ? "#fbeee0" : "var(--color-cotton)"} stroke="#c98a5c" strokeWidth={2.2} opacity={on(i) ? 1 : 0.55} style={{ transition: "all .5s ease" }} />
+          <circle key={i} cx={xs[i]} cy={ys[i]} r={on(i) ? 5.5 : 4} fill={on(i) ? "#fcf3e2" : "var(--color-cotton)"} stroke="#dcaa6a" strokeWidth={2.2} opacity={on(i) ? 1 : 0.55} style={{ transition: "all .5s ease" }} />
         ))}
       </svg>
       {stops.map((s, i) => (

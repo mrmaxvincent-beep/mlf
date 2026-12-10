@@ -4329,3 +4329,8 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 @media (prefers-contrast: more) {
   .td6-glass { background: #faf8f3 !important; border-color: var(--color-ink) !important; }
 }
+
+.td6-note { animation: td6-note 1.6s ease-in-out infinite; }
+.td6-note2 { animation-delay: .3s; }
+@keyframes td6-note { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .td6-note { animation: none; } }

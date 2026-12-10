@@ -10,6 +10,7 @@ import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
 import { RouteMap } from "@/components/RouteMap";
 import { TuanDu06Nav } from "@/components/TuanDu06Nav";
+import { MusicToggle } from "@/components/MusicToggle";
 import { DayPhotos } from "@/components/DayPhotos";
 import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -79,6 +80,7 @@ export default function TuanDu06Page() {
       <div className="td6-scope" style={{ position: "relative", overflowX: "clip" }}>
         <RiverLine />
         <TuanDu06Nav days={days.length} formHref="https://forms.gle/fBbYr3dUDHqZkh9bA" />
+        <MusicToggle />
 
         {/* lời ngỏ */}
         <section className="td6-col" style={{ paddingTop: "3rem", paddingBottom: "6rem" }}>

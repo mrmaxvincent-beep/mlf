@@ -54,6 +54,11 @@ export function PhuSaDefs() {
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="n" />
           <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
+        {/* như ps-wobble-s nhưng vùng lọc rộng hơn, để nét sông dày không bị cắt */}
+        <filter id="ps-wobble-w" x="-10%" y="-120%" width="120%" height="340%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
         {/* hạt giấy */}
         <filter id="ps-grain" x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="12" />
@@ -273,8 +278,13 @@ function Strata({ y0, step, n, amp, seed, colors }: { y0: number; step: number; 
 /** dòng sông ngang uốn nhẹ, đặt trên hệ dải ruộng. */
 function Stream({ d, w, flow = true }: { d: string; w: number; flow?: boolean }) {
   return (
-    <g filter="url(#ps-wobble-s)">
-      <River d={d} w={w} />
+    <g filter="url(#ps-wobble-w)">
+      {/* bờ trắng mảnh, còn lại là nước xanh; giữa sông đậm hơn một chút */}
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d={d} stroke={C.white} strokeWidth={w + 5} />
+        <path d={d} stroke={C.river} strokeWidth={w} />
+        <path d={d} stroke={C.riverDeep} strokeWidth={w * 0.45} opacity={0.35} />
+      </g>
       {flow ? <path className="td6-rflow" d={d} fill="none" stroke={C.white} strokeWidth={1.4} strokeLinecap="round" opacity={0.9} /> : null}
     </g>
   );

@@ -70,6 +70,7 @@ export const days: Day[] = [
       ["22:00", "ngủ"],
     ],
     photos: [
+      { src: "/assets/chonoi.webp", alt: "xuồng bán hàng trên sông nhìn từ cao", caption: "chợ nổi, bán hàng trên xuồng" },
       { src: "/assets/chonoilongxuyen.webp", alt: "chợ nổi Long Xuyên lúc bình minh", caption: "chợ nổi Long Xuyên" },
       { src: "/assets/langdetchauphong.webp", alt: "hai cô gái Chăm bên khung dệt Châu Phong", caption: "làng dệt Châu Phong" },
     ],
@@ -94,6 +95,7 @@ export const days: Day[] = [
       ["21:30", "ngủ"],
     ],
     photos: [
+      { src: "/assets/tramtrasu2.webp", alt: "rừng tràm Trà Sư nhìn từ trên cao, những chiếc xuồng nối đuôi nhau", caption: "rừng tràm Trà Sư nhìn từ trên cao" },
       { src: "/assets/tramtrasu.webp", alt: "xuồng ba lá len giữa rừng tràm Trà Sư phủ bèo xanh", caption: "rừng tràm Trà Sư · ảnh jethuynh" },
     ],
     tea: { where: "18:00 · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm", q: "Có những điều chỉ khi đủ lặng, mình mới nhìn thấy." },

@@ -58,7 +58,7 @@ export const days: Day[] = [
       ["15:30", "chùa Tây An, lăng Thoại Ngọc Hầu, miếu Bà Chúa Xứ"],
       ["17:30", "ngắm chiều buông từ lưng chừng núi"],
     ],
-    tea: { where: "19:30 · hiên Núi Sam Lodge, có một người địa phương ngồi cùng kể chuyện", q: "Mình đang tiếp nối điều gì?" },
+    tea: { where: "19:30 · hiên Núi Sam Lodge", q: "Mình đang tiếp nối điều gì?" },
   },
   {
     n: "ngày 03",

@@ -12,7 +12,6 @@ import { RouteMap } from "@/components/RouteMap";
 import { TuanDu06Nav } from "@/components/TuanDu06Nav";
 import { MusicToggle } from "@/components/MusicToggle";
 import { DayPhotos } from "@/components/DayPhotos";
-import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
@@ -83,7 +82,7 @@ export default function TuanDu06Page() {
         <MusicToggle />
 
         {/* lời ngỏ */}
-        <section className="td6-col" style={{ paddingTop: "3rem", paddingBottom: "6rem" }}>
+        <section className="td6-col" style={{ paddingTop: "3rem", paddingBottom: "4rem" }}>
           <Reveal>
             <span className="eyebrow">lời ngỏ</span>
             <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(1.35rem, 3.6vw, 1.75rem)", lineHeight: 1.55, color: "var(--color-ink)", margin: "0 0 2rem" }}>
@@ -97,10 +96,10 @@ export default function TuanDu06Page() {
         </section>
 
         {/* cung đường */}
-        <section className="td6-col" style={{ paddingBottom: "7rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "4rem" }}>
           <Reveal>
             <span className="eyebrow">cung đường</span>
-            <p style={{ ...body, marginBottom: "2.2rem" }}>Bốn ngày đi từ Sài Gòn lên đầu nguồn sông Hậu rồi lên núi, mỗi chặng ngắn dần để có thời gian ngồi lại.</p>
+            <p style={{ ...body, marginBottom: "1.4rem" }}>Bốn ngày đi từ Sài Gòn lên đầu nguồn sông Hậu rồi lên núi, mỗi chặng ngắn dần để có thời gian ngồi lại.</p>
             <RouteMap stops={routeStops} total={routeTotalKm} />
           </Reveal>
         </section>
@@ -145,7 +144,7 @@ export default function TuanDu06Page() {
         })}
 
         {/* ba đêm, ba bến */}
-        <section id="luu-tru" className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
+        <section id="luu-tru" className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "4rem" }}>
           <Reveal>
             <span className="eyebrow">ba đêm, ba bến</span>
             <p style={{ ...body, marginBottom: "1.6rem" }}>{stayIntro}</p>
@@ -236,10 +235,10 @@ export default function TuanDu06Page() {
           </Reveal>
         </section>
 
-        {/* chú ý: tinh thần, ăn uống, chỗ ở, năng lượng chung */}
-        <section className="td6-col" style={{ paddingBottom: "2.6rem" }}>
+        {/* cần biết: chú ý, chính sách hoàn hủy, câu hỏi thường gặp trong một mục */}
+        <section className="td6-col" style={{ paddingBottom: "2rem" }}>
           <Reveal>
-            <span className="eyebrow">chú ý</span>
+            <span className="eyebrow">cần biết</span>
             <div style={{ borderTop: "1px solid var(--color-mist)" }}>
               {notes.map((n) => (
                 <Disclosure animated key={n.title} trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>{n.title}</span>}>
@@ -248,14 +247,7 @@ export default function TuanDu06Page() {
                   ))}
                 </Disclosure>
               ))}
-            </div>
-          </Reveal>
-        </section>
-
-        {/* chính sách hoàn hủy */}
-        <section className="td6-col" style={{ paddingBottom: "1.4rem" }}>
-          <Reveal>
-            <Accordion label="chính sách hoàn hủy">
+              <Disclosure animated trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>chính sách hoàn hủy</span>}>
               <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.9rem" }}>1. huỷ từ phía người tham gia</span>
               {refunds.map((r) => (
                 <div key={r.when} className="tl-row">
@@ -277,14 +269,11 @@ export default function TuanDu06Page() {
                 <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.75, color: "var(--color-ink)", margin: "0 0 0.7rem" }}>Nếu không thể đến do lệnh cấm di chuyển hoặc lý do bất khả kháng, 100% chi phí được bảo lưu cho chương trình sau.</p>
                 <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.75, color: "var(--color-ink)", margin: 0 }}>Nếu tự quyết định huỷ do lo ngại cá nhân, áp dụng chính sách huỷ thông thường ở mục 1.</p>
               </div>
-            </Accordion>
-          </Reveal>
-        </section>
-
-        {/* câu hỏi thường gặp */}
-        <section className="td6-col" style={{ paddingBottom: "2rem" }}>
-          <Reveal>
-            <FaqAccordion items={faqs} initialCount={faqs.length} />
+              </Disclosure>
+              <Disclosure animated trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>câu hỏi thường gặp</span>}>
+                <FaqAccordion items={faqs} initialCount={faqs.length} bare />
+              </Disclosure>
+            </div>
           </Reveal>
         </section>
       </div>

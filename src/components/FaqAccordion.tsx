@@ -5,7 +5,7 @@ import { Accordion } from "./Accordion";
 import { JsonLd } from "@/components/JsonLd";
 import { faqSchema } from "@/lib/seo";
 
-export function FaqAccordion({ items, initialCount = 6, collapsible = true }: { items: { q: string; a: string }[]; initialCount?: number; collapsible?: boolean }) {
+export function FaqAccordion({ items, initialCount = 6, collapsible = true, bare = false }: { items: { q: string; a: string }[]; initialCount?: number; collapsible?: boolean; /** chỉ hiện danh sách câu hỏi, không có tiêu đề riêng (khi đã nằm trong một mục khác) */ bare?: boolean }) {
   const [showAll, setShowAll] = useState(false);
   const shown = showAll ? items : items.slice(0, initialCount);
   const hasMore = items.length > initialCount;
@@ -41,6 +41,8 @@ export function FaqAccordion({ items, initialCount = 6, collapsible = true }: { 
       ) : null}
     </div>
   );
+
+  if (bare) return list;
 
   if (!collapsible) {
     return (

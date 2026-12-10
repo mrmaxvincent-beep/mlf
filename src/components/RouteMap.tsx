@@ -4,7 +4,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 
 type Stop = { name: string; note: string; day: string; km: number };
 
-const ROW = 92;
+const ROW = 68;
 const W = 64;
 
 /**
@@ -76,9 +76,9 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
       </svg>
       {stops.map((s, i) => (
         <Fragment key={i}>
-          <div style={{ position: "absolute", left: W + 14, top: ys[i] - 14, right: 0, opacity: on(i) ? 1 : 0.28, transform: on(i) ? "none" : "translateX(-6px)", transition: "opacity .6s ease, transform .6s ease" }}>
-            <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.25rem", lineHeight: 1.2, color: "var(--color-ink)" }}>{s.name}</span>
-            <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.84rem", lineHeight: 1.5, color: "var(--color-stone)" }}>
+          <div style={{ position: "absolute", left: W + 14, top: ys[i] - 12, right: 0, opacity: on(i) ? 1 : 0.28, transform: on(i) ? "none" : "translateX(-6px)", transition: "opacity .6s ease, transform .6s ease" }}>
+            <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.1rem", lineHeight: 1.2, color: "var(--color-ink)" }}>{s.name}</span>
+            <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.8rem", lineHeight: 1.45, color: "var(--color-stone)" }}>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-cham-dem)", marginRight: "0.6rem" }}>{s.day}</span>
               {s.note}
             </span>
@@ -88,9 +88,9 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
               style={{
                 position: "absolute",
                 left: W + 14,
-                top: ys[i] + ROW / 2 - 4,
+                top: ys[i] + ROW / 2 + 5,
                 fontFamily: "var(--font-mono)",
-                fontSize: "0.7rem",
+                fontSize: "0.64rem",
                 letterSpacing: "0.08em",
                 color: "var(--color-stone)",
                 opacity: i + 1 < lit || !ready ? 1 : 0,

@@ -18,8 +18,8 @@ declare global {
   }
 }
 
-const VIDEO_ID = "JbAL10THp1c";
-const CREDIT = "Đất Phương Nam (giao hưởng dân gian) · Alternate Universe Orchestra";
+const VIDEO_ID = "ejUX9yli1ao";
+const CREDIT = "Lý chèo đưa Cá Ông (một phiên bản khác) · mer, prod. Hoan Le";
 
 function loadYT(): Promise<YTNamespace> {
   return new Promise((resolve) => {

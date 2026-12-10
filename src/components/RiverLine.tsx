@@ -63,7 +63,7 @@ export function RiverLine() {
       preserveAspectRatio="none"
       style={{ position: "absolute", left: "max(0.4rem, calc(50% - 22rem))", top: 0, width: 22, height: "100%", pointerEvents: "none", overflow: "visible" }}
     >
-      <path ref={pathRef} fill="none" stroke="var(--color-cham-dem)" strokeWidth={1.4} opacity={0.65} strokeDashoffset={1e6} />
+      <path ref={pathRef} fill="none" stroke="#7fb3c4" strokeWidth={2} strokeLinecap="round" opacity={0.85} strokeDashoffset={1e6} />
     </svg>
   );
 }

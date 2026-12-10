@@ -7,6 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { Disclosure } from "@/components/Disclosure";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
+import { HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
 import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing } from "@/data/tuanDu06";
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = {
   description:
     "tuần-du 06 · điệu hoà phù sa: 4 ngày 3 đêm ở An Giang và Thất Sơn vào tháng 7. Đi thuyền trên sông Hậu, ngồi bên khung dệt người Chăm, chèo xuồng vào rừng tràm, lên núi Cấm, đứng trên cánh đồng Óc Eo. Mỗi chiều một vòng-trà.",
 };
+
+const vignettes = [VignetteRiver, VignettePlain, VignetteForest, VignetteMountain];
 
 const mono: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
@@ -38,7 +41,7 @@ export default function TuanDu06Page() {
       <Header />
 
       {/* ============ HERO ============ */}
-      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "11rem" }}>
+      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(15rem, 38vw, 24rem)" }}>
         <div className="wrap" style={{ paddingTop: "6.5rem", textAlign: "center" }}>
           <Breadcrumb trail={[{ label: "tuần-du", href: routes.tuanDu }, { label: "tuần-du 06" }]} />
           <span className="eyebrow" style={{ marginTop: "3rem" }}>{hero.number}</span>
@@ -48,18 +51,9 @@ export default function TuanDu06Page() {
           <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.5, color: "var(--color-ink)", margin: "0 0 1.6rem" }}>{hero.tagline}</p>
           <p style={{ ...mono, margin: 0 }}>{hero.meta.join("  ·  ")}</p>
         </div>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 160"
-          preserveAspectRatio="none"
-          style={{ position: "absolute", left: 0, right: 0, bottom: 0, width: "100%", height: "9rem", display: "block" }}
-        >
-          <g className="td6-flow" fill="none" stroke="var(--color-cham-dem)" strokeWidth={1.2}>
-            <path opacity={0.5} d="M-200 40 q50 -10 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
-            <path opacity={0.35} d="M-140 80 q50 -9 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
-            <path opacity={0.22} d="M-180 122 q50 -8 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0" />
-          </g>
-        </svg>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(15rem, 38vw, 24rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent)", maskImage: "linear-gradient(to bottom, #000 78%, transparent)" }}>
+          <HeroScene />
+        </div>
       </div>
 
       {/* ============ THÂN TRANG: dòng sông chạy dọc lề trái ============ */}
@@ -81,7 +75,9 @@ export default function TuanDu06Page() {
         </section>
 
         {/* bốn khúc sông */}
-        {days.map((d) => (
+        {days.map((d, i) => {
+          const Art = vignettes[i];
+          return (
           <section key={d.n} className="td6-col" style={{ paddingTop: "1rem", paddingBottom: "6rem" }}>
             <Reveal>
               <div style={{ position: "relative" }}>
@@ -90,6 +86,9 @@ export default function TuanDu06Page() {
                 <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.08, color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
                 <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-stone)", margin: "0 0 1.2rem" }}>{d.sub}</p>
                 <p style={{ ...mono, letterSpacing: "0.08em", textTransform: "none", margin: "0 0 1.6rem" }}>{d.route}</p>
+              </div>
+              <div style={{ margin: "0 0 1.6rem" }}>
+                <Art />
               </div>
               <p style={body}>{d.p}</p>
 
@@ -115,7 +114,8 @@ export default function TuanDu06Page() {
               </div>
             </Reveal>
           </section>
-        ))}
+          );
+        })}
 
         {/* ba đêm, ba bến */}
         <section className="td6-col" style={{ paddingBottom: "6rem" }}>

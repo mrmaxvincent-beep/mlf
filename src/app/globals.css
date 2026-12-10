@@ -4248,7 +4248,7 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
   height: 11px;
   border-radius: 50%;
   background: var(--color-cotton);
-  border: 2px solid var(--color-cham-dem);
+  border: 2px solid #5f9a8a;
   box-sizing: border-box;
 }
 @media (max-width: 760px) {

@@ -72,9 +72,10 @@ export function RiverLine() {
       preserveAspectRatio="none"
       style={{ position: "absolute", left: "calc(max(0px, (100% - 46rem) / 2) - 1.1rem)", top: 0, width: W, height: "100%", pointerEvents: "none", overflow: "visible", zIndex: 1 }}
     >
-      <path data-r fill="none" stroke="#bcd6c6" strokeWidth={22} strokeLinecap="round" opacity={0.6} />
-      <path data-r data-main fill="none" stroke="#bfe0e8" strokeWidth={14} strokeLinecap="round" />
-      <path data-r fill="none" stroke="#86bfd0" strokeWidth={3.5} strokeLinecap="round" opacity={0.75} />
+      {/* hai bờ sông bằng nét bút mực đen, thêm một nét giữa mảnh hơn */}
+      <path data-r data-main fill="none" stroke="var(--color-ink)" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} transform="translate(-9 0)" />
+      <path data-r fill="none" stroke="var(--color-ink)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} transform="translate(9 0)" />
+      <path data-r fill="none" stroke="var(--color-ink)" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" opacity={0.4} />
     </svg>
   );
 }

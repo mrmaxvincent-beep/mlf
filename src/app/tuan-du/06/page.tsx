@@ -180,20 +180,29 @@ export default function TuanDu06Page() {
         </section>
 
         {/* điều làm nên hành trình này */}
-        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "4rem" }}>
           <Reveal>
             <span className="eyebrow">điều làm nên hành trình này</span>
-            {makeNen.map((it, i) => (
-              <div key={it.n} style={{ display: "flex", gap: "1.6rem", alignItems: "flex-start", paddingTop: i === 0 ? "0.6rem" : "2rem", marginTop: i === 0 ? 0 : "2rem", borderTop: i === 0 ? "none" : "1px solid var(--color-mist)" }}>
-                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 6vw, 3rem)", lineHeight: 1, color: "var(--color-cham-dem)", minWidth: "3rem" }}>{it.n}</span>
-                <div style={{ flex: 1 }}>
-                  <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.6rem" }}>{it.label}</span>
-                  {it.body.map((p) => (
-                    <p key={p} style={{ ...body, fontSize: "0.95rem", margin: "0 0 0.8rem" }}>{p}</p>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div style={{ borderTop: "1px solid var(--color-mist)" }}>
+              {makeNen.map((it) => (
+                <Disclosure
+                  animated
+                  key={it.n}
+                  trigger={
+                    <span style={{ display: "flex", alignItems: "baseline", gap: "1.1rem" }}>
+                      <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "1.5rem", lineHeight: 1, color: "var(--color-cham-dem)", minWidth: "1.9rem" }}>{it.n}</span>
+                      <span style={{ ...mono, color: "var(--color-ink)" }}>{it.label}</span>
+                    </span>
+                  }
+                >
+                  <div style={{ paddingLeft: "3rem" }}>
+                    {it.body.map((p) => (
+                      <p key={p} style={{ ...body, fontSize: "0.95rem", margin: "0 0 0.7rem" }}>{p}</p>
+                    ))}
+                  </div>
+                </Disclosure>
+              ))}
+            </div>
           </Reveal>
         </section>
 

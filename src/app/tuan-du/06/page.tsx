@@ -140,7 +140,6 @@ export default function TuanDu06Page() {
               </div>
 
               <div style={{ marginTop: "2.2rem", paddingLeft: "1.2rem", borderLeft: "1px solid var(--color-cham-dem)" }}>
-                <span style={{ ...mono, display: "block", marginBottom: "0.5rem", color: "var(--color-cham-dem)" }}>vòng-trà</span>
                 <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.88rem", lineHeight: 1.7, color: "var(--color-stone)", margin: "0 0 0.7rem" }}>{d.tea.where}</p>
                 <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "clamp(1.25rem, 3.4vw, 1.5rem)", lineHeight: 1.45, color: "var(--color-ink)", margin: 0 }}>{d.tea.q}</p>
               </div>

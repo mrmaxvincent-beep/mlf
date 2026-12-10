@@ -114,14 +114,14 @@ export default function TuanDu06Page() {
               <Art cover />
             </div>
             <div className="td6-col" style={{ position: "relative", width: "100%", paddingTop: "4rem", paddingBottom: "clamp(1.1rem, 3vw, 1.6rem)" }}>
-                  <div style={{ position: "relative", display: "inline-block", maxWidth: "min(21rem, 100%)", padding: "0.9rem 1.1rem", borderRadius: 6, background: "color-mix(in srgb, var(--color-paper) 92%, transparent)", boxShadow: "0 2px 14px rgba(40,36,30,0.12)" }}>
+                  <div style={{ position: "relative", display: "inline-block", maxWidth: "min(14.5rem, 100%)", padding: "0.7rem 0.9rem", borderRadius: 6, background: "color-mix(in srgb, var(--color-paper) 92%, transparent)", boxShadow: "0 2px 14px rgba(40,36,30,0.12)" }}>
                   <div style={{ display: "flex", alignItems: "baseline", gap: "0.7rem", marginBottom: "0.35rem" }}>
                     <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "2.3rem", lineHeight: 0.9, color: "var(--color-cham-dem)", opacity: 0.6 }}>{d.n.replace("ngày ", "")}</span>
                     <span style={{ ...mono, color: "var(--color-cham-dem)" }}>{d.n} · {tones[i].terrain}</span>
                   </div>
-                  <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(1.7rem, 5vw, 2.3rem)", lineHeight: 1.06, letterSpacing: "-0.015em", color: "var(--color-ink)", margin: "0 0 0.2rem" }}>{d.title}</h2>
-                  <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1rem", lineHeight: 1.35, color: "var(--color-stone)", margin: "0 0 0.55rem" }}>{d.sub}</p>
-                  <p style={{ ...mono, letterSpacing: "0.06em", textTransform: "none", fontSize: "0.68rem", lineHeight: 1.5, margin: 0, color: "var(--color-ink)" }}>{d.route}</p>
+                  <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(1.5rem, 4.5vw, 2rem)", lineHeight: 1.06, letterSpacing: "-0.015em", color: "var(--color-ink)", margin: "0 0 0.2rem" }}>{d.title}</h2>
+                  <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "0.92rem", lineHeight: 1.3, color: "var(--color-stone)", margin: "0 0 0.45rem" }}>{d.sub}</p>
+                  <p style={{ ...mono, letterSpacing: "0.06em", textTransform: "none", fontSize: "0.64rem", lineHeight: 1.45, margin: 0, color: "var(--color-ink)" }}>{d.route}</p>
                   </div>
             </div>
           </div>

@@ -267,7 +267,7 @@ const vb = "0 0 600 220";
 /** cover: tranh phủ kín khung cha (làm nền), cắt hai bên thay vì co lại. */
 export type VignetteProps = { cover?: boolean };
 const coverStyle = { display: "block", position: "absolute", inset: 0, width: "100%", height: "100%" } as const;
-const svgProps = (cover?: boolean) => (cover ? ({ style: coverStyle, preserveAspectRatio: "xMidYMid slice" } as const) : ({ style: vignetteStyle } as const));
+const svgProps = (cover?: boolean) => (cover ? ({ style: coverStyle, preserveAspectRatio: "xMinYMid slice" } as const) : ({ style: vignetteStyle } as const));
 const vignetteStyle = { display: "block", width: "100%", height: "auto", borderRadius: 6, background: C.paper } as const;
 
 /** hệ dải ruộng của tranh nhỏ: nhiều lớp xếp từ xa tới gần, ngăn nhau bằng khe trắng như ở hero. */

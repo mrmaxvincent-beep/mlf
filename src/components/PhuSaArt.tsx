@@ -405,24 +405,62 @@ export function VignettePlain() {
   );
 }
 
-/** ngày 03 · lắng đọng: rừng tràm xanh sẫm nhiều lớp, lạch nước quanh co ở giữa, cây tròn đồng tâm hai bên. */
+/** cây tràm nhìn ngang: thân mảnh đứng trong nước, tán tròn đồng tâm, bóng đổ mờ phía dưới. */
+function Melaleuca({ x, base, h, r, fill = C.leaf5 }: { x: number; base: number; h: number; r: number; fill?: string }) {
+  const top = base - h;
+  return (
+    <g>
+      {/* bóng dưới nước */}
+      <path d={`M${x} ${base} L${x} ${base + h * 0.55}`} stroke={C.riverDeep} strokeWidth={1.4} opacity={0.35} />
+      <ellipse cx={x} cy={base + h * 0.55 + r * 0.3} rx={r * 0.95} ry={r * 0.5} fill={C.riverDeep} opacity={0.22} />
+      {/* thân và tán */}
+      <path d={`M${x} ${base} L${x} ${top + r * 0.7}`} stroke={C.ink} strokeWidth={Math.max(1.4, r * 0.14)} strokeLinecap="round" opacity={0.7} />
+      <circle cx={x} cy={top} r={r} fill={fill} stroke={C.white} strokeWidth={1.6} />
+      <circle cx={x} cy={top} r={r * 0.66} fill="none" stroke={C.leaf2} strokeWidth={1.1} opacity={0.75} />
+      <circle cx={x} cy={top} r={r * 0.32} fill="none" stroke={C.leaf2} strokeWidth={1.1} opacity={0.75} />
+    </g>
+  );
+}
+
+/** ngày 03 · lắng đọng: rừng tràm nhìn ngang ngang mặt nước, thảm bèo xanh hai bên, lạch nước sáng chạy giữa và chiếc xuồng ba lá. */
 export function VignetteForest() {
-  const d = "M-30 150 C80 128 170 170 290 148 S500 126 640 152";
-  const trees: [number, number, number][] = [[46, 120, 1.1], [120, 112, 0.9], [210, 118, 1.2], [380, 108, 1], [470, 116, 1.15], [556, 110, 0.95]];
-  const lower: [number, number, number][] = [[70, 184, 1], [190, 190, 1.15], [350, 186, 1], [470, 192, 1.2], [560, 184, 0.9]];
+  const far: [number, number][] = [[28, 0], [84, 0], [152, 0], [232, 0], [372, 0], [448, 0], [516, 0], [574, 0]];
+  const mid: [number, number][] = [[18, 0], [128, 0], [204, 0], [410, 0], [496, 0], [586, 0]];
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <Strata y0={78} step={11} n={14} amp={6} seed={21} colors={[C.sage, C.sage2, C.sage2, C.leaf3, C.leaf4, C.leaf4, C.leaf5, C.leaf4, C.leaf5, C.leaf4, C.leaf3, C.leaf4, C.leaf3, C.leaf2]} />
-      <Stream d={d} w={22} />
-      {trees.map(([x, y, sc], i) => (
-        <Tree key={`u${x}`} x={x} y={y} s={sc} fill={i % 2 ? C.leaf5 : C.deep} ring={C.sage} />
+      {/* sương xa và dải tán rừng mờ phía chân trời */}
+      <rect width={600} height={110} fill={C.mist} />
+      <g filter="url(#ps-wobble-s)">
+        <Ridges x0={-30} x1={630} y0={86} step={6} n={4} amp={4} seed={41} bottom={112} sw={1.6} colors={[C.sage, C.sage2, C.sage2, C.teal]} />
+      </g>
+      {/* mặt nước phủ bèo, lạch sáng ở giữa */}
+      <g filter="url(#ps-wobble-s)">
+        <rect x={-20} y={106} width={650} height={130} fill={C.leaf2} />
+        <rect x={-20} y={106} width={650} height={130} fill="url(#ps-fleck)" opacity={0.6} />
+        <path d="M258 232 C258 188 294 156 288 128 L290 106 L312 106 L314 128 C322 156 352 188 352 232Z" fill={C.river} stroke={C.white} strokeWidth={3.4} strokeLinejoin="round" />
+        <path d="M258 232 C258 188 294 156 288 128 L290 106 L312 106 L314 128 C322 156 352 188 352 232Z" fill={C.riverDeep} opacity={0.22} transform="translate(300 200) scale(0.55 1) translate(-300 -200)" />
+      </g>
+      <g className="td6-flow">
+        <Wave x={-200} y={150} len={900} stroke={C.deep} opacity={0.0} />
+      </g>
+      {/* hàng cây xa nhỏ, rồi trung, rồi hai cây lớn ở sát người xem */}
+      {far.map(([x], i) => (
+        <Melaleuca key={`f${x}`} x={x} base={110} h={30 + (i % 3) * 6} r={8 + (i % 2) * 2} fill={i % 2 ? C.leaf4 : C.leaf5} />
       ))}
-      {lower.map(([x, y, sc], i) => (
-        <Tree key={`l${x}`} x={x} y={y} s={sc} fill={i % 2 ? C.deep : C.leaf5} ring={C.sage} />
+      {mid.map(([x], i) => (
+        <Melaleuca key={`m${x}`} x={x} base={130} h={50 + (i % 3) * 8} r={12 + (i % 2) * 2} fill={i % 2 ? C.deep : C.leaf5} />
       ))}
-      {[[120, 152], [230, 146], [360, 142], [470, 150]].map(([x, y]) => (
-        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={11} ry={3} fill={C.leaf3} opacity={0.9} />
-      ))}
+      <Melaleuca x={60} base={172} h={92} r={20} fill={C.leaf5} />
+      <Melaleuca x={548} base={176} h={98} r={22} fill={C.deep} />
+      {/* xuồng ba lá và người chèo */}
+      <g>
+        <path d="M270 184 Q300 198 330 184 L324 192 Q300 202 276 192Z" fill={C.roof} stroke={C.white} strokeWidth={1.6} strokeLinejoin="round" />
+        <Figure x={300} y={187} s={0.85} />
+        <path d="M312 186 L338 206" stroke={C.ink} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
+      </g>
+      <g className="td6-flow">
+        <Wave x={-200} y={206} len={900} stroke={C.deep} opacity={0.2} />
+      </g>
       <Grain w={600} h={220} />
     </svg>
   );

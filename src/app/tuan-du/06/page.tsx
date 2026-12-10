@@ -8,6 +8,7 @@ import { Disclosure } from "@/components/Disclosure";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
 import { RouteMap } from "@/components/RouteMap";
+import { DayPhotos } from "@/components/DayPhotos";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
 import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm } from "@/data/tuanDu06";
@@ -113,6 +114,7 @@ export default function TuanDu06Page() {
                 <Art />
               </div>
               <p style={body}>{d.p}</p>
+              <DayPhotos photos={d.photos} />
 
               <div style={{ margin: "2rem 0 0.4rem" }}>
                 <span style={{ ...mono, display: "block", color: "var(--color-ink)", marginBottom: "0.4rem" }}>lịch trong ngày</span>

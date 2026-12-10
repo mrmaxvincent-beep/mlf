@@ -1,3 +1,5 @@
+import type { DayPhoto } from "@/components/DayPhotos";
+
 /** tuần-du 06 · điệu hoà phù sa. Nội dung gốc từ bản nháp tuan-du-06.html. */
 
 export const hero = {
@@ -24,6 +26,8 @@ export type Day = {
   route: string;
   p: string;
   schedule: [string, string][];
+  /** ảnh nơi chốn của ngày, để trống thì không hiện */
+  photos: DayPhoto[];
   tea: { where: string; q: string };
 };
 
@@ -45,6 +49,7 @@ export const days: Day[] = [
       ["19:30", "vòng-trà · hiên nhà nhìn ra sông Hậu"],
       ["22:00", "ngủ"],
     ],
+    photos: [],
     tea: { where: "19:30 · hiên nhà nhìn ra sông Hậu", q: "Dòng chảy nào đã đưa mình đến hôm nay?" },
   },
   {
@@ -64,6 +69,7 @@ export const days: Day[] = [
       ["19:30", "vòng-trà · hiên Núi Sam Lodge"],
       ["22:00", "ngủ"],
     ],
+    photos: [],
     tea: { where: "19:30 · hiên Núi Sam Lodge", q: "Mình đang tiếp nối điều gì?" },
   },
   {
@@ -84,6 +90,7 @@ export const days: Day[] = [
       ["18:00", "vòng-trà · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm"],
       ["21:30", "ngủ"],
     ],
+    photos: [],
     tea: { where: "18:00 · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm", q: "Có những điều chỉ khi đủ lặng, mình mới nhìn thấy." },
   },
   {
@@ -102,6 +109,7 @@ export const days: Day[] = [
       ["12:00", "cơm trưa chay"],
       ["13:00", "về TP.HCM, dự kiến tới nơi khoảng 18:30 đến 20:00"],
     ],
+    photos: [],
     tea: { where: "10:45 · sườn núi Ba Thê, nhìn xuống cánh đồng Óc Eo", q: "Sau những dòng chảy đã đi qua, điều gì sẽ còn lắng lại trong mình?" },
   },
 ];

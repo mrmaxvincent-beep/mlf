@@ -223,7 +223,6 @@ export default function TuanDu06Page() {
         {/* câu hỏi thường gặp */}
         <section className="td6-col" style={{ paddingBottom: "5rem" }}>
           <Reveal>
-            <span className="eyebrow">câu hỏi thường gặp</span>
             <FaqAccordion items={faqs} initialCount={6} collapsible={false} />
             <div style={{ marginTop: "2.6rem" }}>
               <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 06" className="cta-btn cta-btn--solid">

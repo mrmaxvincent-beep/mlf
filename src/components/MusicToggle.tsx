@@ -83,7 +83,7 @@ export function MusicToggle() {
   return (
     <>
       <div ref={host} aria-hidden="true" style={{ position: "fixed", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none", left: -10, top: -10 }} />
-      <div className="td6-music" style={{ position: "fixed", left: "1.2rem", bottom: "1.2rem", zIndex: 40, display: "flex", alignItems: "center", gap: "0.7rem" }}>
+      <div className="td6-music" style={{ position: "fixed", right: "1.2rem", bottom: "5.4rem", zIndex: 60, display: "flex", alignItems: "center", flexDirection: "row-reverse", gap: "0.7rem" }}>
         <button
           type="button"
           onClick={toggle}
@@ -106,7 +106,7 @@ export function MusicToggle() {
           </svg>
         </button>
         {on ? (
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", maxWidth: "11rem", lineHeight: 1.4 }}>{CREDIT}</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", maxWidth: "11rem", lineHeight: 1.4, textAlign: "right" }}>{CREDIT}</span>
         ) : null}
       </div>
     </>

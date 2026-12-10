@@ -56,6 +56,7 @@ export function RiverLine() {
         sign = -sign;
       }
       paths.forEach((p) => p.setAttribute("d", d));
+      svg.querySelector("path[data-f]")?.setAttribute("d", d);
       len = main.getTotalLength();
       paths.forEach((p) => {
         p.style.strokeDasharray = String(len);
@@ -81,12 +82,15 @@ export function RiverLine() {
       preserveAspectRatio="none"
       style={{ position: "absolute", left: "calc(max(0px, (100% - 46rem) / 2) - 1.1rem)", top: 0, width: W, height: "100%", pointerEvents: "none", overflow: "visible", zIndex: 1 }}
     >
-      {/* hai bờ sông bằng nét bút mực đen, thêm một nét giữa mảnh hơn */}
-      <path data-r data-main fill="none" stroke="var(--color-ink)" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} transform="translate(-9 0)" />
-      <path data-r fill="none" stroke="var(--color-ink)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} transform="translate(9 0)" />
-      <path data-r data-c fill="none" stroke="var(--color-ink)" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" opacity={0.4} />
-      {/* chấm mực trôi theo mặt nước, đúng chỗ người đọc đang tới */}
-      <circle data-dot r={3.6} cx={W / 2} cy={0} fill="var(--color-cham-dem)" stroke="var(--color-ink)" strokeWidth={1} style={{ opacity: 0, transition: "opacity .3s ease" }} />
+      {/* hai bờ sông là hai vệt sáng trắng có quầng, nét giữa mảnh hơn; thêm một vệt sáng nhỏ trôi dọc dòng chảy */}
+      <g style={{ filter: "drop-shadow(0 0 3px rgba(255,255,255,0.95)) drop-shadow(0 0 1px rgba(70,90,100,0.35))" }}>
+        <path data-r data-main fill="none" stroke="#ffffff" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" opacity={0.95} transform="translate(-9 0)" />
+        <path data-r fill="none" stroke="#ffffff" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} transform="translate(9 0)" />
+        <path data-r data-c fill="none" stroke="#ffffff" strokeWidth={0.9} strokeLinecap="round" strokeLinejoin="round" opacity={0.6} />
+      </g>
+      <path data-f className="td6-rflow" fill="none" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" opacity={0.85} style={{ filter: "drop-shadow(0 0 5px rgba(255,255,255,1))" }} />
+      {/* điểm sáng trôi theo mặt nước, đúng chỗ người đọc đang tới */}
+      <circle data-dot r={3.6} cx={W / 2} cy={0} fill="#ffffff" style={{ opacity: 0, transition: "opacity .3s ease", filter: "drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 2px rgba(70,90,100,0.4))" }} />
     </svg>
   );
 }

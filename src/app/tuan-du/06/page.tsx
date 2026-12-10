@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Breadcrumb } from "@/components/Breadcrumb";
@@ -147,20 +148,25 @@ export default function TuanDu06Page() {
             <span className="eyebrow">ba đêm, ba bến</span>
             <p style={{ ...body, marginBottom: "1.6rem" }}>{stayIntro}</p>
             <div>
-              {stays.map((s, i) => (
-                <div key={s.n} style={{ display: "grid", gridTemplateColumns: "4.5rem 1fr", gap: "1rem", padding: "1rem 0", borderTop: i === 0 ? "1px solid var(--color-mist)" : "none", borderBottom: "1px solid var(--color-mist)" }}>
-                  <span style={{ ...mono, paddingTop: "0.35rem" }}>{s.n}</span>
-                  <div>
-                    {s.photo || photoDemo ? (
-                      <div style={{ marginBottom: "0.8rem" }}>
-                        <DayPhotos photos={[s.photo ?? demoStayPhotos[i]]} />
-                      </div>
-                    ) : null}
-                    <span style={{ display: "block", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.3rem", lineHeight: 1.3, color: "var(--color-ink)" }}>{s.name}</span>
-                    <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.88rem", color: "var(--color-stone)" }}>{s.where}</span>
+              {stays.map((s, i) => {
+                const photo = s.photo ?? (photoDemo ? demoStayPhotos[i] : undefined);
+                return (
+                  <div key={s.n} style={{ display: "grid", gridTemplateColumns: "clamp(6.2rem, 26vw, 9rem) 1fr", gap: "1.1rem", alignItems: "center", padding: "0.9rem 0", borderTop: i === 0 ? "1px solid var(--color-mist)" : "none", borderBottom: "1px solid var(--color-mist)" }}>
+                    <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", overflow: "hidden", borderRadius: 4, background: "var(--color-mist)" }}>
+                      {photo?.src ? (
+                        <Image src={photo.src} alt={photo.alt} fill sizes="9rem" style={{ objectFit: "cover" }} />
+                      ) : (
+                        <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", border: "1px dashed var(--color-stone)", fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", background: "repeating-linear-gradient(135deg, transparent 0 10px, rgba(0,0,0,0.03) 10px 11px)" }}>ảnh</span>
+                      )}
+                    </div>
+                    <div>
+                      <span style={{ ...mono, display: "block", marginBottom: "0.25rem" }}>{s.n}</span>
+                      <span style={{ display: "block", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.3rem", lineHeight: 1.25, color: "var(--color-ink)" }}>{s.name}</span>
+                      <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.5, color: "var(--color-stone)" }}>{s.where}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </Reveal>
         </section>

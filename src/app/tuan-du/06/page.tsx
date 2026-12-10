@@ -223,7 +223,7 @@ export default function TuanDu06Page() {
         {/* câu hỏi thường gặp */}
         <section className="td6-col" style={{ paddingBottom: "5rem" }}>
           <Reveal>
-            <FaqAccordion items={faqs} initialCount={6} collapsible={false} />
+            <FaqAccordion items={faqs} initialCount={faqs.length} />
             <div style={{ marginTop: "2.6rem" }}>
               <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 06" className="cta-btn cta-btn--solid">
                 giữ chỗ cho tuần-du 06 <span className="ar">→</span>

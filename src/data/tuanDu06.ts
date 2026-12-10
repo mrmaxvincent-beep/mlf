@@ -37,7 +37,7 @@ export const days: Day[] = [
     title: "theo dòng",
     sub: "chạm vào mạch sống",
     route: "TP.HCM · Long Xuyên · cù lao Ông Hổ",
-    p: "Rời Sài Gòn khi trời còn tối. Tới Long Xuyên, mình qua sông sang cù lao Ông Hổ, nơi người ta đã sống cùng sông Hậu bao đời, nhà quay mặt ra sông, vườn cây chờ phù sa mỗi mùa nước về. Chiều đạp xe chầm chậm qua đường làng, ngồi với một gia đình trên cù lao, nghe họ kể sông lên sông xuống ra sao.",
+    p: "Rời Sài Gòn khi trời còn tối. Tới Long Xuyên, mình qua sông sang cù lao Ông Hổ, quê hương của Chủ tịch Tôn Đức Thắng, nơi người ta đã sống cùng sông Hậu bao đời, nhà quay mặt ra sông, vườn cây chờ phù sa mỗi mùa nước về. Chiều đạp xe chầm chậm qua đường làng, ngồi với một gia đình trên cù lao, nghe họ kể sông lên sông xuống ra sao.",
     schedule: [
       ["03:45", "thức dậy"],
       ["04:30", "khởi hành từ TP.HCM, ăn sáng dọc đường"],
@@ -50,6 +50,7 @@ export const days: Day[] = [
       ["22:00", "ngủ"],
     ],
     photos: [
+      { src: "/assets/cu-lao-ong-ho1.webp", alt: "khu lưu niệm Chủ tịch Tôn Đức Thắng giữa rừng cây trên cù lao Ông Hổ nhìn từ trên cao", caption: "khu lưu niệm Chủ tịch Tôn Đức Thắng, cù lao Ông Hổ" },
       { src: "/assets/lamnhangculaoongho.webp", alt: "người thợ làm nhang phơi những thanh nhang vàng đỏ giữa vườn chuối", caption: "làm nhang ở cù lao Ông Hổ", focus: "60% 50%" },
     ],
     tea: { where: "19:30 · hiên nhà nhìn ra sông Hậu", q: "Dòng chảy nào đã đưa mình đến hôm nay?" },

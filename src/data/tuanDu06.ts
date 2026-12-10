@@ -69,7 +69,10 @@ export const days: Day[] = [
       ["19:30", "vòng-trà · hiên Núi Sam Lodge"],
       ["22:00", "ngủ"],
     ],
-    photos: [],
+    photos: [
+      { src: "/assets/chonoilongxuyen.webp", alt: "chợ nổi Long Xuyên lúc bình minh", caption: "chợ nổi Long Xuyên" },
+      { src: "/assets/langdetchauphong.webp", alt: "hai cô gái Chăm bên khung dệt Châu Phong", caption: "làng dệt Châu Phong" },
+    ],
     tea: { where: "19:30 · hiên Núi Sam Lodge", q: "Mình đang tiếp nối điều gì?" },
   },
   {

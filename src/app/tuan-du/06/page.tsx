@@ -15,7 +15,7 @@ import { DayPhotos } from "@/components/DayPhotos";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
-import { hero, loiNgo, days, stayIntro, stays, faqs, closing, routeStops, routeTotalKm, notes, refunds, makeNen, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
+import { hero, loiNgo, days, stays, faqs, closing, routeStops, routeTotalKm, notes, refunds, makeNen, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
 
 export const metadata: Metadata = {
   title: "tuần-du 06 · điệu hoà phù sa",
@@ -146,8 +146,7 @@ export default function TuanDu06Page() {
         {/* ba đêm, ba bến */}
         <section id="luu-tru" className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "4rem" }}>
           <Reveal>
-            <span className="eyebrow">ba đêm, ba bến</span>
-            <p style={{ ...body, marginBottom: "1.6rem" }}>{stayIntro}</p>
+            <span className="eyebrow" style={{ marginBottom: "1.4rem" }}>ba đêm, ba bến</span>
             <div>
               {stays.map((s, i) => {
                 const photo = s.photo ?? (photoDemo ? demoStayPhotos[i] : undefined);

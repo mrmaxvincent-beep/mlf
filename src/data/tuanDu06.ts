@@ -104,6 +104,7 @@ export const days: Day[] = [
       { src: "/assets/tramtrasu2.webp", alt: "rừng tràm Trà Sư nhìn từ trên cao, những chiếc xuồng nối đuôi nhau", caption: "rừng tràm Trà Sư nhìn từ trên cao" },
       { src: "/assets/tramtrasu3.webp", alt: "người đội nón lá ngồi đầu xuồng giữa thảm bèo xanh", caption: "giữa thảm bèo Trà Sư" },
       { src: "/assets/tramtrasu.webp", alt: "xuồng ba lá len giữa rừng tràm Trà Sư phủ bèo xanh", caption: "rừng tràm Trà Sư · ảnh jethuynh" },
+      { src: "/assets/chuavanlinh.webp", alt: "chùa Vạn Linh và hồ trên núi Cấm nhìn từ trên cao", caption: "chùa Vạn Linh, núi Cấm" },
     ],
     tea: { where: "18:00 · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm", q: "Có những điều chỉ khi đủ lặng, mình mới nhìn thấy." },
   },

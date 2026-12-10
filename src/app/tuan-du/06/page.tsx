@@ -14,7 +14,7 @@ import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
-import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm, notes, refunds, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
+import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm, notes, refunds, makeNen, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
 
 export const metadata: Metadata = {
   title: "tuần-du 06 · điệu hoà phù sa",
@@ -177,6 +177,24 @@ export default function TuanDu06Page() {
             <span className="eyebrow">dành cho ai</span>
             {forWhom.map((p) => (
               <p key={p} style={body}>{p}</p>
+            ))}
+          </Reveal>
+        </section>
+
+        {/* điều làm nên hành trình này */}
+        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
+          <Reveal>
+            <span className="eyebrow">điều làm nên hành trình này</span>
+            {makeNen.map((it, i) => (
+              <div key={it.n} style={{ display: "flex", gap: "1.6rem", alignItems: "flex-start", paddingTop: i === 0 ? "0.6rem" : "2rem", marginTop: i === 0 ? 0 : "2rem", borderTop: i === 0 ? "none" : "1px solid var(--color-mist)" }}>
+                <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 6vw, 3rem)", lineHeight: 1, color: "var(--color-cham-dem)", minWidth: "3rem" }}>{it.n}</span>
+                <div style={{ flex: 1 }}>
+                  <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.6rem" }}>{it.label}</span>
+                  {it.body.map((p) => (
+                    <p key={p} style={{ ...body, fontSize: "0.95rem", margin: "0 0 0.8rem" }}>{p}</p>
+                  ))}
+                </div>
+              </div>
             ))}
           </Reveal>
         </section>

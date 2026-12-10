@@ -205,3 +205,10 @@ export const demoDayPhotos: DayPhoto[][] = [
   [{ alt: "bình minh ở Tà Pạ" }, { alt: "đồng thốt nốt" }, { alt: "cánh đồng Óc Eo nhìn từ Ba Thê" }],
 ];
 export const demoStayPhotos: DayPhoto[] = [{ alt: "cù lao Ông Hổ" }, { alt: "Victoria Núi Sam Lodge" }, { alt: "nơi nghỉ trên núi Cấm" }];
+
+/** Điều làm nên hành trình này (3 mục, như tuần-du 05). */
+export const makeNen = [
+  { n: "01", label: "vòng-trà", body: ["Mỗi cuối ngày là một vòng-trà. Mọi người cùng ngồi xuống, nghe kể chuyện, nhìn lại một ngày vừa đi qua: đã đến những nơi nào, điều gì đã chạm tới mình, đã thấy ra điều gì. Rồi cùng ở yên trong đó, để cảm nhận rõ hơn những gì tâm mình vừa mở ra."] },
+  { n: "02", label: "buổi cảm tâm", body: ["Hành trình có những buổi ngồi lại với nhau, gọi là buổi cảm tâm.", "Để hiểu hơn tâm mình, và đặc biệt là cảm được tâm mình đang ở đâu, ngay trong lúc nó đang ở đó: khi đứng giữa dòng sông rộng, khi bước vào một cộng đồng không phải của mình, khi chân mỏi trên con dốc núi Cấm."] },
+  { n: "03", label: "tuần-du ký", body: ["Một quyển sách nhỏ được biên soạn riêng cho chuyến đi, giới thiệu câu chuyện văn hóa và lịch sử của những nơi đi qua, từ cù lao Ông Hổ, làng Chăm Châu Giang, rừng tràm Trà Sư đến núi Cấm. Bên trong cũng có những gợi ý để cảm nhận, thực hành và ghi chép trong từng ngày của hành trình."] },
+];

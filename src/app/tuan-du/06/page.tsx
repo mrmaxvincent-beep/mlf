@@ -199,6 +199,33 @@ export default function TuanDu06Page() {
           </Reveal>
         </section>
 
+        {/* thông tin và đăng ký */}
+        <section className="td6-col" style={{ paddingBottom: "3.5rem" }}>
+          <Reveal>
+            <span className="eyebrow">thông tin và đăng ký</span>
+            <div className="info-grid" style={{ marginBottom: "2.2rem" }}>
+              <div>
+                <span style={{ ...mono, display: "block" }}>chi phí</span>
+                <span style={{ display: "block", fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "var(--color-ink)", marginTop: "0.45rem" }}>9.000.000đ / người</span>
+                <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.76rem", color: "var(--color-stone-alt)", marginTop: "0.25rem" }}>mức tạm tính khi đăng ký</span>
+              </div>
+              <div>
+                <span style={{ ...mono, display: "block" }}>số lượng tối đa</span>
+                <span style={{ display: "block", fontFamily: "var(--font-serif)", fontSize: "1.5rem", color: "var(--color-ink)", marginTop: "0.45rem" }}>15 người</span>
+              </div>
+            </div>
+            <div style={{ border: "1px solid var(--color-mist)", background: "var(--color-paper)", padding: "1.6rem 1.7rem" }}>
+              <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.9rem" }}>về chi phí</span>
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.9rem", lineHeight: 1.85, color: "var(--color-ink)", textAlign: "justify", margin: "0 0 1rem" }}>
+                Đây là một chuyến đi riêng, không phải tour thương mại có giá cố định, mà là một hành trình nhỏ nơi cả đoàn cùng chia sẻ chi phí tổ chức với nhau. Vì vậy chi phí mỗi người đóng gắn với số lượng người tham gia thật sự của chuyến: đoàn đông thì phần chi phí chung (xe, đội tổ chức, các khoản vận hành khác) được san sẻ cho nhiều người hơn nên mỗi người nhẹ hơn.
+              </p>
+              <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.9rem", lineHeight: 1.85, color: "var(--color-ink)", textAlign: "justify", margin: 0 }}>
+                Mức 9.000.000đ/người là mức tạm tính để bạn đăng ký sớm mà không phải chờ đến sát ngày mới biết chi phí. Mức cuối cùng sẽ được xác nhận khi chốt số lượng người tham gia, và được thông báo đến bạn trước ngày khởi hành.
+              </p>
+            </div>
+          </Reveal>
+        </section>
+
         {/* giữ chỗ */}
         <section className="td6-col" style={{ paddingBottom: "4.5rem" }}>
           <Reveal>

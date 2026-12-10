@@ -283,7 +283,7 @@ function Stream({ d, w, flow = true }: { d: string; w: number; flow?: boolean })
 /** ngày 01 · theo dòng: sông Hậu rộng chảy ngang giữa hai miền ruộng; giữa sông là cù lao, một ốc đảo xanh có nước ôm quanh. */
 export function VignetteRiver() {
   const d = "M-30 146 C110 118 200 176 330 148 S520 120 640 150";
-  const isle = "M250 150 C256 130 306 126 340 130 C382 132 410 140 412 150 C408 164 372 172 330 172 C288 172 256 166 250 150Z";
+  const isle = "M284 150 C288 139 316 136 336 138 C358 139 376 143 378 150 C375 159 356 163 332 163 C310 163 288 160 284 150Z";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
       <circle cx={470} cy={42} r={22} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
@@ -295,11 +295,9 @@ export function VignetteRiver() {
         <path d={isle} fill={C.leaf3} transform="translate(331 150) scale(0.84 0.7) translate(-331 -150)" stroke={C.white} strokeWidth={1.8} />
         <path d={isle} fill={C.leaf4} transform="translate(331 150) scale(0.56 0.42) translate(-331 -150)" stroke={C.white} strokeWidth={1.4} />
       </g>
-      <House x={316} y={152} s={0.8} />
-      <Tree x={286} y={156} s={0.45} />
-      <Tree x={368} y={150} s={0.42} fill={C.leaf5} />
-      <Palm x={348} y={156} s={0.5} />
-      <Palm x={270} y={160} s={0.4} />
+      <House x={324} y={153} s={0.55} />
+      <Tree x={300} y={156} s={0.32} />
+      <Palm x={352} y={157} s={0.38} />
       <Figure x={90} y={ridgeY(3, 90, 78, 10, 6, 7) + 3} s={0.7} />
       <Grain w={600} h={220} />
     </svg>

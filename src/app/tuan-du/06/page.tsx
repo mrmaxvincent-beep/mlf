@@ -108,24 +108,25 @@ export default function TuanDu06Page() {
         {days.map((d, i) => {
           const Art = vignettes[i];
           return (
-          <div key={d.n} id={`ngay-${i + 1}`} style={{ background: i === 0 ? tones[i].bg : `linear-gradient(to bottom, ${tones[i - 1].bg} 0, transparent 9rem), ${tones[i].bg}`, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
-          <section className="td6-col">
+          <div key={d.n} id={`ngay-${i + 1}`} style={{ background: i === 0 ? tones[i].bg : `linear-gradient(to bottom, ${tones[i - 1].bg} 0, transparent 9rem), ${tones[i].bg}`, borderTop: "1px solid var(--color-mist)", padding: "0 0 clamp(3.5rem, 8vw, 5.5rem)", position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "relative", overflow: "hidden", background: "var(--color-paper)", minHeight: "clamp(17rem, 46vw, 28rem)", display: "flex", alignItems: "flex-end" }}>
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
+              <Art cover />
+            </div>
+            <div className="td6-col" style={{ position: "relative", width: "100%", paddingTop: "clamp(5rem, 12vw, 7rem)", paddingBottom: "clamp(1.4rem, 4vw, 2.2rem)" }}>
+                  <div style={{ position: "relative", textShadow: "0 0 10px var(--color-paper), 0 0 4px var(--color-paper)" }}>
+                  <div style={{ display: "flex", alignItems: "baseline", gap: "1.1rem", marginBottom: "1.1rem" }}>
+                    <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(4.2rem, 16vw, 6.6rem)", lineHeight: 0.85, color: "var(--color-cham-dem)", opacity: 0.32 }}>{d.n.replace("ngày ", "")}</span>
+                    <span style={{ ...mono, color: "var(--color-cham-dem)" }}>{d.n} · {tones[i].terrain}</span>
+                  </div>
+                  <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.06, letterSpacing: "-0.015em", color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
+                  <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-stone)", margin: "0 0 1.2rem" }}>{d.sub}</p>
+                  <p style={{ ...mono, letterSpacing: "0.08em", textTransform: "none", margin: 0, color: "var(--color-ink)" }}>{d.route}</p>
+                  </div>
+            </div>
+          </div>
+          <section className="td6-col" style={{ paddingTop: "2rem" }}>
             <Reveal>
-              <div style={{ position: "relative", overflow: "hidden", borderRadius: 6, background: "var(--color-paper)", margin: "0 0 1.6rem", padding: "clamp(1.4rem, 5vw, 2.2rem)", minHeight: "clamp(13rem, 42vw, 17rem)" }}>
-                <div aria-hidden="true" style={{ position: "absolute", inset: 0 }}>
-                  <Art cover />
-                </div>
-                <div aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(100deg, color-mix(in srgb, var(--color-paper) 94%, transparent) 0%, color-mix(in srgb, var(--color-paper) 78%, transparent) 48%, color-mix(in srgb, var(--color-paper) 10%, transparent) 100%)" }} />
-                <div style={{ position: "relative" }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "1.1rem", marginBottom: "1.1rem" }}>
-                  <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(4.2rem, 16vw, 6.6rem)", lineHeight: 0.85, color: "var(--color-cham-dem)", opacity: 0.32 }}>{d.n.replace("ngày ", "")}</span>
-                  <span style={{ ...mono, color: "var(--color-cham-dem)" }}>{d.n} · {tones[i].terrain}</span>
-                </div>
-                <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.06, letterSpacing: "-0.015em", color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
-                <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-stone)", margin: "0 0 1.2rem" }}>{d.sub}</p>
-                <p style={{ ...mono, letterSpacing: "0.08em", textTransform: "none", margin: 0 }}>{d.route}</p>
-                </div>
-              </div>
               <p style={body}>{d.p}</p>
               <DayPhotos photos={d.photos.length ? d.photos : photoDemo ? demoDayPhotos[i] : []} />
 

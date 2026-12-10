@@ -108,7 +108,7 @@ export default function TuanDu06Page() {
                 <span style={{ ...mono, display: "block", color: "var(--color-ink)", marginBottom: "0.4rem" }}>lịch trong ngày</span>
                 <ul className="td6-sched">
                   {d.schedule.map(([t, x]) => (
-                    <li key={t}>
+                    <li key={t} style={x.startsWith("vòng-trà") ? { color: "var(--color-cham-dem)", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.02rem" } : undefined}>
                       <time>{t}</time>
                       <span>{x}</span>
                     </li>

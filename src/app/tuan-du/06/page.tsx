@@ -105,18 +105,15 @@ export default function TuanDu06Page() {
               <p style={body}>{d.p}</p>
 
               <div style={{ margin: "2rem 0 0.4rem" }}>
-                <Disclosure
-                  trigger={<span style={{ ...mono, color: "var(--color-ink)" }}>lịch trong ngày</span>}
-                >
-                  <ul className="td6-sched">
-                    {d.schedule.map(([t, x]) => (
-                      <li key={t}>
-                        <time>{t}</time>
-                        <span>{x}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Disclosure>
+                <span style={{ ...mono, display: "block", color: "var(--color-ink)", marginBottom: "0.4rem" }}>lịch trong ngày</span>
+                <ul className="td6-sched">
+                  {d.schedule.map(([t, x]) => (
+                    <li key={t}>
+                      <time>{t}</time>
+                      <span>{x}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div style={{ marginTop: "2.2rem", paddingLeft: "1.2rem", borderLeft: "1px solid var(--color-cham-dem)" }}>

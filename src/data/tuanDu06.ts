@@ -87,7 +87,7 @@ export const days: Day[] = [
     title: "lắng đọng",
     sub: "giữa rừng xanh, nghe tiếng thời gian",
     route: "Trà Sư · Văn Giáo · núi Cấm",
-    p: "Sáng sớm, xuồng ba lá đưa mình vào rừng tràm, nhịp chèo chậm tới mức nghe rõ tiếng chim gọi bầy. Giữa rừng, cả đoàn ngồi yên ba mươi phút, không nói gì. Rồi về Văn Giáo xem người Khmer dệt vải, ghé bếp đường thốt nốt thơm khét, trước khi lên núi Cấm, nơi mây hay sà xuống sân chùa vào mùa mưa.",
+    p: "Sáng sớm, xuồng ba lá đưa mình vào rừng tràm, nhịp chèo chậm tới mức nghe rõ tiếng chim gọi bầy. Rồi về Văn Giáo xem người Khmer dệt vải, ghé bếp đường thốt nốt thơm khét, trước khi lên núi Cấm, nơi mây hay sà xuống sân chùa vào mùa mưa.",
     schedule: [
       ["05:00", "thức dậy"],
       ["05:45", "trả phòng, đi rừng tràm Trà Sư"],

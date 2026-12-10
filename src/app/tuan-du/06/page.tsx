@@ -149,6 +149,11 @@ export default function TuanDu06Page() {
                 <div key={s.n} style={{ display: "grid", gridTemplateColumns: "4.5rem 1fr", gap: "1rem", padding: "1rem 0", borderTop: i === 0 ? "1px solid var(--color-mist)" : "none", borderBottom: "1px solid var(--color-mist)" }}>
                   <span style={{ ...mono, paddingTop: "0.35rem" }}>{s.n}</span>
                   <div>
+                    {s.photo ? (
+                      <div style={{ marginBottom: "0.8rem" }}>
+                        <DayPhotos photos={[s.photo]} />
+                      </div>
+                    ) : null}
                     <span style={{ display: "block", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.3rem", lineHeight: 1.3, color: "var(--color-ink)" }}>{s.name}</span>
                     <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.88rem", color: "var(--color-stone)" }}>{s.where}</span>
                   </div>

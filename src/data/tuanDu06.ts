@@ -116,7 +116,7 @@ export const days: Day[] = [
 
 export const stayIntro = "Đêm đầu ngủ bên sông, đêm thứ hai lưng chừng núi Sam, đêm cuối trên núi Cấm giữa mây Thất Sơn. Mỗi đêm cao thêm một chút, xa sông thêm một chút.";
 
-export const stays = [
+export const stays: { n: string; name: string; where: string; photo?: DayPhoto }[] = [
   { n: "đêm 1", name: "cù lao Ông Hổ", where: "Long Xuyên, giữa sông Hậu" },
   { n: "đêm 2", name: "Victoria Núi Sam Lodge", where: "Châu Đốc, lưng chừng núi Sam" },
   { n: "đêm 3", name: "trên núi Cấm", where: "Tri Tôn, Thất Sơn" },

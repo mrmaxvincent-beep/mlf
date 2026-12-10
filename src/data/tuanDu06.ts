@@ -136,7 +136,7 @@ export const stayIntro = "Đêm đầu ngủ bên sông, đêm thứ hai lưng c
 
 export const stays: { n: string; name: string; where: string; photo?: DayPhoto }[] = [
   { n: "đêm 1", name: "cù lao Ông Hổ", where: "Long Xuyên, giữa sông Hậu" },
-  { n: "đêm 2", name: "Victoria Núi Sam Lodge", where: "Châu Đốc, lưng chừng núi Sam" },
+  { n: "đêm 2", name: "Victoria Núi Sam Lodge", where: "Châu Đốc, lưng chừng núi Sam", photo: { src: "/assets/victoria-nui-sam-lodge-3.webp", alt: "mái ngói và sân thượng Victoria Núi Sam Lodge nhìn ra đồng lúa" } },
   { n: "đêm 3", name: "trên núi Cấm", where: "Tri Tôn, Thất Sơn" },
 ];
 

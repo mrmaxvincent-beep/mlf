@@ -49,7 +49,9 @@ export const days: Day[] = [
       ["19:30", "vòng-trà · hiên nhà nhìn ra sông Hậu"],
       ["22:00", "ngủ"],
     ],
-    photos: [],
+    photos: [
+      { src: "/assets/lamnhangculaoongho.webp", alt: "người thợ làm nhang phơi những thanh nhang vàng đỏ giữa vườn chuối", caption: "làm nhang ở cù lao Ông Hổ", focus: "60% 50%" },
+    ],
     tea: { where: "19:30 · hiên nhà nhìn ra sông Hậu", q: "Dòng chảy nào đã đưa mình đến hôm nay?" },
   },
   {

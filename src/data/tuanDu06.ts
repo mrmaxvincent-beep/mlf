@@ -93,7 +93,9 @@ export const days: Day[] = [
       ["18:00", "vòng-trà · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm"],
       ["21:30", "ngủ"],
     ],
-    photos: [],
+    photos: [
+      { src: "/assets/tramtrasu.webp", alt: "xuồng ba lá len giữa rừng tràm Trà Sư phủ bèo xanh", caption: "rừng tràm Trà Sư · ảnh jethuynh" },
+    ],
     tea: { where: "18:00 · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm", q: "Có những điều chỉ khi đủ lặng, mình mới nhìn thấy." },
   },
   {
@@ -112,7 +114,10 @@ export const days: Day[] = [
       ["12:00", "cơm trưa chay"],
       ["13:00", "về TP.HCM, dự kiến tới nơi khoảng 18:30 đến 20:00"],
     ],
-    photos: [],
+    photos: [
+      { src: "/assets/chuatapa.webp", alt: "chùa Khmer vàng trên đồi dưới chân núi Tà Pạ", caption: "chùa Tà Pạ" },
+      { src: "/assets/nuisap.webp", alt: "con kênh uốn giữa cánh đồng lúa nhìn từ trên cao", caption: "cánh đồng nhìn từ núi Sập" },
+    ],
     tea: { where: "10:45 · sườn núi Ba Thê, nhìn xuống cánh đồng Óc Eo", q: "Sau những dòng chảy đã đi qua, điều gì sẽ còn lắng lại trong mình?" },
   },
 ];

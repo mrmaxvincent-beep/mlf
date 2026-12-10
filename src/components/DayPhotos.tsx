@@ -16,6 +16,8 @@ export function DayPhotos({ photos, ratio = "3 / 2" }: { photos: DayPhoto[]; rat
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduce, setReduce] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const box = useRef<HTMLElement | null>(null);
   const startX = useRef<number | null>(null);
   const n = photos.length;
 
@@ -28,12 +30,20 @@ export function DayPhotos({ photos, ratio = "3 / 2" }: { photos: DayPhoto[]; rat
   }, []);
 
   useEffect(() => {
-    if (n < 2 || paused || reduce) return;
+    if (n < 2 || paused || reduce || !visible) return;
     const t = window.setInterval(() => {
       if (!document.hidden) setI((v) => (v + 1) % n);
     }, INTERVAL);
     return () => window.clearInterval(t);
-  }, [n, paused, reduce]);
+  }, [n, paused, reduce, visible]);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [n]);
 
   if (!n) return null;
   const go = (d: number) => setI((v) => (v + d + n) % n);
@@ -41,6 +51,7 @@ export function DayPhotos({ photos, ratio = "3 / 2" }: { photos: DayPhoto[]; rat
 
   return (
     <figure
+      ref={box}
       style={{ margin: "0 0 1.8rem" }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}

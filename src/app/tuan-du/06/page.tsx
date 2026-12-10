@@ -9,6 +9,7 @@ import { Disclosure } from "@/components/Disclosure";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
 import { RouteMap } from "@/components/RouteMap";
+import { TuanDu06Nav } from "@/components/TuanDu06Nav";
 import { DayPhotos } from "@/components/DayPhotos";
 import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -73,6 +74,7 @@ export default function TuanDu06Page() {
       {/* ============ THÂN TRANG: dòng sông chạy dọc lề trái ============ */}
       <div style={{ position: "relative", overflowX: "clip" }}>
         <RiverLine />
+        <TuanDu06Nav days={days.length} formHref="https://forms.gle/fBbYr3dUDHqZkh9bA" />
 
         {/* lời ngỏ */}
         <section className="td6-col" style={{ paddingTop: "3rem", paddingBottom: "6rem" }}>
@@ -101,7 +103,7 @@ export default function TuanDu06Page() {
         {days.map((d, i) => {
           const Art = vignettes[i];
           return (
-          <div key={d.n} style={{ background: tones[i].bg, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
+          <div key={d.n} id={`ngay-${i + 1}`} style={{ background: tones[i].bg, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
           <section className="td6-col">
             <Reveal>
               <div style={{ position: "relative" }}>
@@ -143,7 +145,7 @@ export default function TuanDu06Page() {
         })}
 
         {/* ba đêm, ba bến */}
-        <section className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
+        <section id="luu-tru" className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
           <Reveal>
             <span className="eyebrow">ba đêm, ba bến</span>
             <p style={{ ...body, marginBottom: "1.6rem" }}>{stayIntro}</p>
@@ -200,7 +202,7 @@ export default function TuanDu06Page() {
         </section>
 
         {/* thông tin và đăng ký */}
-        <section className="td6-col" style={{ paddingBottom: "3.5rem" }}>
+        <section id="dang-ky" className="td6-col" style={{ paddingBottom: "3.5rem" }}>
           <Reveal>
             <span className="eyebrow">thông tin và đăng ký</span>
             <div className="info-grid" style={{ marginBottom: "2.2rem" }}>

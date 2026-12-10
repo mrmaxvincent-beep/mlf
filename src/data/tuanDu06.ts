@@ -71,6 +71,9 @@ export const days: Day[] = [
     ],
     photos: [
       { src: "/assets/chonoi.webp", alt: "xuồng bán hàng trên sông nhìn từ cao", caption: "chợ nổi, bán hàng trên xuồng", focus: "50% 45%" },
+      { src: "/assets/chonoi1.webp", alt: "hai chiếc ghe chở đầy dừa trên sông nhìn từ trên cao", caption: "ghe dừa ở chợ nổi", focus: "50% 50%" },
+      { src: "/assets/chonoi2.webp", alt: "người phụ nữ chèo xuồng bán nước giữa chợ nổi lúc sớm", caption: "chèo xuồng giữa chợ nổi", focus: "40% 50%" },
+      { src: "/assets/chonoi3.webp", alt: "hai cô bán hàng cười trên ghe dừa, ly cà phê đá bên cạnh", caption: "cà phê trên ghe", focus: "50% 40%" },
       { src: "/assets/chonoilongxuyen.webp", alt: "chợ nổi Long Xuyên lúc bình minh", caption: "chợ nổi Long Xuyên" },
       { src: "/assets/langdetchauphong.webp", alt: "hai cô gái Chăm bên khung dệt Châu Phong", caption: "làng dệt Châu Phong" },
     ],

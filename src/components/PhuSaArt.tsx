@@ -90,14 +90,14 @@ function ridgeY(k: number, x: number, y0: number, step: number, amp: number, see
   return y0 + k * step + amp * Math.sin(x / per + ph) + amp * 0.45 * Math.sin(x / (per * 0.42) + ph2);
 }
 
-function Ridges({ x0, x1, y0, step, n, amp, seed, bottom, stroke = C.white, sw = 2.4 }: { x0: number; x1: number; y0: number; step: number; n: number; amp: number; seed: number; bottom: number; stroke?: string; sw?: number }) {
+function Ridges({ x0, x1, y0, step, n, amp, seed, bottom, stroke = C.white, sw = 2.4, colors = bandColors }: { x0: number; x1: number; y0: number; step: number; n: number; amp: number; seed: number; bottom: number; stroke?: string; sw?: number; colors?: string[] }) {
   return (
     <g>
       {Array.from({ length: n }, (_, k) => {
         let d = `M${x0} ${ridgeY(k, x0, y0, step, amp, seed).toFixed(1)}`;
         for (let x = x0 + 10; x <= x1; x += 10) d += ` L${x} ${ridgeY(k, x, y0, step, amp, seed).toFixed(1)}`;
         d += ` L${x1} ${bottom} L${x0} ${bottom} Z`;
-        const fill = bandColors[Math.min(bandColors.length - 1, Math.floor((k / n) * bandColors.length))];
+        const fill = colors[Math.min(colors.length - 1, Math.floor((k / n) * colors.length))];
         return <path key={k} d={d} fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />;
       })}
     </g>
@@ -219,15 +219,19 @@ function Patch({ d, fill, hatch = true }: { d: string; fill: string; hatch?: boo
 export function HeroScene() {
   const ridge = { y0: 214, step: 17, n: 10, amp: 15, seed: 5 };
   const fig = (k: number, x: number) => ridgeY(k, x, ridge.y0, ridge.step, ridge.amp, ridge.seed);
-  const riverD = "M-60 452 C120 486 250 410 410 450 S650 520 790 462 S1030 408 1270 456";
+  // bờ trái và bờ phải của sông: hẹp ở chân trời, rộng dần khi tới gần
+  const riverL = "M582 394 C600 424 470 452 500 490 S470 540 380 620";
+  const riverR = "M618 394 C660 424 640 452 700 490 S800 540 860 620";
+  const riverFill = `${riverL} L860 620 C800 540 760 528 700 490 C640 452 660 424 618 394 Z`;
   return (
     <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ display: "block", width: "100%", height: "100%" }}>
       <defs>
-        <linearGradient id="ps-hero-ground" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={C.mist} stopOpacity={0.9} />
-          <stop offset="0.55" stopColor={C.mist} stopOpacity={0.45} />
-          <stop offset="1" stopColor={C.mist} stopOpacity={0} />
-        </linearGradient>
+        <clipPath id="ps-hero-river">
+          <path d={riverFill} />
+        </clipPath>
+        <clipPath id="ps-hero-fields">
+          <path d={`M-60 394 H1260 V700 H-60 Z ${riverFill}`} clipRule="evenodd" />
+        </clipPath>
         <clipPath id="ps-hero-clip">
           <rect x={-60} y={0} width={1320} height={392} />
         </clipPath>
@@ -246,21 +250,40 @@ export function HeroScene() {
       <Figure x={520} y={fig(4, 520) + 4} s={1} flip />
       <Figure x={930} y={fig(3, 930) + 4} s={1.05} />
 
-      {/* màu nước: nền đất và các mảng đồng tâm */}
-      <g filter="url(#ps-wobble)">
-        <path d="M-60 380 C160 352 380 396 620 374 S1010 352 1260 380 L1260 520 L-60 520Z" fill="url(#ps-hero-ground)" />
-        <path d="M-60 380 C160 352 380 396 620 374 S1010 352 1260 380" fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
-        <River d={riverD} />
-      </g>
-      <g className="td6-flow" style={{ opacity: 0.9 }}>
-        <Wave x={-200} y={500} len={1700} stroke={C.deep} opacity={0.22} />
+      {/* cánh đồng bao la hai bên, dòng sông chảy ở giữa và rộng dần về phía người xem */}
+      <g clipPath="url(#ps-hero-fields)">
+        <g filter="url(#ps-wobble)">
+          <Ridges x0={-60} x1={1260} y0={398} step={30} n={7} amp={9} seed={21} bottom={700} colors={[C.leaf1, C.leaf2, C.leaf1, C.leaf2, C.leaf3, C.leaf2]} />
+        </g>
       </g>
 
-      {/* nhà nhỏ */}
-      <House x={300} y={392} s={0.8} />
-      <House x={980} y={384} s={0.9} />
-      <Palm x={150} y={398} s={0.75} />
-      <Palm x={1070} y={392} s={0.7} />
+      <g filter="url(#ps-wobble)">
+        {/* nhà nằm giữa ruộng, ruộng bọc quanh nhà */}
+        <Patch d="M170 452 C190 430 300 426 350 440 C392 452 386 486 340 496 C280 506 180 500 170 452Z" fill={C.leaf3} />
+        <Patch d="M860 470 C880 448 990 442 1050 456 C1096 468 1088 504 1040 514 C970 526 870 520 860 470Z" fill={C.leaf3} />
+        {/* dòng sông */}
+        <path d={riverFill} fill={C.white} />
+        <path d={riverFill} fill={C.river} opacity={0.55} transform="translate(0 0)" />
+        <path d={riverL} fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
+        <path d={riverR} fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
+      </g>
+      <g clipPath="url(#ps-hero-river)">
+        <g className="td6-flow" style={{ opacity: 0.9 }}>
+          <Wave x={-200} y={430} len={1700} stroke={C.deep} opacity={0.22} />
+          <Wave x={-160} y={470} len={1700} stroke={C.deep} opacity={0.22} />
+          <Wave x={-220} y={515} len={1700} stroke={C.deep} opacity={0.22} />
+        </g>
+      </g>
+
+      {/* nhà, cây, cọ trên ruộng */}
+      <House x={262} y={470} s={1.15} />
+      <Tree x={206} y={474} s={0.55} />
+      <Tree x={330} y={478} s={0.5} fill={C.leaf5} />
+      <House x={956} y={490} s={1.2} />
+      <Tree x={900} y={494} s={0.55} />
+      <Tree x={1020} y={498} s={0.5} fill={C.leaf5} />
+      <Palm x={110} y={420} s={0.75} />
+      <Palm x={1110} y={418} s={0.7} />
 
       <Grain w={1200} h={560} />
     </svg>

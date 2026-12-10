@@ -143,7 +143,7 @@ export default function TuanDu06Page() {
         })}
 
         {/* ba đêm, ba bến */}
-        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
+        <section className="td6-col" style={{ paddingTop: "7rem", paddingBottom: "6rem" }}>
           <Reveal>
             <span className="eyebrow">ba đêm, ba bến</span>
             <p style={{ ...body, marginBottom: "1.6rem" }}>{stayIntro}</p>
@@ -182,7 +182,7 @@ export default function TuanDu06Page() {
         </section>
 
         {/* chú ý: tinh thần, ăn uống, chỗ ở, năng lượng chung */}
-        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "2.6rem" }}>
           <Reveal>
             <span className="eyebrow">chú ý</span>
             <div style={{ borderTop: "1px solid var(--color-mist)" }}>
@@ -198,7 +198,7 @@ export default function TuanDu06Page() {
         </section>
 
         {/* chính sách hoàn hủy */}
-        <section className="td6-col" style={{ paddingBottom: "5rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "1.4rem" }}>
           <Reveal>
             <Accordion label="chính sách hoàn hủy">
               <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.9rem" }}>1. huỷ từ phía người tham gia</span>
@@ -227,7 +227,7 @@ export default function TuanDu06Page() {
         </section>
 
         {/* câu hỏi thường gặp */}
-        <section className="td6-col" style={{ paddingBottom: "5rem" }}>
+        <section className="td6-col" style={{ paddingBottom: "4rem" }}>
           <Reveal>
             <FaqAccordion items={faqs} initialCount={faqs.length} />
             <div style={{ marginTop: "2.6rem" }}>

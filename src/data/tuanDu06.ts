@@ -121,6 +121,7 @@ export const days: Day[] = [
     ],
     photos: [
       { src: "/assets/congtroitriton.webp", alt: "cổng chùa Khmer ba tháp, xe máy chạy qua giữa đồng", caption: "cổng trời Tri Tôn", focus: "50% 62%" },
+      { src: "/assets/chuasoaiso.webp", alt: "chùa Soài So lên đèn lúc hoàng hôn, ruộng nước phản chiếu trời đỏ", caption: "chùa Soài So", focus: "50% 60%" },
       { src: "/assets/tapa.webp", alt: "thung lũng Tà Pạ lúc nắng sớm, con đường uốn giữa ruộng dưới chân núi", caption: "thung lũng Tà Pạ" },
       { src: "/assets/chuatapa.webp", alt: "chùa Khmer vàng trên đồi dưới chân núi Tà Pạ", caption: "chùa Tà Pạ" },
       { src: "/assets/thotnot.webp", alt: "đồng thốt nốt và ruộng lúa chiều nắng dưới chân núi", caption: "đồng thốt nốt · ảnh Việt Anh" },

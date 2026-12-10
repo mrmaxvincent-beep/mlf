@@ -258,9 +258,6 @@ export function HeroScene() {
       </g>
 
       <g filter="url(#ps-wobble)">
-        {/* nhà nằm giữa ruộng, ruộng bọc quanh nhà */}
-        <Patch d="M170 452 C190 430 300 426 350 440 C392 452 386 486 340 496 C280 506 180 500 170 452Z" fill={C.leaf3} />
-        <Patch d="M860 470 C880 448 990 442 1050 456 C1096 468 1088 504 1040 514 C970 526 870 520 860 470Z" fill={C.leaf3} />
         {/* dòng sông */}
         <path d={riverFill} fill={C.white} />
         <path d={riverFill} fill={C.river} opacity={0.55} transform="translate(0 0)" />
@@ -277,11 +274,7 @@ export function HeroScene() {
 
       {/* nhà, cây, cọ trên ruộng */}
       <House x={262} y={470} s={1.15} />
-      <Tree x={206} y={474} s={0.55} />
-      <Tree x={330} y={478} s={0.5} fill={C.leaf5} />
       <House x={956} y={490} s={1.2} />
-      <Tree x={900} y={494} s={0.55} />
-      <Tree x={1020} y={498} s={0.5} fill={C.leaf5} />
       <Palm x={110} y={420} s={0.75} />
       <Palm x={1110} y={418} s={0.7} />
 

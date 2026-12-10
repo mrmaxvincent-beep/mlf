@@ -56,7 +56,7 @@ export default function TuanDu06Page() {
       <Header />
 
       {/* ============ HERO ============ */}
-      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(16rem, 46vw, 30rem)" }}>
+      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(16rem, 31vw, 40rem)" }}>
         <div className="wrap" style={{ paddingTop: "6.5rem", textAlign: "center" }}>
           <Breadcrumb trail={[{ label: "tuần-du", href: routes.tuanDu }, { label: "tuần-du 06" }]} />
           <span className="eyebrow td6-rise" style={{ marginTop: "3rem", animationDelay: "0.1s" }}>{hero.number}</span>
@@ -70,7 +70,7 @@ export default function TuanDu06Page() {
           </p>
           <p className="td6-rise" style={{ ...mono, margin: 0, animationDelay: "2.1s" }}>{hero.meta.join("  ·  ")}</p>
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(16rem, 46vw, 30rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 92%, transparent)", maskImage: "linear-gradient(to bottom, #000 92%, transparent)" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(16rem, 31vw, 40rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 92%, transparent)", maskImage: "linear-gradient(to bottom, #000 92%, transparent)" }}>
           <HeroScene />
         </div>
       </div>

@@ -217,68 +217,40 @@ function Patch({ d, fill, hatch = true }: { d: string; fill: string; hatch?: boo
 /* HERO                                                                 */
 /* ------------------------------------------------------------------ */
 export function HeroScene() {
-  const ridge = { y0: 214, step: 17, n: 10, amp: 15, seed: 5 };
+  // một hệ dải ruộng liền mạch từ xa tới gần; sông chảy ngang, song song với các dải ruộng
+  const ridge = { y0: 214, step: 17, n: 20, amp: 15, seed: 5 };
   const fig = (k: number, x: number) => ridgeY(k, x, ridge.y0, ridge.step, ridge.amp, ridge.seed);
-  // bờ trái và bờ phải của sông: hẹp ở chân trời, rộng dần khi tới gần
-  const riverL = "M582 394 C600 424 470 452 500 490 S470 540 380 620";
-  const riverR = "M618 394 C660 424 640 452 700 490 S800 540 860 620";
-  const riverFill = `${riverL} L860 620 C800 540 760 528 700 490 C640 452 660 424 618 394 Z`;
+  const colors = [C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf4, C.leaf5, C.leaf5, C.leaf4, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1];
+  const riverD = "M-330 450 C-120 414 60 482 300 452 S640 414 860 456 S1250 490 1530 444";
   return (
-    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ display: "block", width: "100%", height: "100%" }}>
-      <defs>
-        <clipPath id="ps-hero-river">
-          <path d={riverFill} />
-        </clipPath>
-        <clipPath id="ps-hero-fields">
-          <path d={`M-60 394 H1260 V700 H-60 Z ${riverFill}`} clipRule="evenodd" />
-        </clipPath>
-        <clipPath id="ps-hero-clip">
-          <rect x={-60} y={0} width={1320} height={392} />
-        </clipPath>
-      </defs>
-
+    <svg viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ display: "block", width: "100%", height: "100%" }}>
       {/* nắng tròn */}
       <circle cx={880} cy={150} r={40} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
 
-      {/* dải đồi sọc */}
-      <g clipPath="url(#ps-hero-clip)">
-        <g filter="url(#ps-wobble)">
-          <Ridges x0={-60} x1={1260} y0={ridge.y0} step={ridge.step} n={ridge.n} amp={ridge.amp} seed={ridge.seed} bottom={700} />
-        </g>
+      {/* dải ruộng nhiều lớp, từ xa tới gần */}
+      <g filter="url(#ps-wobble)">
+        <Ridges x0={-330} x1={1530} y0={ridge.y0} step={ridge.step} n={ridge.n} amp={ridge.amp} seed={ridge.seed} bottom={720} colors={colors} />
       </g>
       <Figure x={190} y={fig(2, 190) + 4} s={1.15} />
       <Figure x={520} y={fig(4, 520) + 4} s={1} flip />
       <Figure x={930} y={fig(3, 930) + 4} s={1.05} />
 
-      {/* cánh đồng bao la hai bên, dòng sông chảy ở giữa và rộng dần về phía người xem */}
-      <g clipPath="url(#ps-hero-fields)">
-        <g filter="url(#ps-wobble)">
-          <Ridges x0={-60} x1={1260} y0={398} step={30} n={7} amp={9} seed={21} bottom={700} colors={[C.leaf1, C.leaf2, C.leaf1, C.leaf2, C.leaf3, C.leaf2]} />
-        </g>
-      </g>
-
+      {/* dòng sông ngang, uốn nhẹ giữa hai miền ruộng */}
       <g filter="url(#ps-wobble)">
-        {/* dòng sông */}
-        <path d={riverFill} fill={C.white} />
-        <path d={riverFill} fill={C.river} opacity={0.55} transform="translate(0 0)" />
-        <path d={riverL} fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
-        <path d={riverR} fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
-      </g>
-      <g clipPath="url(#ps-hero-river)">
-        <g className="td6-flow" style={{ opacity: 0.9 }}>
-          <Wave x={-200} y={430} len={1700} stroke={C.deep} opacity={0.22} />
-          <Wave x={-160} y={470} len={1700} stroke={C.deep} opacity={0.22} />
-          <Wave x={-220} y={515} len={1700} stroke={C.deep} opacity={0.22} />
-        </g>
+        <River d={riverD} w={26} />
+        <path className="td6-rflow" d={riverD} fill="none" stroke={C.white} strokeWidth={1.6} strokeLinecap="round" opacity={0.9} />
       </g>
 
-      {/* nhà, cây, cọ trên ruộng */}
-      <House x={262} y={470} s={1.15} />
-      <House x={956} y={490} s={1.2} />
-      <Palm x={110} y={420} s={0.75} />
-      <Palm x={1110} y={418} s={0.7} />
+      {/* nhà và cọ đứng thẳng trên dải ruộng, hai bên bờ */}
+      <House x={300} y={426} s={1.15} />
+      <House x={1010} y={506} s={1.2} />
+      <Palm x={110} y={430} s={0.75} />
+      <Palm x={1180} y={426} s={0.7} />
+      <Palm x={560} y={512} s={0.7} />
 
-      <Grain w={1200} h={560} />
+      <g transform="translate(-300 0)">
+        <Grain w={1800} h={560} />
+      </g>
     </svg>
   );
 }

@@ -4285,3 +4285,7 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 @media (prefers-reduced-motion: reduce) {
   .td6-rise { animation: none; opacity: 1; }
 }
+
+.td6-rflow { stroke-dasharray: 16 22; animation: td6-rdash 5s linear infinite; }
+@keyframes td6-rdash { to { stroke-dashoffset: -76; } }
+@media (prefers-reduced-motion: reduce) { .td6-rflow { animation: none; } }

@@ -422,49 +422,77 @@ function Melaleuca({ x, base, h, r, fill = C.leaf5 }: { x: number; base: number;
   );
 }
 
-/** ngày 03 · lắng đọng: rừng tràm nhìn ngang ngang mặt nước, thảm bèo xanh hai bên, lạch nước sáng chạy giữa và chiếc xuồng ba lá. */
+/** ngày 03 · lắng đọng: rừng tràm ngập nước, thân cây đứng dày trong nước xanh thẫm, bóng đổ dưới mặt nước, vài mảng bèo nhỏ và chiếc xuồng ba lá len giữa các gốc tràm. */
 export function VignetteForest() {
-  const far: [number, number][] = [[28, 0], [84, 0], [152, 0], [232, 0], [372, 0], [448, 0], [516, 0], [574, 0]];
-  const mid: [number, number][] = [[18, 0], [128, 0], [204, 0], [410, 0], [496, 0], [586, 0]];
+  const xsFar = [14, 52, 96, 140, 186, 232, 280, 330, 380, 426, 470, 514, 556, 592];
+  const xsMid = [30, 88, 150, 214, 262, 346, 404, 462, 526, 580];
+  const bem: [number, number, number][] = [[70, 150, 22], [180, 176, 16], [250, 138, 14], [420, 160, 20], [480, 190, 14], [540, 142, 16]];
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      {/* sương xa và dải tán rừng mờ phía chân trời */}
-      <rect width={600} height={110} fill={C.mist} />
+      {/* sương mờ và khối tán rừng dày phía xa */}
+      <rect width={600} height={112} fill={C.mist} />
       <g filter="url(#ps-wobble-s)">
-        <Ridges x0={-30} x1={630} y0={86} step={6} n={4} amp={4} seed={41} bottom={112} sw={1.6} colors={[C.sage, C.sage2, C.sage2, C.teal]} />
+        <Ridges x0={-30} x1={630} y0={74} step={7} n={5} amp={5} seed={41} bottom={116} sw={1.6} colors={[C.sage2, C.leaf3, C.leaf4, C.leaf5, C.deep]} />
       </g>
-      {/* mặt nước phủ bèo, lạch sáng ở giữa */}
+      {/* nước ngập: xanh sẫm hơn ở dưới, vài mảng bèo nhỏ nổi lên */}
       <g filter="url(#ps-wobble-s)">
-        <rect x={-20} y={106} width={650} height={130} fill={C.leaf2} />
-        <rect x={-20} y={106} width={650} height={130} fill="url(#ps-fleck)" opacity={0.6} />
-        <path d="M258 232 C258 188 294 156 288 128 L290 106 L312 106 L314 128 C322 156 352 188 352 232Z" fill={C.river} stroke={C.white} strokeWidth={3.4} strokeLinejoin="round" />
-        <path d="M258 232 C258 188 294 156 288 128 L290 106 L312 106 L314 128 C322 156 352 188 352 232Z" fill={C.riverDeep} opacity={0.22} transform="translate(300 200) scale(0.55 1) translate(-300 -200)" />
+        <rect x={-20} y={108} width={650} height={130} fill={C.river} />
+        <rect x={-20} y={108} width={650} height={130} fill={C.riverDeep} opacity={0.38} />
+        {bem.map(([x, y, w]) => (
+          <g key={`b${x}`}>
+            <ellipse cx={x} cy={y} rx={w} ry={w * 0.28} fill={C.leaf2} />
+            <ellipse cx={x} cy={y} rx={w} ry={w * 0.28} fill="url(#ps-fleck)" opacity={0.8} />
+          </g>
+        ))}
       </g>
-      <g className="td6-flow">
-        <Wave x={-200} y={150} len={900} stroke={C.deep} opacity={0.0} />
-      </g>
-      {/* hàng cây xa nhỏ, rồi trung, rồi hai cây lớn ở sát người xem */}
-      {far.map(([x], i) => (
-        <Melaleuca key={`f${x}`} x={x} base={110} h={30 + (i % 3) * 6} r={8 + (i % 2) * 2} fill={i % 2 ? C.leaf4 : C.leaf5} />
+      {/* hàng tràm xa nhỏ, trung, rồi hai cây lớn sát người xem */}
+      {xsFar.map((x, i) => (
+        <Melaleuca key={`f${x}`} x={x} base={114 + (i % 3) * 2} h={30 + (i % 4) * 6} r={8 + (i % 2) * 2} fill={i % 2 ? C.leaf4 : C.leaf5} />
       ))}
-      {mid.map(([x], i) => (
-        <Melaleuca key={`m${x}`} x={x} base={130} h={50 + (i % 3) * 8} r={12 + (i % 2) * 2} fill={i % 2 ? C.deep : C.leaf5} />
+      {xsMid.map((x, i) => (
+        <Melaleuca key={`m${x}`} x={x} base={136 + (i % 3) * 3} h={52 + (i % 3) * 8} r={12 + (i % 2) * 2} fill={i % 2 ? C.deep : C.leaf5} />
       ))}
-      <Melaleuca x={60} base={172} h={92} r={20} fill={C.leaf5} />
-      <Melaleuca x={548} base={176} h={98} r={22} fill={C.deep} />
-      {/* xuồng ba lá và người chèo */}
+      <Melaleuca x={46} base={176} h={96} r={21} fill={C.leaf5} />
+      <Melaleuca x={560} base={180} h={102} r={23} fill={C.deep} />
+      {/* xuồng ba lá len giữa các gốc tràm */}
       <g>
-        <path d="M270 184 Q300 198 330 184 L324 192 Q300 202 276 192Z" fill={C.roof} stroke={C.white} strokeWidth={1.6} strokeLinejoin="round" />
+        <path d="M262 184 Q300 198 338 184 L331 193 Q300 203 269 193Z" fill={C.roof} stroke={C.white} strokeWidth={1.6} strokeLinejoin="round" />
         <Figure x={300} y={187} s={0.85} />
-        <path d="M312 186 L338 206" stroke={C.ink} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
+        <path d="M314 186 L342 207" stroke={C.ink} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
       </g>
       <g className="td6-flow">
-        <Wave x={-200} y={206} len={900} stroke={C.deep} opacity={0.2} />
+        <Wave x={-200} y={206} len={900} stroke={C.white} opacity={0.45} />
+        <Wave x={-180} y={160} len={900} stroke={C.white} opacity={0.3} />
       </g>
       <Grain w={600} h={220} />
     </svg>
   );
 }
+
+/** thốt nốt: thân thẳng cao hơi phình, tán lá quạt xoè tròn trên đỉnh, vài chùm quả nâu. */
+function SugarPalm({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+  const top = -66;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" strokeLinecap="round">
+      <path d={`M0 0 C1.6 -22 -1.2 -44 0 ${top}`} stroke={C.ink} strokeWidth={3} opacity={0.78} />
+      {[-165, -140, -115, -90, -65, -40, -15].map((deg) => {
+        const r = (deg * Math.PI) / 180;
+        const ex = Math.cos(r) * 21;
+        const ey = top + Math.sin(r) * 15;
+        return <path key={deg} d={`M0 ${top} Q${ex * 0.55} ${top + Math.sin(r) * 15 - 6} ${ex} ${ey}`} stroke={C.leaf5} strokeWidth={2.6} />;
+      })}
+      <circle cx={-3} cy={top + 3} r={2.4} fill={C.roof} stroke="none" />
+      <circle cx={3} cy={top + 4} r={2.4} fill={C.roof} stroke="none" />
+    </g>
+  );
+}
+
+/** [hàng ruộng (k), cỡ, các vị trí x] của các hàng thốt nốt trong tranh ngày 04. */
+const palmRows: [number, number, number[]][] = [
+  [1, 0.42, [22, 66, 110, 154, 198, 242, 286, 330, 374, 418, 462, 506, 550, 594]],
+  [4, 0.62, [44, 106, 168, 230, 292, 354, 416, 478, 540]],
+  [7, 0.9, [76, 196, 316, 436, 556]],
+];
 
 /** ngày 04 · hoà điệu: núi nét mảnh, nắng sớm, dải ruộng chân núi, thốt nốt và người đi giữa đồng. */
 export function VignetteMountain() {
@@ -478,11 +506,10 @@ export function VignetteMountain() {
       </g>
       <Strata y0={112} step={10} n={11} amp={6} seed={33} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2]} />
       <Stream d={d} w={12} />
-      <Palm x={70} y={ridgeY(2, 70, 112, 10, 6, 33) + 4} s={0.8} />
-      <Palm x={98} y={ridgeY(2, 98, 112, 10, 6, 33) + 6} s={0.6} />
-      <Palm x={440} y={ridgeY(3, 440, 112, 10, 6, 33) + 4} s={0.7} />
-      <House x={330} y={ridgeY(6, 330, 112, 10, 6, 33) + 2} s={0.85} />
-      <Figure x={250} y={ridgeY(4, 250, 112, 10, 6, 33) + 3} s={0.7} />
+      {/* hàng thốt nốt chạy dọc cánh đồng: lớp xa nhỏ và dày, lớp gần to và thưa */}
+      {palmRows.map(([k, sc, xs]) =>
+        xs.map((x) => <SugarPalm key={`${k}-${x}`} x={x} y={ridgeY(k, x, 112, 10, 6, 33) + 4} s={sc} />),
+      )}
       <Grain w={600} h={220} />
     </svg>
   );

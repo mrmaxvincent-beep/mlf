@@ -4,7 +4,7 @@ export const hero = {
   number: "tuần-du 06",
   title: "điệu hoà phù sa",
   tagline: "theo con nước, chạm chuyện ngàn xưa.",
-  meta: ["An Giang · Thất Sơn", "4 ngày 3 đêm", "tháng 7"],
+  meta: ["An Giang · Thất Sơn", "4 ngày 3 đêm", "tháng 7", "giới hạn 15 người"],
 };
 
 export const loiNgo = {
@@ -112,7 +112,7 @@ export const stays = [
 
 export const forWhom = [
   "Cho người muốn đi chậm một chuyến, không cần biết gì về miền Tây, cũng không cần mang theo câu trả lời nào. Ở mộc, mình ở yên trong một nơi quen để lắng xuống. Còn tuần-du thì ngược lại, mình đi qua những miền đất lạ, để cái mới đánh thức sự có-mặt trong mình, rồi mỗi chiều ngồi lại cho những gì đã thấy được lắng thật lắng.",
-  "Cả chuyến ăn chay, đi nhóm nhỏ, có một xe riêng cùng đi từ Sài Gòn và đưa về tận nơi.",
+  "Cả chuyến ăn chay, đi nhóm nhỏ giới hạn 15 người, có một xe riêng cùng đi từ Sài Gòn và đưa về tận nơi.",
 ];
 
 export const faqs = [

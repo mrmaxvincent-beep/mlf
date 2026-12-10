@@ -24,7 +24,7 @@ export const trips: MapTrip[] = [
   { num: "03", status: "done", stops: ["bo-da", "vinh-nghiem", "tay-yen-tu", "yen-tu", "ngoa-van", "con-son", "chua-giam", "lang-nom"] },
   { num: "04", status: "done", stops: ["suoi-rao"] },
   { num: "05", status: "upcoming", stops: ["chua-huong", "van-long", "chau-son", "bac-trach", "chua-keo", "ngoa-van", "thanh-mai", "phu-lang"] },
-  { num: "06", status: "planned", stops: ["that-son"] },
+  { num: "06", status: "planned", stops: ["cu-lao-ong-ho", "cho-noi-long-xuyen", "chau-giang", "chua-tay-an", "lang-thoai-ngoc-hau", "mieu-ba-chua-xu", "tra-su", "van-giao", "chua-van-linh", "chua-phat-lon", "chua-soai-so", "ta-pa", "oc-eo-ba-the"] },
   { num: "07", status: "planned", stops: ["ba-be", "cao-bang"] },
   { num: "08", status: "planned", stops: ["an-do", "nepal"] },
   { num: "09", status: "planned", stops: ["himalaya"] },
@@ -36,6 +36,7 @@ export const regions: MapRegion[] = [
   { id: "hue", name: "Huế", bounds: [[107.49, 16.34], [107.64, 16.53]], anchor: [109.5, 18.6] },
   { id: "nam-bo", name: "Nam Bộ", bounds: [[104.6, 9.9], [107.6, 11.3]], anchor: [108.9, 9.3] },
   { id: "ba-be-cao-bang", name: "Ba Bể · Cao Bằng", bounds: [[105.5, 22.35], [106.8, 22.95]], anchor: [108.7, 23.1] },
+  { id: "an-giang", name: "An Giang", bounds: [[104.9, 10.2], [105.55, 10.85]], anchor: [103.9, 10.55] },
   { id: "an-do-nepal", name: "Ấn Độ · Nepal", bounds: [[82.2, 24.0], [86.4, 29.2]], anchor: [88.4, 31.0] },
 ];
 
@@ -92,7 +93,19 @@ export const landmarks: Landmark[] = [
   { id: "thanh-mai", name: "chùa Thanh Mai", area: "Hải Dương", pos: [106.44, 21.135], region: "bac-bo" },
   { id: "phu-lang", name: "làng gốm Phù Lãng", area: "Bắc Ninh", pos: [106.275, 21.165], region: "bac-bo" },
 
-  { id: "that-son", name: "Thất Sơn", area: "An Giang", pos: [104.99, 10.51], region: "nam-bo" },
+  { id: "cu-lao-ong-ho", name: "cù lao Ông Hổ", area: "An Giang", pos: [105.443, 10.385], region: "an-giang" },
+  { id: "cho-noi-long-xuyen", name: "chợ nổi Long Xuyên", area: "An Giang", pos: [105.425, 10.4], region: "an-giang" },
+  { id: "chau-giang", name: "làng Chăm Châu Giang", area: "An Giang", pos: [105.2, 10.79], region: "an-giang" },
+  { id: "chua-tay-an", name: "chùa Tây An", area: "An Giang", pos: [105.093, 10.678], region: "an-giang" },
+  { id: "lang-thoai-ngoc-hau", name: "lăng Thoại Ngọc Hầu", area: "An Giang", pos: [105.083, 10.676], region: "an-giang" },
+  { id: "mieu-ba-chua-xu", name: "miếu Bà Chúa Xứ", area: "An Giang", pos: [105.08, 10.68], region: "an-giang" },
+  { id: "tra-su", name: "rừng tràm Trà Sư", area: "An Giang", pos: [105.073, 10.583], region: "an-giang" },
+  { id: "van-giao", name: "làng dệt Văn Giáo", area: "An Giang", pos: [105.03, 10.55], region: "an-giang" },
+  { id: "chua-van-linh", name: "chùa Vạn Linh", area: "An Giang", pos: [104.99, 10.505], region: "an-giang" },
+  { id: "chua-phat-lon", name: "chùa Phật Lớn", area: "An Giang", pos: [104.982, 10.492], region: "an-giang" },
+  { id: "chua-soai-so", name: "chùa Soài So", area: "An Giang", pos: [105.0, 10.416], region: "an-giang" },
+  { id: "ta-pa", name: "Tà Pạ", area: "An Giang", pos: [104.985, 10.385], region: "an-giang" },
+  { id: "oc-eo-ba-the", name: "Óc Eo – Ba Thê", area: "An Giang", pos: [105.24, 10.258], region: "an-giang" },
 
   { id: "ba-be", name: "hồ Ba Bể", area: "Bắc Kạn", pos: [105.62, 22.42], region: "ba-be-cao-bang" },
   { id: "cao-bang", name: "Cao Bằng", area: "Cao Bằng", pos: [106.26, 22.67], region: "ba-be-cao-bang" },

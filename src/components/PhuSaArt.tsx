@@ -223,6 +223,11 @@ export function HeroScene() {
   return (
     <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ display: "block", width: "100%", height: "100%" }}>
       <defs>
+        <linearGradient id="ps-hero-ground" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={C.mist} stopOpacity={0.9} />
+          <stop offset="0.55" stopColor={C.mist} stopOpacity={0.45} />
+          <stop offset="1" stopColor={C.mist} stopOpacity={0} />
+        </linearGradient>
         <clipPath id="ps-hero-clip">
           <rect x={-60} y={0} width={1320} height={392} />
         </clipPath>
@@ -243,11 +248,8 @@ export function HeroScene() {
 
       {/* màu nước: nền đất và các mảng đồng tâm */}
       <g filter="url(#ps-wobble)">
-        <path d="M-60 380 C160 352 380 396 620 374 S1010 352 1260 380 L1260 520 L-60 520Z" fill={C.mist} opacity={0.95} />
+        <path d="M-60 380 C160 352 380 396 620 374 S1010 352 1260 380 L1260 520 L-60 520Z" fill="url(#ps-hero-ground)" />
         <path d="M-60 380 C160 352 380 396 620 374 S1010 352 1260 380" fill="none" stroke={C.deep} strokeWidth={2.6} strokeLinecap="round" strokeDasharray="0 4.4" opacity={0.45} />
-        <Wash d="M-60 410 C70 392 190 420 290 452 S420 520 300 580 L-60 580Z" cx={110} cy={500} />
-        <Wash d="M330 486 C450 446 610 468 700 508 S760 588 650 596 L330 596Z" cx={540} cy={540} tones={[C.sage2, C.teal, C.deep]} />
-        <Wash d="M770 438 C900 404 1060 436 1270 416 L1270 580 L830 580 C760 540 740 480 770 438Z" cx={1010} cy={500} />
         <River d={riverD} />
       </g>
       <g className="td6-flow" style={{ opacity: 0.9 }}>

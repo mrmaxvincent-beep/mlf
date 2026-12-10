@@ -261,124 +261,103 @@ export function HeroScene() {
 const vb = "0 0 600 220";
 const vignetteStyle = { display: "block", width: "100%", height: "auto", borderRadius: 6, background: C.paper } as const;
 
-/** ngày 01 · theo dòng: sông Hậu trắng uốn quanh cù lao giữa các mảng màu nước. */
+/** hệ dải ruộng của tranh nhỏ: nhiều lớp xếp từ xa tới gần, ngăn nhau bằng khe trắng như ở hero. */
+function Strata({ y0, step, n, amp, seed, colors }: { y0: number; step: number; n: number; amp: number; seed: number; colors: string[] }) {
+  return (
+    <g filter="url(#ps-wobble-s)">
+      <Ridges x0={-30} x1={630} y0={y0} step={step} n={n} amp={amp} seed={seed} bottom={260} sw={2} colors={colors} />
+    </g>
+  );
+}
+
+/** dòng sông ngang uốn nhẹ, đặt trên hệ dải ruộng. */
+function Stream({ d, w, flow = true }: { d: string; w: number; flow?: boolean }) {
+  return (
+    <g filter="url(#ps-wobble-s)">
+      <River d={d} w={w} />
+      {flow ? <path className="td6-rflow" d={d} fill="none" stroke={C.white} strokeWidth={1.4} strokeLinecap="round" opacity={0.9} /> : null}
+    </g>
+  );
+}
+
+/** ngày 01 · theo dòng: sông Hậu rộng chảy ngang giữa hai miền ruộng, cù lao có nhà ở giữa sông. */
 export function VignetteRiver() {
-  const d = "M-30 118 C110 66 210 176 330 124 S520 70 640 120";
+  const d = "M-30 146 C110 118 200 176 330 148 S520 120 640 150";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
+      <circle cx={470} cy={46} r={22} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
+      <Strata y0={82} step={11} n={14} amp={6} seed={7} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1]} />
+      <Stream d={d} w={34} />
       <g filter="url(#ps-wobble-s)">
-        <Wash d="M-20 -10 L360 -10 C380 30 300 70 200 70 S40 46 -20 62Z" cx={150} cy={20} />
-        <Wash d="M300 240 C320 190 420 170 520 196 S640 200 640 240Z" cx={500} cy={226} tones={[C.sage2, C.teal, C.deep]} />
-        <Wash d="M-20 240 L-20 170 C60 160 130 180 190 214 L220 240Z" cx={60} cy={220} />
-        <Wash d="M430 -10 L640 -10 L640 64 C580 40 480 46 440 20Z" cx={540} cy={20} tones={[C.sage2, C.teal, C.deep]} />
-        <River d={d} w={22} />
-        <path d="M262 118 C266 98 318 92 346 106 C372 118 360 142 322 144 C284 146 258 134 262 118Z" fill={C.leaf2} stroke={C.white} strokeWidth={4} />
-        <path d="M262 118 C266 98 318 92 346 106 C372 118 360 142 322 144 C284 146 258 134 262 118Z" fill="none" stroke={C.leaf4} strokeWidth={2} strokeLinecap="round" strokeDasharray="0 4.2" opacity={0.7} />
+        <path d="M262 150 C268 130 322 124 352 138 C378 150 364 172 322 174 C286 176 258 166 262 150Z" fill={C.leaf3} stroke={C.white} strokeWidth={3.4} />
       </g>
-      <House x={304} y={118} s={0.8} />
-      <Palm x={336} y={126} s={0.55} />
-      <Palm x={276} y={130} s={0.45} />
-      <g className="td6-flow">
-        <Wave x={-200} y={82} len={1000} stroke={C.deep} opacity={0.28} />
-        <Wave x={-160} y={160} len={1000} stroke={C.deep} opacity={0.28} />
-      </g>
+      <House x={306} y={146} s={0.8} />
+      <Palm x={340} y={152} s={0.5} />
+      <Palm x={278} y={156} s={0.45} />
+      <Figure x={90} y={ridgeY(3, 90, 82, 11, 6, 7) + 3} s={0.7} />
       <Grain w={600} h={220} />
     </svg>
   );
 }
 
-/** ngày 02 · bồi đắp: đồng ruộng ô vuông có nét gạch, nhà mái nâu, ao nước. */
+/** ngày 02 · bồi đắp: đồng bằng nhiều dải ruộng, mương nước mảnh, nhà và người làm đồng. */
 export function VignettePlain() {
+  const d = "M-30 156 C90 140 180 168 300 152 S500 138 640 158";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <g filter="url(#ps-wobble-s)">
-        <rect x={-20} y={-20} width={650} height={260} fill={C.paper} />
-        <Patch d="M-10 -10 L150 -10 L128 74 L-10 84Z" fill={C.leaf3} />
-        <Patch d="M160 -10 L330 -10 L362 66 L142 78Z" fill={C.leaf2} />
-        <Patch d="M340 -10 L500 -10 L506 56 L374 58Z" fill={C.leaf4} />
-        <Patch d="M512 -10 L610 -10 L610 78 L526 68Z" fill={C.leaf3} />
-        <Patch d="M-10 94 L116 88 L140 160 L-10 172Z" fill={C.leaf2} />
-        <Patch d="M376 74 L520 78 L548 134 L364 126Z" fill={C.leaf1} />
-        <Patch d="M-10 182 L162 170 L186 240 L-10 240Z" fill={C.leaf3} />
-        <Patch d="M470 146 L610 140 L610 240 L446 240Z" fill={C.leaf2} />
-        <Patch d="M196 176 L270 170 L290 240 L214 240Z" fill={C.leaf4} />
-        {/* ao nước */}
-        <path d="M206 130 C202 96 280 86 342 104 C384 116 374 160 320 166 C264 174 210 160 206 130Z" fill={C.river} stroke={C.white} strokeWidth={5} />
-        <path d="M206 130 C202 96 280 86 342 104 C384 116 374 160 320 166 C264 174 210 160 206 130Z" fill="url(#ps-fleck)" opacity={0.7} />
-      </g>
-      <Tree x={74} y={134} s={0.9} />
-      <Tree x={104} y={142} s={0.7} fill={C.leaf3} />
-      <House x={168} y={74} s={0.9} />
-      <House x={430} y={66} s={1} />
-      <House x={554} y={132} s={0.85} />
-      <Palm x={410} y={168} s={0.7} />
+      <Strata y0={70} step={11} n={14} amp={5} seed={13} colors={[C.leaf1, C.lemon, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2]} />
+      <Stream d={d} w={14} />
+      <House x={150} y={ridgeY(4, 150, 70, 11, 5, 13) + 2} s={0.9} />
+      <House x={430} y={ridgeY(3, 430, 70, 11, 5, 13) + 2} s={1} />
+      <House x={540} y={ridgeY(11, 540, 70, 11, 5, 13) + 3} s={0.85} />
+      <Figure x={260} y={ridgeY(5, 260, 70, 11, 5, 13) + 3} s={0.75} />
+      <Figure x={360} y={ridgeY(9, 360, 70, 11, 5, 13) + 3} s={0.8} flip />
+      <Palm x={86} y={ridgeY(6, 86, 70, 11, 5, 13) + 4} s={0.7} />
       <Grain w={600} h={220} />
     </svg>
   );
 }
 
-/** ngày 03 · lắng đọng: rừng tràm cây tròn đồng tâm, nước gợn vòng, bèo xanh. */
+/** ngày 03 · lắng đọng: rừng tràm xanh sẫm nhiều lớp, lạch nước quanh co ở giữa, cây tròn đồng tâm hai bên. */
 export function VignetteForest() {
-  const treeXs = [50, 108, 176, 252, 332, 410, 486, 552];
+  const d = "M-30 150 C80 128 170 170 290 148 S500 126 640 152";
+  const trees: [number, number, number][] = [[46, 120, 1.1], [120, 112, 0.9], [210, 118, 1.2], [380, 108, 1], [470, 116, 1.15], [556, 110, 0.95]];
+  const lower: [number, number, number][] = [[70, 184, 1], [190, 190, 1.15], [350, 186, 1], [470, 192, 1.2], [560, 184, 0.9]];
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <g filter="url(#ps-wobble-s)">
-        <rect y={102} width={600} height={120} fill={C.river} />
-        <rect y={102} width={600} height={120} fill={C.riverDeep} opacity={0.22} />
-        {/* nước gợn vòng đồng tâm */}
-        {[
-          [120, 168, 56, 10], [300, 184, 80, 12], [470, 160, 60, 10],
-        ].map(([cx, cy, rx, ry]) => (
-          <g key={`${cx}-${cy}`} fill="none" stroke={C.white} strokeWidth={1.5} opacity={0.85}>
-            <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
-            <ellipse cx={cx} cy={cy} rx={rx * 0.7} ry={ry * 0.7} />
-            <ellipse cx={cx} cy={cy} rx={rx * 0.4} ry={ry * 0.4} />
-          </g>
-        ))}
-        <rect y={0} width={600} height={104} fill={C.mist} />
-        <Ridges x0={-20} x1={620} y0={52} step={11} n={5} amp={7} seed={21} bottom={106} sw={2} />
-      </g>
-      {treeXs.map((x, i) => (
-        <Tree key={x} x={x} y={112 + (i % 3) * 6} s={1 + (i % 4) * 0.18} fill={i % 2 ? C.leaf5 : C.deep} ring={C.sage} />
+      <Strata y0={78} step={11} n={14} amp={6} seed={21} colors={[C.sage, C.sage2, C.sage2, C.leaf3, C.leaf4, C.leaf4, C.leaf5, C.leaf4, C.leaf5, C.leaf4, C.leaf3, C.leaf4, C.leaf3, C.leaf2]} />
+      <Stream d={d} w={22} />
+      {trees.map(([x, y, sc], i) => (
+        <Tree key={`u${x}`} x={x} y={y} s={sc} fill={i % 2 ? C.leaf5 : C.deep} ring={C.sage} />
       ))}
-      {[[90, 142], [150, 154], [220, 136], [350, 150], [430, 138], [520, 158], [300, 128]].map(([x, y]) => (
-        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={13} ry={3.5} fill={C.leaf3} opacity={0.9} />
+      {lower.map(([x, y, sc], i) => (
+        <Tree key={`l${x}`} x={x} y={y} s={sc} fill={i % 2 ? C.deep : C.leaf5} ring={C.sage} />
       ))}
-      <g className="td6-flow">
-        <Wave x={-200} y={128} len={1000} stroke={C.deep} opacity={0.26} />
-        <Wave x={-180} y={200} len={1000} stroke={C.deep} opacity={0.26} />
-      </g>
+      {[[120, 152], [230, 146], [360, 142], [470, 150]].map(([x, y]) => (
+        <ellipse key={`${x}-${y}`} cx={x} cy={y} rx={11} ry={3} fill={C.leaf3} opacity={0.9} />
+      ))}
       <Grain w={600} h={220} />
     </svg>
   );
 }
 
-/** ngày 04 · hoà điệu: núi nét mảnh, nắng sớm, đồi sọc, thốt nốt, người đi giữa đồng. */
+/** ngày 04 · hoà điệu: núi nét mảnh, nắng sớm, dải ruộng chân núi, thốt nốt và người đi giữa đồng. */
 export function VignetteMountain() {
+  const d = "M-30 186 C100 170 200 196 320 180 S520 168 640 188";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <circle cx={470} cy={70} r={30} fill={C.silt} opacity={0.55} filter="url(#ps-wobble-s)" />
+      <circle cx={474} cy={62} r={26} fill={C.silt} opacity={0.55} filter="url(#ps-wobble-s)" />
       <g filter="url(#ps-wobble-s)">
-        <Mountain cx={190} base={138} w={200} h={110} n={7} />
-        <Mountain cx={380} base={140} w={150} h={70} n={5} stroke={C.sage2} />
+        <Mountain cx={190} base={116} w={210} h={100} n={7} />
+        <Mountain cx={390} base={118} w={150} h={64} n={5} stroke={C.sage2} />
       </g>
-      <g>
-        <clipPath id="ps-vm-clip">
-          <rect x={0} y={120} width={600} height={100} />
-        </clipPath>
-        <g clipPath="url(#ps-vm-clip)">
-          <g filter="url(#ps-wobble-s)">
-            <Ridges x0={-20} x1={620} y0={128} step={13} n={7} amp={7} seed={33} bottom={240} sw={2.2} />
-          </g>
-        </g>
-      </g>
-      <Palm x={70} y={150} s={0.8} />
-      <Palm x={98} y={154} s={0.6} />
-      <Palm x={430} y={152} s={0.7} />
-      <Figure x={290} y={ridgeY(3, 290, 128, 13, 7, 33) + 3} s={0.7} />
-      <g className="td6-flow">
-        <Wave x={-200} y={118} len={1000} stroke={C.deep} opacity={0.2} />
-      </g>
+      <Strata y0={112} step={10} n={11} amp={6} seed={33} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2]} />
+      <Stream d={d} w={12} />
+      <Palm x={70} y={ridgeY(2, 70, 112, 10, 6, 33) + 4} s={0.8} />
+      <Palm x={98} y={ridgeY(2, 98, 112, 10, 6, 33) + 6} s={0.6} />
+      <Palm x={440} y={ridgeY(3, 440, 112, 10, 6, 33) + 4} s={0.7} />
+      <House x={330} y={ridgeY(6, 330, 112, 10, 6, 33) + 2} s={0.85} />
+      <Figure x={250} y={ridgeY(4, 250, 112, 10, 6, 33) + 3} s={0.7} />
       <Grain w={600} h={220} />
     </svg>
   );

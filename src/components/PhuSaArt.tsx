@@ -280,21 +280,27 @@ function Stream({ d, w, flow = true }: { d: string; w: number; flow?: boolean })
   );
 }
 
-/** ngày 01 · theo dòng: sông Hậu rộng chảy ngang giữa hai miền ruộng, cù lao có nhà ở giữa sông. */
+/** ngày 01 · theo dòng: sông Hậu rộng chảy ngang giữa hai miền ruộng; giữa sông là cù lao, một ốc đảo xanh có nước ôm quanh. */
 export function VignetteRiver() {
   const d = "M-30 146 C110 118 200 176 330 148 S520 120 640 150";
+  const isle = "M250 150 C256 130 306 126 340 130 C382 132 410 140 412 150 C408 164 372 172 330 172 C288 172 256 166 250 150Z";
   return (
     <svg viewBox={vb} aria-hidden="true" style={vignetteStyle}>
-      <circle cx={470} cy={46} r={22} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
-      <Strata y0={82} step={11} n={14} amp={6} seed={7} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1]} />
-      <Stream d={d} w={34} />
-      <g filter="url(#ps-wobble-s)">
-        <path d="M262 150 C268 130 322 124 352 138 C378 150 364 172 322 174 C286 176 258 166 262 150Z" fill={C.leaf3} stroke={C.white} strokeWidth={3.4} />
+      <circle cx={470} cy={42} r={22} fill={C.silt} opacity={0.5} filter="url(#ps-wobble-s)" />
+      <Strata y0={78} step={10} n={14} amp={6} seed={7} colors={[C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1]} />
+      <Stream d={d} w={64} />
+      {/* cù lao: dải đất nổi giữa sông, nước chảy ôm hai bên */}
+      <g filter="url(#ps-wobble-s)" transform="rotate(-10 331 150)">
+        <path d={isle} fill={C.leaf2} stroke={C.white} strokeWidth={3.4} strokeLinejoin="round" />
+        <path d={isle} fill={C.leaf3} transform="translate(331 150) scale(0.84 0.7) translate(-331 -150)" stroke={C.white} strokeWidth={1.8} />
+        <path d={isle} fill={C.leaf4} transform="translate(331 150) scale(0.56 0.42) translate(-331 -150)" stroke={C.white} strokeWidth={1.4} />
       </g>
-      <House x={306} y={146} s={0.8} />
-      <Palm x={340} y={152} s={0.5} />
-      <Palm x={278} y={156} s={0.45} />
-      <Figure x={90} y={ridgeY(3, 90, 82, 11, 6, 7) + 3} s={0.7} />
+      <House x={316} y={152} s={0.8} />
+      <Tree x={286} y={156} s={0.45} />
+      <Tree x={368} y={150} s={0.42} fill={C.leaf5} />
+      <Palm x={348} y={156} s={0.5} />
+      <Palm x={270} y={160} s={0.4} />
+      <Figure x={90} y={ridgeY(3, 90, 78, 10, 6, 7) + 3} s={0.7} />
       <Grain w={600} h={220} />
     </svg>
   );

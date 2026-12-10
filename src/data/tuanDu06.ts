@@ -129,6 +129,7 @@ export const days: Day[] = [
       { src: "/assets/chuasoaiso.webp", alt: "chùa Soài So lên đèn lúc hoàng hôn, ruộng nước phản chiếu trời đỏ", caption: "chùa Soài So", focus: "50% 60%" },
       { src: "/assets/tapa.webp", alt: "thung lũng Tà Pạ lúc nắng sớm, con đường uốn giữa ruộng dưới chân núi", caption: "thung lũng Tà Pạ" },
       { src: "/assets/chuatapa.webp", alt: "chùa Khmer vàng trên đồi dưới chân núi Tà Pạ", caption: "chùa Tà Pạ" },
+      { src: "/assets/hotapa.webp", alt: "hồ Tà Pạ xanh ngọc giữa những vách đá và núi", caption: "hồ Tà Pạ" },
       { src: "/assets/thotnot.webp", alt: "đồng thốt nốt và ruộng lúa chiều nắng dưới chân núi", caption: "đồng thốt nốt · ảnh Việt Anh" },
     ],
     tea: { where: "10:45 · sườn núi Ba Thê, nhìn xuống cánh đồng Óc Eo", q: "Sau những dòng chảy đã đi qua, điều gì sẽ còn lắng lại trong mình?" },

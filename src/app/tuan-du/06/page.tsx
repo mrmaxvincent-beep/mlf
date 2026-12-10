@@ -19,6 +19,14 @@ export const metadata: Metadata = {
 
 const vignettes = [VignetteRiver, VignettePlain, VignetteForest, VignetteMountain];
 
+/** Mỗi ngày một vùng đất, một nền màu riêng để nhìn là biết đã sang khúc sông khác. */
+const tones = [
+  { bg: "rgba(191, 224, 232, 0.34)", terrain: "sông" },
+  { bg: "rgba(233, 237, 186, 0.46)", terrain: "đồng bằng" },
+  { bg: "rgba(188, 214, 198, 0.42)", terrain: "rừng ngập nước" },
+  { bg: "rgba(230, 185, 152, 0.26)", terrain: "núi" },
+];
+
 const mono: React.CSSProperties = {
   fontFamily: "var(--font-mono)",
   fontSize: "0.7rem",
@@ -79,11 +87,14 @@ export default function TuanDu06Page() {
         {days.map((d, i) => {
           const Art = vignettes[i];
           return (
-          <section key={d.n} className="td6-col" style={{ paddingTop: "1rem", paddingBottom: "6rem" }}>
+          <div key={d.n} style={{ background: tones[i].bg, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
+          <section className="td6-col">
             <Reveal>
               <div style={{ position: "relative" }}>
-                <span className="td6-dot" aria-hidden="true" />
-                <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.7rem" }}>{d.n}</span>
+                <div style={{ display: "flex", alignItems: "baseline", gap: "1.1rem", marginBottom: "1.1rem" }}>
+                  <span aria-hidden="true" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(4.2rem, 16vw, 6.6rem)", lineHeight: 0.85, color: "var(--color-cham-dem)", opacity: 0.32 }}>{d.n.replace("ngày ", "")}</span>
+                  <span style={{ ...mono, color: "var(--color-cham-dem)" }}>{d.n} · {tones[i].terrain}</span>
+                </div>
                 <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.2rem, 7vw, 3.2rem)", lineHeight: 1.08, color: "var(--color-ink)", margin: "0 0 0.4rem" }}>{d.title}</h2>
                 <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-stone)", margin: "0 0 1.2rem" }}>{d.sub}</p>
                 <p style={{ ...mono, letterSpacing: "0.08em", textTransform: "none", margin: "0 0 1.6rem" }}>{d.route}</p>
@@ -115,6 +126,7 @@ export default function TuanDu06Page() {
               </div>
             </Reveal>
           </section>
+          </div>
           );
         })}
 

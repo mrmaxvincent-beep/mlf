@@ -2,19 +2,23 @@
 
 import { useEffect, useRef } from "react";
 
+const W = 44;
+
 /**
- * Một dòng sông mảnh chạy dọc lề trái của phần thân trang, vẽ dần theo nhịp cuộn.
+ * Một dòng sông thật sự uốn lượn chạy dọc lề trái, nằm sát mép cột nội dung,
+ * và chảy dần ra theo nhịp cuộn.
  * Đặt bên trong một phần tử `position: relative`; nó tự co giãn theo chiều cao của phần tử cha.
  */
 export function RiverLine() {
   const svgRef = useRef<SVGSVGElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const svg = svgRef.current;
-    const path = pathRef.current;
     const host = svg?.parentElement;
-    if (!svg || !path || !host) return;
+    if (!svg || !host) return;
+    const paths = Array.from(svg.querySelectorAll<SVGPathElement>("path[data-r]"));
+    const main = svg.querySelector<SVGPathElement>("path[data-main]");
+    if (!main) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let len = 0;
@@ -22,26 +26,31 @@ export function RiverLine() {
     const update = () => {
       if (!len) return;
       if (reduce.matches) {
-        path.style.strokeDashoffset = "0";
+        paths.forEach((p) => (p.style.strokeDashoffset = "0"));
         return;
       }
       const r = host.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
-      path.style.strokeDashoffset = String(len * (1 - p));
+      const p = Math.min(1, Math.max(0, (window.innerHeight * 0.75 - r.top) / r.height));
+      paths.forEach((el) => (el.style.strokeDashoffset = String(len * (1 - p))));
     };
 
     const draw = () => {
       const h = host.offsetHeight;
-      const w = 22;
-      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      let d = "M11 0";
-      for (let y = 0; y < h; y += 240) {
-        const flip = (y / 240) % 2 === 0;
-        d += ` C${flip ? 2 : 20} ${y + 80} ${flip ? 20 : 2} ${y + 160} 11 ${y + 240}`;
+      svg.setAttribute("viewBox", `0 0 ${W} ${h}`);
+      const cx = W / 2;
+      const a = 14;
+      // mỗi khúc 240px, uốn sang trái rồi sang phải
+      let d = `M${cx} 0`;
+      let sign = 1;
+      for (let y = 0; y < h + 240; y += 240) {
+        d += ` C${cx + a * 1.9 * sign} ${y + 60} ${cx + a * 1.9 * sign} ${y + 180} ${cx} ${y + 240}`;
+        sign = -sign;
       }
-      path.setAttribute("d", d);
-      len = path.getTotalLength();
-      path.style.strokeDasharray = String(len);
+      paths.forEach((p) => p.setAttribute("d", d));
+      len = main.getTotalLength();
+      paths.forEach((p) => {
+        p.style.strokeDasharray = String(len);
+      });
       update();
     };
 
@@ -61,9 +70,11 @@ export function RiverLine() {
       ref={svgRef}
       aria-hidden="true"
       preserveAspectRatio="none"
-      style={{ position: "absolute", left: "max(0.4rem, calc(50% - 22rem))", top: 0, width: 22, height: "100%", pointerEvents: "none", overflow: "visible" }}
+      style={{ position: "absolute", left: "calc(max(0px, (100% - 46rem) / 2) + 0.35rem)", top: 0, width: W, height: "100%", pointerEvents: "none", overflow: "visible", zIndex: 1 }}
     >
-      <path ref={pathRef} fill="none" stroke="#7fb3c4" strokeWidth={2} strokeLinecap="round" opacity={0.85} strokeDashoffset={1e6} />
+      <path data-r fill="none" stroke="#bcd6c6" strokeWidth={22} strokeLinecap="round" opacity={0.6} />
+      <path data-r data-main fill="none" stroke="#bfe0e8" strokeWidth={14} strokeLinecap="round" />
+      <path data-r fill="none" stroke="#86bfd0" strokeWidth={3.5} strokeLinecap="round" opacity={0.75} />
     </svg>
   );
 }

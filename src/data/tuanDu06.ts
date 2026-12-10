@@ -128,6 +128,9 @@ export const forWhom = [
 ];
 
 export const faqs = [
+  { q: "Chuyến đi có bao nhiêu người?", a: "Tối đa 15 người, đi chung một xe riêng suốt hành trình." },
+  { q: "Tôi không biết gì về miền Tây, cũng không theo tôn giáo nào, có đi được không?", a: "Được. Chuyến đi không đòi bạn phải có kiến thức gì về miền Tây, cũng không cần mang theo câu trả lời nào. Khi ghé làng Chăm, chùa Khmer hay các nơi thờ tự, bạn chỉ cần giữ ý, nói khẽ và đi cùng đoàn." },
+  { q: "Cần mang theo gì?", a: "Áo mưa mỏng, dép đi được đường ướt, một chiếc áo khoác nhẹ cho đêm trên núi Cấm, và đồ kín đáo khi ghé làng Chăm, chùa Khmer." },
   { q: "Thời gian và chi phí", a: "Hành trình diễn ra vào tháng 7. Ngày khởi hành cụ thể và chi phí sẽ được cập nhật sớm trên trang này." },
   { q: "Đi và về thế nào?", a: "Cả đoàn khởi hành từ TP.HCM lúc 4:30 sáng ngày đầu và về lại TP.HCM vào tối ngày thứ tư, khoảng 18:30 đến 20:00 tuỳ đường. Suốt chuyến đi chung một xe riêng, tài xế quen đường miền Tây." },
   { q: "Tháng 7 ở An Giang ra sao?", a: "Đây là đầu mùa mưa và đầu mùa nước. Mưa thường đổ vào buổi chiều, nên các chuyến đi ngoài trời đều xếp vào buổi sáng. Rừng tràm lúc này đang xanh lại nhưng nước chưa ngập sâu như những tháng 9, 10, 11. Bạn nên mang áo mưa mỏng, dép đi được đường ướt và một chiếc áo khoác nhẹ cho đêm trên núi Cấm." },
@@ -150,3 +153,55 @@ export const routeStops = [
   { name: "TP.HCM", note: "về tới khoảng 18:30 đến 20:00", day: "ngày 4", km: 0 },
 ];
 export const routeTotalKm = 645;
+
+/** Mục "chú ý" của tuần-du 06. */
+export const notes = [
+  {
+    title: "về tinh thần của tuần-du",
+    body: [
+      "Tuần-du không phải là chuyến du lịch thuần túy, mà là hoạt động trải nghiệm và chia sẻ không gian tinh thần dành cho một nhóm nhỏ. Chúng tôi không phải là đơn vị lữ hành. Các hoạt động thu phí không mang mục tiêu thương mại, mà nhằm chia sẻ các chi phí ăn ở, chi phí tổ chức trong suốt hành trình của chuyến đi.",
+    ],
+  },
+  {
+    title: "về ăn uống",
+    body: [
+      "Tất cả các bữa trong hành trình đều là món chay, nấu theo vị miền Tây. Chúng tôi cố gắng hết sức chọn những điểm ăn uống tốt nhất có thể tại địa phương, nhưng việc này phụ thuộc nhiều vào sự sẵn có của các quán chay, thói quen sinh hoạt và văn hóa ẩm thực bản địa ở từng vùng đất.",
+      "Vì vậy, tuần-du mời bạn đến với sự cởi mở. Có bữa ăn rất tròn đầy, có bữa ăn đơn sơ hơn. Điều quan trọng không nằm ở sự cầu kỳ, mà ở cách ta hiện diện với bữa ăn ấy.",
+      "Chúng tôi cũng mong mỗi người cùng thực tập ăn vừa đủ, tránh lãng phí thực phẩm. Khi bớt khắt khe trong việc ăn uống, thân nhẹ hơn và hành trình cũng nhẹ hơn. Nếu bạn có món cần kiêng, hãy báo trước để nhà mộc chuẩn bị.",
+    ],
+  },
+  {
+    title: "về chỗ ở",
+    body: [
+      "Ba đêm ở ba nơi rất khác nhau: bên sông Hậu trên cù lao, lưng chừng núi Sam, và trên núi Cấm giữa mây Thất Sơn. Mỗi đêm cao thêm một chút, xa sông thêm một chút, và sự khác nhau đó cũng là một phần của hành trình. Đó là những nơi sạch sẽ, an toàn, có đủ không gian để nghỉ ngơi và trở về với mình.",
+      "Có thể những nơi ở này không hoàn toàn trùng khớp với thói quen du lịch hay kỳ vọng quen thuộc của bạn. Và chính điều đó cũng là một phần của trải nghiệm. Tuần-du không tìm cách tạo ra sự tiện nghi tối đa, mà tạo ra điều kiện vừa đủ để ta lắng lại, chạm vào nhịp sống khác và quan sát những phản ứng rất thật của mình.",
+    ],
+  },
+  {
+    title: "về năng lượng chung của chuyến đi",
+    body: [
+      "Tuần-du là một hành trình tập thể. Năng lượng của chuyến đi không chỉ đến từ lịch trình hay không gian, mà được tạo nên từ sự hiện diện của từng người.",
+      "Mỗi người đều đang góp phần vào bầu không khí chung ấy, bằng cách mình lắng nghe, mình bước đi, mình trò chuyện hay giữ im lặng. Vì vậy, chúng tôi mong bạn thật sự có mặt trong hành trình, hạn chế tách đoàn hoặc dành quá nhiều thời gian cho các hoạt động cá nhân riêng lẻ.",
+    ],
+  },
+];
+
+/** Chính sách hoàn hủy, áp dụng như các tuần-du khác. */
+export const refunds = [
+  { when: "trước 60 ngày", what: "hoàn 100% chi phí" },
+  { when: "trước 30 ngày", what: "hoàn 50% chi phí" },
+  { when: "trước 15 ngày", what: "hoàn 30% chi phí" },
+  { when: "dưới 7 ngày hoặc không đến", what: "không hoàn tiền" },
+];
+
+/** Tạm thời hiện khung ảnh mẫu ở những chỗ chưa có ảnh thật. Đổi thành false khi đã có đủ ảnh. */
+export const photoDemo = true;
+
+/** Khung ảnh mẫu cho từng ngày (đúng thứ tự hiển thị: ảnh rộng, rồi hai ảnh dọc). */
+export const demoDayPhotos: DayPhoto[][] = [
+  [{ alt: "sông Hậu, cù lao Ông Hổ" }, { alt: "đường làng, nhà quay mặt ra sông" }, { alt: "chiều trên cù lao" }],
+  [{ alt: "chợ nổi Long Xuyên" }, { alt: "khung dệt Châu Phong" }, { alt: "chùa Tây An, núi Sam" }],
+  [{ alt: "xuồng ba lá trong rừng tràm Trà Sư" }, { alt: "bếp đường thốt nốt Văn Giáo" }, { alt: "mây trên núi Cấm" }],
+  [{ alt: "bình minh ở Tà Pạ" }, { alt: "đồng thốt nốt" }, { alt: "cánh đồng Óc Eo nhìn từ Ba Thê" }],
+];
+export const demoStayPhotos: DayPhoto[] = [{ alt: "cù lao Ông Hổ" }, { alt: "Victoria Núi Sam Lodge" }, { alt: "nơi nghỉ trên núi Cấm" }];

@@ -9,9 +9,11 @@ import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
 import { RouteMap } from "@/components/RouteMap";
 import { DayPhotos } from "@/components/DayPhotos";
+import { Accordion } from "@/components/Accordion";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
-import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm } from "@/data/tuanDu06";
+import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm, notes, refunds, photoDemo, demoDayPhotos, demoStayPhotos } from "@/data/tuanDu06";
 
 export const metadata: Metadata = {
   title: "tuần-du 06 · điệu hoà phù sa",
@@ -114,7 +116,7 @@ export default function TuanDu06Page() {
                 <Art />
               </div>
               <p style={body}>{d.p}</p>
-              <DayPhotos photos={d.photos} />
+              <DayPhotos photos={d.photos.length ? d.photos : photoDemo ? demoDayPhotos[i] : []} />
 
               <div style={{ margin: "2rem 0 0.4rem" }}>
                 <span style={{ ...mono, display: "block", color: "var(--color-ink)", marginBottom: "0.4rem" }}>lịch trong ngày</span>
@@ -149,9 +151,9 @@ export default function TuanDu06Page() {
                 <div key={s.n} style={{ display: "grid", gridTemplateColumns: "4.5rem 1fr", gap: "1rem", padding: "1rem 0", borderTop: i === 0 ? "1px solid var(--color-mist)" : "none", borderBottom: "1px solid var(--color-mist)" }}>
                   <span style={{ ...mono, paddingTop: "0.35rem" }}>{s.n}</span>
                   <div>
-                    {s.photo ? (
+                    {s.photo || photoDemo ? (
                       <div style={{ marginBottom: "0.8rem" }}>
-                        <DayPhotos photos={[s.photo]} />
+                        <DayPhotos photos={[s.photo ?? demoStayPhotos[i]]} />
                       </div>
                     ) : null}
                     <span style={{ display: "block", fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.3rem", lineHeight: 1.3, color: "var(--color-ink)" }}>{s.name}</span>
@@ -173,17 +175,56 @@ export default function TuanDu06Page() {
           </Reveal>
         </section>
 
-        {/* những điều cần biết */}
-        <section className="td6-col" style={{ paddingBottom: "5rem" }}>
+        {/* chú ý: tinh thần, ăn uống, chỗ ở, năng lượng chung */}
+        <section className="td6-col" style={{ paddingBottom: "6rem" }}>
           <Reveal>
-            <span className="eyebrow">những điều cần biết</span>
+            <span className="eyebrow">chú ý</span>
             <div style={{ borderTop: "1px solid var(--color-mist)" }}>
-              {faqs.map((f) => (
-                <Disclosure key={f.q} trigger={<span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.4, color: "var(--color-ink)" }}>{f.q}</span>}>
-                  <p style={{ ...body, fontSize: "0.95rem", color: "var(--color-stone)", margin: 0 }}>{f.a}</p>
+              {notes.map((n) => (
+                <Disclosure key={n.title} trigger={<span style={{ ...mono, color: "var(--color-cham-dem)" }}>{n.title}</span>}>
+                  {n.body.map((p) => (
+                    <p key={p} style={{ ...body, fontSize: "0.95rem", margin: "0 0 0.9rem" }}>{p}</p>
+                  ))}
                 </Disclosure>
               ))}
             </div>
+          </Reveal>
+        </section>
+
+        {/* chính sách hoàn hủy */}
+        <section className="td6-col" style={{ paddingBottom: "5rem" }}>
+          <Reveal>
+            <Accordion label="chính sách hoàn hủy">
+              <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.9rem" }}>1. huỷ từ phía người tham gia</span>
+              {refunds.map((r) => (
+                <div key={r.when} className="tl-row">
+                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--color-stone)", lineHeight: 1.6 }}>{r.when}</span>
+                  <span style={{ fontFamily: "var(--font-sans)", fontSize: "0.88rem", lineHeight: 1.7, color: "var(--color-ink)" }}>{r.what}</span>
+                </div>
+              ))}
+              <div style={{ borderLeft: "2px solid var(--color-stone)", padding: "1rem 1.4rem", margin: "1.4rem 0 2.2rem" }}>
+                <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.82rem", lineHeight: 1.8, color: "var(--color-stone-alt)", margin: 0 }}>Người tham gia có thể chuyển suất cho người khác (thông báo trước ít nhất 7 ngày).</p>
+              </div>
+              <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.5rem" }}>2. huỷ do bất khả kháng</span>
+              <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "0.9rem", color: "var(--color-stone)", margin: "0 0 1.1rem" }}>Dịch bệnh, thiên tai, chiến tranh, chính sách nhà nước…</p>
+              <div style={{ padding: "1.3rem", border: "1px solid var(--color-mist)", marginBottom: "1rem" }}>
+                <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.6rem" }}>từ phía BTC</span>
+                <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.75, color: "var(--color-ink)", margin: 0 }}>Nếu BTC buộc phải huỷ chương trình, 100% chi phí sẽ được bảo lưu hoặc hoàn lại theo lựa chọn của người tham gia.</p>
+              </div>
+              <div style={{ padding: "1.3rem", border: "1px solid var(--color-mist)" }}>
+                <span style={{ ...mono, display: "block", color: "var(--color-cham-dem)", marginBottom: "0.6rem" }}>từ phía người tham gia</span>
+                <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.75, color: "var(--color-ink)", margin: "0 0 0.7rem" }}>Nếu không thể đến do lệnh cấm di chuyển hoặc lý do bất khả kháng, 100% chi phí được bảo lưu cho chương trình sau.</p>
+                <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.86rem", lineHeight: 1.75, color: "var(--color-ink)", margin: 0 }}>Nếu tự quyết định huỷ do lo ngại cá nhân, áp dụng chính sách huỷ thông thường ở mục 1.</p>
+              </div>
+            </Accordion>
+          </Reveal>
+        </section>
+
+        {/* câu hỏi thường gặp */}
+        <section className="td6-col" style={{ paddingBottom: "5rem" }}>
+          <Reveal>
+            <span className="eyebrow">câu hỏi thường gặp</span>
+            <FaqAccordion items={faqs} initialCount={6} collapsible={false} />
             <div style={{ marginTop: "2.6rem" }}>
               <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 06" className="cta-btn cta-btn--solid">
                 giữ chỗ cho tuần-du 06 <span className="ar">→</span>

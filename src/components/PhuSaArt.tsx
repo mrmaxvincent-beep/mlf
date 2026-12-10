@@ -220,8 +220,7 @@ export function HeroScene() {
   // một hệ dải ruộng liền mạch từ xa tới gần; sông chảy ngang, song song với các dải ruộng
   const ridge = { y0: 214, step: 17, n: 20, amp: 15, seed: 5 };
   const fig = (k: number, x: number) => ridgeY(k, x, ridge.y0, ridge.step, ridge.amp, ridge.seed);
-  // chỉ hai màu xanh xen kẽ lặp lại
-  const colors = Array.from({ length: ridge.n }, (_, k) => (k % 2 === 0 ? C.leaf1 : C.leaf3));
+  const colors = [C.leaf1, C.leaf1, C.leaf2, C.leaf2, C.leaf3, C.leaf3, C.leaf4, C.leaf4, C.leaf5, C.leaf5, C.leaf4, C.leaf3, C.leaf4, C.leaf3, C.leaf2, C.leaf3, C.leaf2, C.leaf1, C.leaf2, C.leaf1];
   const riverD = "M-330 450 C-120 414 60 482 300 452 S640 414 860 456 S1250 490 1530 444";
   return (
     <svg viewBox="-300 0 1800 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style={{ display: "block", width: "100%", height: "100%" }}>

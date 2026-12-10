@@ -29,8 +29,8 @@ const vignettes = [VignetteRiver, VignettePlain, VignetteForest, VignetteMountai
 const tones = [
   { bg: "rgba(191, 224, 232, 0.34)", terrain: "sông" },
   { bg: "rgba(233, 237, 186, 0.46)", terrain: "đồng bằng" },
-  { bg: "rgba(188, 214, 198, 0.42)", terrain: "rừng ngập nước" },
-  { bg: "rgba(230, 185, 152, 0.26)", terrain: "núi" },
+  { bg: "rgba(191, 224, 232, 0.34)", terrain: "rừng ngập nước" },
+  { bg: "rgba(233, 237, 186, 0.46)", terrain: "núi" },
 ];
 
 const mono: React.CSSProperties = {

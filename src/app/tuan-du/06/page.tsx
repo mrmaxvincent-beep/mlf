@@ -7,9 +7,10 @@ import { Reveal } from "@/components/Reveal";
 import { Disclosure } from "@/components/Disclosure";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
+import { RouteMap } from "@/components/RouteMap";
 import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
-import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing } from "@/data/tuanDu06";
+import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing, routeStops, routeTotalKm } from "@/data/tuanDu06";
 
 export const metadata: Metadata = {
   title: "tuần-du 06 · điệu hoà phù sa",
@@ -80,6 +81,15 @@ export default function TuanDu06Page() {
               <p key={p} style={body}>{p}</p>
             ))}
             <p style={{ ...mono, margin: "2.2rem 0 0", color: "var(--color-cham-dem)" }}>{loiNgo.course.join("  ›  ")}</p>
+          </Reveal>
+        </section>
+
+        {/* cung đường */}
+        <section className="td6-col" style={{ paddingBottom: "7rem" }}>
+          <Reveal>
+            <span className="eyebrow">cung đường</span>
+            <p style={{ ...body, marginBottom: "2.2rem" }}>Bốn ngày đi từ Sài Gòn lên đầu nguồn sông Hậu rồi lên núi, mỗi chặng ngắn dần để có thời gian ngồi lại.</p>
+            <RouteMap stops={routeStops} total={routeTotalKm} />
           </Reveal>
         </section>
 

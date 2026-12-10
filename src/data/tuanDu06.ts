@@ -128,3 +128,17 @@ export const faqs = [
 ];
 
 export const closing = ["Con nước rồi sẽ rút…", "thứ ở lại là một lớp đất mềm.", "Hẹn bạn tháng 7, ở đầu nguồn sông Hậu."];
+
+/** Cung đường: các điểm dừng theo thứ tự và quãng đường (km, ước chừng) tới điểm kế tiếp. */
+export const routeStops = [
+  { name: "TP.HCM", note: "khởi hành 04:30", day: "ngày 1", km: 190 },
+  { name: "Long Xuyên · cù lao Ông Hổ", note: "đêm 1, giữa sông Hậu", day: "ngày 1", km: 60 },
+  { name: "Châu Giang · núi Sam, Châu Đốc", note: "đêm 2, lưng chừng núi Sam", day: "ngày 2", km: 30 },
+  { name: "rừng tràm Trà Sư", note: "xuồng vào rừng lúc chim thức", day: "ngày 3", km: 15 },
+  { name: "làng dệt Văn Giáo", note: "bếp đường thốt nốt", day: "ngày 3", km: 20 },
+  { name: "núi Cấm", note: "đêm 3, giữa mây Thất Sơn", day: "ngày 3", km: 40 },
+  { name: "Tà Pạ", note: "bình minh giữa đồng thốt nốt", day: "ngày 4", km: 40 },
+  { name: "Óc Eo · Ba Thê", note: "vòng-trà cuối", day: "ngày 4", km: 250 },
+  { name: "TP.HCM", note: "về tới khoảng 18:30 đến 20:00", day: "ngày 4", km: 0 },
+];
+export const routeTotalKm = 645;

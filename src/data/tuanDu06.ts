@@ -1,0 +1,119 @@
+/** tuần-du 06 · điệu hoà phù sa. Nội dung gốc từ bản nháp tuan-du-06.html. */
+
+export const hero = {
+  number: "tuần-du 06",
+  title: "điệu hoà phù sa",
+  tagline: "theo con nước, chạm chuyện ngàn xưa.",
+  meta: ["An Giang · Thất Sơn", "4 ngày 3 đêm", "tháng 7"],
+};
+
+export const loiNgo = {
+  lead: "Tháng 7, miền Tây vào mùa mưa. Ở đầu nguồn sông Hậu, con nước đầu mùa đang lặng lẽ lên, mang theo màu nâu đỏ của phù sa từ xa thật xa đổ về.",
+  paras: [
+    "Mình hay nghĩ phù sa giống con người lắm. Nó đi qua bao nhiêu vùng đất, nhặt nhạnh đủ thứ dọc đường, rồi tới một lúc dòng nước chậm lại, nó lắng xuống, thành một bãi bồi, một cánh đồng cho người ta gieo hạt.",
+    "Mình cũng được bồi đắp như thế, từ gia đình, từ quê nhà, từ những người đã đi ngang qua đời mình.",
+    "Bốn ngày ở An Giang là bốn ngày lần theo dòng chảy ấy. Và mỗi ngày, khi chiều xuống, cả nhà lại ngồi quanh một ấm trà.",
+  ],
+  course: ["sông", "đồng bằng", "rừng ngập nước", "núi"],
+};
+
+export type Day = {
+  n: string;
+  title: string;
+  sub: string;
+  route: string;
+  p: string;
+  schedule: [string, string][];
+  tea: { where: string; q: string };
+};
+
+export const days: Day[] = [
+  {
+    n: "ngày 01",
+    title: "theo dòng",
+    sub: "chạm vào mạch sống",
+    route: "TP.HCM · Long Xuyên · cù lao Ông Hổ",
+    p: "Rời Sài Gòn khi trời còn tối. Tới Long Xuyên, mình qua sông sang cù lao Ông Hổ, nơi người ta đã sống cùng sông Hậu bao đời, nhà quay mặt ra sông, vườn cây chờ phù sa mỗi mùa nước về. Chiều đạp xe chầm chậm qua đường làng, ngồi với một gia đình trên cù lao, nghe họ kể sông lên sông xuống ra sao.",
+    schedule: [
+      ["04:30", "khởi hành từ TP.HCM, ăn sáng dọc đường"],
+      ["09:30", "tới Long Xuyên, cà phê bên sông Hậu"],
+      ["11:30", "cơm trưa chay, nhận phòng trên cù lao, nghỉ trưa"],
+      ["15:00", "đạp xe đường làng, ghé khu lưu niệm Chủ tịch Tôn Đức Thắng"],
+      ["16:30", "ngồi với một gia đình trên cù lao"],
+      ["18:00", "cơm tối"],
+    ],
+    tea: { where: "19:30 · hiên nhà nhìn ra sông Hậu", q: "Dòng chảy nào đã đưa mình đến hôm nay?" },
+  },
+  {
+    n: "ngày 02",
+    title: "bồi đắp",
+    sub: "đi qua những miền văn hoá",
+    route: "chợ nổi Long Xuyên · Châu Giang · núi Sam",
+    p: "Trời chưa sáng đã xuống thuyền ra chợ nổi, ăn sáng giữa tiếng máy ghe và tiếng gọi nhau í ới. Rồi mình sang làng Chăm Châu Giang, ngồi bên khung dệt của các cô, các mẹ. Buổi chiều dưới chân núi Sam là chùa Tây An, lăng Thoại Ngọc Hầu, miếu Bà Chúa Xứ, ba nếp tin cách nhau vài bước chân mà vẫn ở yên bên nhau.",
+    schedule: [
+      ["05:00", "thuyền ra chợ nổi Long Xuyên, ăn sáng trên sông"],
+      ["07:30", "thu xếp hành lý, đi Châu Đốc"],
+      ["09:30", "qua phà sang làng Chăm Châu Giang, khung dệt Châu Phong, thánh đường Mubarak nếu được đón"],
+      ["12:00", "cơm trưa, nhận phòng Victoria Núi Sam Lodge, nghỉ trưa"],
+      ["15:30", "chùa Tây An, lăng Thoại Ngọc Hầu, miếu Bà Chúa Xứ"],
+      ["17:30", "ngắm chiều buông từ lưng chừng núi"],
+    ],
+    tea: { where: "19:30 · hiên Núi Sam Lodge, có một người địa phương ngồi cùng kể chuyện", q: "Mình đang tiếp nối điều gì?" },
+  },
+  {
+    n: "ngày 03",
+    title: "lắng đọng",
+    sub: "giữa rừng xanh, nghe tiếng thời gian",
+    route: "Trà Sư · Văn Giáo · núi Cấm",
+    p: "Sáng sớm, xuồng ba lá đưa mình vào rừng tràm, nhịp chèo chậm tới mức nghe rõ tiếng chim gọi bầy. Giữa rừng, cả đoàn ngồi yên ba mươi phút, không nói gì. Rồi về Văn Giáo xem người Khmer dệt vải, ghé bếp đường thốt nốt thơm khét, trước khi lên núi Cấm, nơi mây hay sà xuống sân chùa vào mùa mưa.",
+    schedule: [
+      ["05:45", "trả phòng, đi rừng tràm Trà Sư"],
+      ["06:30", "xuồng vào rừng, ngồi yên giữa rừng ba mươi phút"],
+      ["08:30", "ăn sáng"],
+      ["09:30", "làng dệt thổ cẩm Văn Giáo"],
+      ["11:00", "bếp đường thốt nốt, cơm trưa chay"],
+      ["13:30", "lên núi Cấm, nhận phòng, nghỉ trưa"],
+      ["15:30", "chùa Vạn Linh, chùa Phật Lớn, nhìn đồng bằng từ trên cao"],
+    ],
+    tea: { where: "18:00 · nơi nghỉ trên núi Cấm, rồi thiền hành, viết vài dòng, ngồi dưới trời đêm", q: "Có những điều chỉ khi đủ lặng, mình mới nhìn thấy." },
+  },
+  {
+    n: "ngày 04",
+    title: "hoà điệu",
+    sub: "trở về giữa đất trời bao la",
+    route: "Tà Pạ · Óc Eo – Ba Thê · TP.HCM",
+    p: "Xuống núi khi trời còn mờ, đón bình minh ở Tà Pạ, đi bộ giữa những hàng thốt nốt và ruộng lúa. Rồi về Ba Thê, xem những mảnh gốm, những pho tượng đã ngủ dưới đất hơn nghìn năm, đứng trên sườn núi nhìn xuống cánh đồng Óc Eo, nơi phù sa đã phủ kín một đô thị cổ. Vòng-trà cuối cùng diễn ra ngay ở đó, trước khi cả nhà lên xe về.",
+    schedule: [
+      ["05:00", "rời núi Cấm, đón bình minh ở Tà Pạ"],
+      ["06:00", "chùa Tà Pạ, hồ Tà Pạ, đi bộ giữa đồng thốt nốt"],
+      ["07:30", "ăn sáng"],
+      ["08:30", "Óc Eo – Ba Thê: nhà trưng bày, chùa Linh Sơn, Gò Cây Thị"],
+      ["12:00", "cơm trưa chay"],
+      ["13:00", "về TP.HCM, dự kiến tới nơi khoảng 18:30 đến 20:00"],
+    ],
+    tea: { where: "10:45 · sườn núi Ba Thê, nhìn xuống cánh đồng Óc Eo", q: "Sau những dòng chảy đã đi qua, điều gì sẽ còn lắng lại trong mình?" },
+  },
+];
+
+export const stayIntro = "Đêm đầu ngủ bên sông, đêm thứ hai lưng chừng núi Sam, đêm cuối trên núi Cấm giữa mây Thất Sơn. Mỗi đêm cao thêm một chút, xa sông thêm một chút.";
+
+export const stays = [
+  { n: "đêm 1", name: "cù lao Ông Hổ", where: "Long Xuyên, giữa sông Hậu" },
+  { n: "đêm 2", name: "Victoria Núi Sam Lodge", where: "Châu Đốc, lưng chừng núi Sam" },
+  { n: "đêm 3", name: "trên núi Cấm", where: "Tri Tôn, Thất Sơn" },
+];
+
+export const forWhom = [
+  "Cho người muốn đi chậm một chuyến, không cần biết gì về miền Tây, cũng không cần mang theo câu trả lời nào. Ở mộc, mình ở yên trong một nơi quen để lắng xuống. Còn tuần-du thì ngược lại, mình đi qua những miền đất lạ, để cái mới đánh thức sự có-mặt trong mình, rồi mỗi chiều ngồi lại cho những gì đã thấy được lắng thật lắng.",
+  "Cả chuyến ăn chay, đi nhóm nhỏ, có một xe riêng cùng đi từ Sài Gòn và đưa về tận nơi.",
+];
+
+export const faqs = [
+  { q: "Thời gian và chi phí", a: "Hành trình diễn ra vào tháng 7. Ngày khởi hành cụ thể và chi phí sẽ được cập nhật sớm trên trang này." },
+  { q: "Đi và về thế nào?", a: "Cả đoàn khởi hành từ TP.HCM lúc 4:30 sáng ngày đầu và về lại TP.HCM vào tối ngày thứ tư, khoảng 18:30 đến 20:00 tuỳ đường. Suốt chuyến đi chung một xe riêng, tài xế quen đường miền Tây." },
+  { q: "Tháng 7 ở An Giang ra sao?", a: "Đây là đầu mùa mưa và đầu mùa nước. Mưa thường đổ vào buổi chiều, nên các chuyến đi ngoài trời đều xếp vào buổi sáng. Rừng tràm lúc này đang xanh lại nhưng nước chưa ngập sâu như những tháng 9, 10, 11. Bạn nên mang áo mưa mỏng, dép đi được đường ướt và một chiếc áo khoác nhẹ cho đêm trên núi Cấm." },
+  { q: "Khi ghé làng Chăm và chùa Khmer", a: "Mình là khách của cộng đồng, nên ăn mặc kín đáo, nói khẽ, xin phép trước khi chụp ảnh. Thánh đường Mubarak chỉ vào khi được cộng đồng đón tiếp." },
+  { q: "Ăn uống", a: "Tất cả các bữa trong hành trình đều là món chay, nấu theo vị miền Tây. Nếu bạn có món cần kiêng, hãy báo trước để nhà mộc chuẩn bị." },
+];
+
+export const closing = ["Con nước rồi sẽ rút…", "thứ ở lại là một lớp đất mềm.", "Hẹn bạn tháng 7, ở đầu nguồn sông Hậu."];

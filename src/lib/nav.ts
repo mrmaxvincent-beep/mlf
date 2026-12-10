@@ -9,6 +9,7 @@ export const routes = {
   tuanDu: "/tuan-du",
   tuanDu04: "/tuan-du/04",
   tuanDu05: "/tuan-du/05",
+  tuanDu06: "/tuan-du/06",
   chuoiTuanDu: "/tuan-du/chuoi",
   tuanDuBlog: "/tuan-du/blog",
   beStill: "/be-still",

@@ -4232,3 +4232,50 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 .night-page :focus-visible {
   outline-color: var(--color-cotton);
 }
+
+/* tuần-du 06 · điệu hoà phù sa: một dòng sông chạy dọc lề trái */
+.td6-col {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 0 3rem;
+  position: relative;
+}
+.td6-dot {
+  position: absolute;
+  left: calc(-1.3rem - 5px);
+  top: 0.55rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-cotton);
+  border: 2px solid var(--color-cham-dem);
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .td6-col { padding-left: 2.6rem; }
+  .td6-dot { left: calc(-1.5rem - 5px); }
+}
+.td6-flow { animation: td6-drift 16s linear infinite; }
+@keyframes td6-drift { to { transform: translateX(-200px); } }
+@media (prefers-reduced-motion: reduce) {
+  .td6-flow { animation: none; }
+}
+.td6-sched { list-style: none; margin: 0; padding: 0.2rem 0 0.4rem; }
+.td6-sched li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--color-mist);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+.td6-sched time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--color-stone);
+  padding-top: 0.2rem;
+}

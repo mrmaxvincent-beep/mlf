@@ -18,6 +18,8 @@ export function RiverLine() {
     if (!svg || !host) return;
     const paths = Array.from(svg.querySelectorAll<SVGPathElement>("path[data-r]"));
     const main = svg.querySelector<SVGPathElement>("path[data-main]");
+    const center = svg.querySelector<SVGPathElement>("path[data-c]");
+    const dot = svg.querySelector<SVGCircleElement>("circle[data-dot]");
     if (!main) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -27,11 +29,18 @@ export function RiverLine() {
       if (!len) return;
       if (reduce.matches) {
         paths.forEach((p) => (p.style.strokeDashoffset = "0"));
+        if (dot) dot.style.opacity = "0";
         return;
       }
       const r = host.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.75 - r.top) / r.height));
       paths.forEach((el) => (el.style.strokeDashoffset = String(len * (1 - p))));
+      if (center && dot) {
+        const pt = center.getPointAtLength(len * p);
+        dot.setAttribute("cx", String(pt.x));
+        dot.setAttribute("cy", String(pt.y));
+        dot.style.opacity = p > 0.003 && p < 0.997 ? "1" : "0";
+      }
     };
 
     const draw = () => {
@@ -75,7 +84,9 @@ export function RiverLine() {
       {/* hai bờ sông bằng nét bút mực đen, thêm một nét giữa mảnh hơn */}
       <path data-r data-main fill="none" stroke="var(--color-ink)" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" opacity={0.85} transform="translate(-9 0)" />
       <path data-r fill="none" stroke="var(--color-ink)" strokeWidth={1.3} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} transform="translate(9 0)" />
-      <path data-r fill="none" stroke="var(--color-ink)" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" opacity={0.4} />
+      <path data-r data-c fill="none" stroke="var(--color-ink)" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" opacity={0.4} />
+      {/* chấm mực trôi theo mặt nước, đúng chỗ người đọc đang tới */}
+      <circle data-dot r={3.6} cx={W / 2} cy={0} fill="var(--color-cham-dem)" stroke="var(--color-ink)" strokeWidth={1} style={{ opacity: 0, transition: "opacity .3s ease" }} />
     </svg>
   );
 }

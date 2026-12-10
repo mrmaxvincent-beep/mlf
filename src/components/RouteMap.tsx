@@ -1,11 +1,16 @@
-import { Fragment } from "react";
+"use client";
+
+import { Fragment, useEffect, useRef, useState } from "react";
 
 type Stop = { name: string; note: string; day: string; km: number };
 
 const ROW = 92;
 const W = 64;
 
-/** Cung đường vẽ bằng nét bút mực: các điểm dừng nối nhau bằng một đường uốn, giữa hai điểm ghi quãng đường. */
+/**
+ * Cung đường vẽ bằng nét bút mực. Khi cuộn qua, đường được vẽ dần và từng điểm dừng
+ * sáng lên khi đi tới; những điểm chưa tới còn mờ.
+ */
 export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
   const xs = stops.map((_, i) => (i % 2 === 0 ? 18 : 46));
   const ys = stops.map((_, i) => 24 + i * ROW);
@@ -15,18 +20,62 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
     const my = (ys[i - 1] + ys[i]) / 2;
     d += ` C${xs[i - 1]} ${my} ${xs[i]} ${my} ${xs[i]} ${ys[i]}`;
   }
+
+  const box = useRef<HTMLDivElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const [lit, setLit] = useState(stops.length);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    const path = pathRef.current;
+    if (!el || !path) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = String(len);
+    setReady(true);
+
+    let raf = 0;
+    const calc = () => {
+      raf = 0;
+      if (reduce.matches) {
+        path.style.strokeDashoffset = "0";
+        setLit(stops.length);
+        return;
+      }
+      const y = window.innerHeight * 0.62 - el.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (y - ys[0]) / (ys[ys.length - 1] - ys[0])));
+      path.style.strokeDashoffset = String(len * (1 - p));
+      setLit(ys.filter((v) => v <= y).length);
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(calc);
+    };
+    calc();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      window.removeEventListener("resize", on);
+      if (raf) cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stops.length]);
+
+  const on = (i: number) => !ready || i < lit;
+
   return (
-    <div style={{ position: "relative", height: h }}>
+    <div ref={box} style={{ position: "relative", height: h }}>
       <svg aria-hidden="true" width={W} height={h} viewBox={`0 0 ${W} ${h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
-        <path d={d} fill="none" stroke="var(--color-ink)" strokeWidth={1.5} strokeLinecap="round" opacity={0.85} />
-        <path d={d} fill="none" stroke="var(--color-ink)" strokeWidth={1} strokeLinecap="round" opacity={0.35} transform="translate(5 0)" />
+        <path d={d} fill="none" stroke="var(--color-ink)" strokeWidth={1} strokeLinecap="round" opacity={0.12} />
+        <path ref={pathRef} d={d} fill="none" stroke="var(--color-ink)" strokeWidth={1.5} strokeLinecap="round" opacity={0.85} />
         {stops.map((s, i) => (
-          <circle key={i} cx={xs[i]} cy={ys[i]} r={5} fill="var(--color-cotton)" stroke="var(--color-ink)" strokeWidth={1.6} />
+          <circle key={i} cx={xs[i]} cy={ys[i]} r={on(i) ? 5.5 : 4} fill={on(i) ? "var(--color-cham-dem)" : "var(--color-cotton)"} stroke="var(--color-ink)" strokeWidth={1.6} opacity={on(i) ? 1 : 0.4} style={{ transition: "all .5s ease" }} />
         ))}
       </svg>
       {stops.map((s, i) => (
         <Fragment key={i}>
-          <div style={{ position: "absolute", left: W + 14, top: ys[i] - 14, right: 0 }}>
+          <div style={{ position: "absolute", left: W + 14, top: ys[i] - 14, right: 0, opacity: on(i) ? 1 : 0.28, transform: on(i) ? "none" : "translateX(-6px)", transition: "opacity .6s ease, transform .6s ease" }}>
             <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.25rem", lineHeight: 1.2, color: "var(--color-ink)" }}>{s.name}</span>
             <span style={{ display: "block", fontFamily: "var(--font-sans)", fontSize: "0.84rem", lineHeight: 1.5, color: "var(--color-stone)" }}>
               <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-cham-dem)", marginRight: "0.6rem" }}>{s.day}</span>
@@ -43,6 +92,8 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
                 fontSize: "0.7rem",
                 letterSpacing: "0.08em",
                 color: "var(--color-stone)",
+                opacity: i + 1 < lit || !ready ? 1 : 0,
+                transition: "opacity .6s ease",
               }}
             >
               ↓ khoảng {s.km} km
@@ -50,7 +101,7 @@ export function RouteMap({ stops, total }: { stops: Stop[]; total: number }) {
           ) : null}
         </Fragment>
       ))}
-      <span style={{ position: "absolute", left: W + 14, bottom: -34, fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-ink)" }}>
+      <span style={{ position: "absolute", left: W + 14, bottom: -34, fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-ink)", opacity: on(stops.length - 1) ? 1 : 0, transition: "opacity .6s ease" }}>
         cả chuyến khoảng {total} km
       </span>
     </div>

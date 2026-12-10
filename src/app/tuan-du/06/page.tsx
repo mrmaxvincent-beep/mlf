@@ -59,12 +59,16 @@ export default function TuanDu06Page() {
       <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(16rem, 46vw, 30rem)" }}>
         <div className="wrap" style={{ paddingTop: "6.5rem", textAlign: "center" }}>
           <Breadcrumb trail={[{ label: "tuần-du", href: routes.tuanDu }, { label: "tuần-du 06" }]} />
-          <span className="eyebrow" style={{ marginTop: "3rem" }}>{hero.number}</span>
-          <h1 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.8rem, 9vw, 4.8rem)", lineHeight: 1.05, color: "var(--color-ink)", margin: "0 0 1.4rem" }}>
+          <span className="eyebrow td6-rise" style={{ marginTop: "3rem", animationDelay: "0.1s" }}>{hero.number}</span>
+          <h1 className="td6-rise" style={{ animationDelay: "0.3s", fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(2.8rem, 9vw, 4.8rem)", lineHeight: 1.05, color: "var(--color-ink)", margin: "0 0 1.4rem" }}>
             {hero.title}
           </h1>
-          <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.5, color: "var(--color-ink)", margin: "0 0 1.6rem" }}>{hero.tagline}</p>
-          <p style={{ ...mono, margin: 0 }}>{hero.meta.join("  ·  ")}</p>
+          <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.5, color: "var(--color-ink)", margin: "0 0 1.6rem" }}>
+            {hero.tagline.split(" ").map((w, k) => (
+              <span key={k} className="td6-rise" style={{ display: "inline-block", animationDelay: `${0.8 + k * 0.28}s`, marginRight: "0.3em" }}>{w}</span>
+            ))}
+          </p>
+          <p className="td6-rise" style={{ ...mono, margin: 0, animationDelay: "2.1s" }}>{hero.meta.join("  ·  ")}</p>
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(16rem, 46vw, 30rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 92%, transparent)", maskImage: "linear-gradient(to bottom, #000 92%, transparent)" }}>
           <HeroScene />
@@ -103,7 +107,7 @@ export default function TuanDu06Page() {
         {days.map((d, i) => {
           const Art = vignettes[i];
           return (
-          <div key={d.n} id={`ngay-${i + 1}`} style={{ background: tones[i].bg, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
+          <div key={d.n} id={`ngay-${i + 1}`} style={{ background: i === 0 ? tones[i].bg : `linear-gradient(to bottom, ${tones[i - 1].bg} 0, transparent 9rem), ${tones[i].bg}`, borderTop: "1px solid var(--color-mist)", padding: "clamp(3.5rem, 8vw, 5.5rem) 0", position: "relative", overflow: "hidden" }}>
           <section className="td6-col">
             <Reveal>
               <div style={{ position: "relative" }}>

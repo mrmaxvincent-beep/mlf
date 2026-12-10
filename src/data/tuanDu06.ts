@@ -53,7 +53,7 @@ export const days: Day[] = [
     schedule: [
       ["05:00", "thuyền ra chợ nổi Long Xuyên, ăn sáng trên sông"],
       ["07:30", "thu xếp hành lý, đi Châu Đốc"],
-      ["09:30", "qua phà sang làng Chăm Châu Giang, khung dệt Châu Phong, thánh đường Mubarak nếu được đón"],
+      ["09:30", "qua phà sang làng Chăm Châu Giang, khung dệt Châu Phong, thánh đường Mubarak"],
       ["12:00", "cơm trưa, nhận phòng Victoria Núi Sam Lodge, nghỉ trưa"],
       ["15:30", "chùa Tây An, lăng Thoại Ngọc Hầu, miếu Bà Chúa Xứ"],
       ["17:30", "ngắm chiều buông từ lưng chừng núi"],

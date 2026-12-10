@@ -7,7 +7,7 @@ import { Reveal } from "@/components/Reveal";
 import { Disclosure } from "@/components/Disclosure";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { RiverLine } from "@/components/RiverLine";
-import { HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
+import { PhuSaDefs, HeroScene, VignetteRiver, VignettePlain, VignetteForest, VignetteMountain } from "@/components/PhuSaArt";
 import { routes } from "@/lib/nav";
 import { hero, loiNgo, days, stayIntro, stays, forWhom, faqs, closing } from "@/data/tuanDu06";
 
@@ -38,10 +38,11 @@ const body: React.CSSProperties = {
 export default function TuanDu06Page() {
   return (
     <>
+      <PhuSaDefs />
       <Header />
 
       {/* ============ HERO ============ */}
-      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(15rem, 38vw, 24rem)" }}>
+      <div style={{ position: "relative", overflow: "hidden", paddingBottom: "clamp(16rem, 46vw, 30rem)" }}>
         <div className="wrap" style={{ paddingTop: "6.5rem", textAlign: "center" }}>
           <Breadcrumb trail={[{ label: "tuần-du", href: routes.tuanDu }, { label: "tuần-du 06" }]} />
           <span className="eyebrow" style={{ marginTop: "3rem" }}>{hero.number}</span>
@@ -51,7 +52,7 @@ export default function TuanDu06Page() {
           <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.2rem", lineHeight: 1.5, color: "var(--color-ink)", margin: "0 0 1.6rem" }}>{hero.tagline}</p>
           <p style={{ ...mono, margin: 0 }}>{hero.meta.join("  ·  ")}</p>
         </div>
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(15rem, 38vw, 24rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent)", maskImage: "linear-gradient(to bottom, #000 78%, transparent)" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "clamp(16rem, 46vw, 30rem)", pointerEvents: "none", WebkitMaskImage: "linear-gradient(to bottom, #000 92%, transparent)", maskImage: "linear-gradient(to bottom, #000 92%, transparent)" }}>
           <HeroScene />
         </div>
       </div>

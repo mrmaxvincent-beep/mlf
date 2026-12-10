@@ -4288,7 +4288,8 @@ body.l27-page footer { border-top-color: rgba(43, 37, 34, 0.1) !important; }
 
 .td6-rflow { stroke-dasharray: 16 22; animation: td6-rdash 5s linear infinite; }
 @keyframes td6-rdash { to { stroke-dashoffset: -76; } }
-@media (prefers-reduced-motion: reduce) { .td6-rflow { animation: none; } }
+@keyframes td6-rdash2 { to { stroke-dashoffset: -520; } }
+@media (prefers-reduced-motion: reduce) { .td6-rflow, svg path[data-f] { animation: none !important; } }
 
 /* ---------- tuần-du 06: cảm giác khi chạm, chuyển động và vật liệu ---------- */
 /* phản hồi ngay lúc nhấn, không chờ nhả tay */

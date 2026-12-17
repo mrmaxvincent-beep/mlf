@@ -13,7 +13,7 @@ import { LazyYoutubeEmbed } from "@/components/LazyYoutubeEmbed";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { Motif } from "@/components/Motif";
 import { routes } from "@/lib/nav";
-import { needPairs, yogaList, therapyList, gth, changList, scheduleRows, newcomerList, safetyGroups, gearList, ptIssues, testimonials } from "@/data/thinhKhong";
+import { needPairs, yogaList, therapyList, gth, changList, scheduleRows, newcomerList, safetyGroups, gearList, ptIssues, testimonials, appIntro, appFeatures, appDay, appPrinciples } from "@/data/thinhKhong";
 
 export const metadata: Metadata = {
   title: "thuận dưỡng · yoga dưỡng sinh & phục hồi",
@@ -200,6 +200,76 @@ export default function ThuanDuongPage() {
       <div className="wrap" style={{ marginBottom: "5rem" }}>
         <ChangTabs chang={changList} />
       </div>
+
+      <div className="wrap" style={{ marginBottom: "1.2rem" }}>
+        <span className="eyebrow" style={{ color: "var(--color-ink)" }}>app thuận-dưỡng · dành riêng cho học viên</span>
+      </div>
+      <Reveal className="wrap" style={{ marginBottom: "2.5rem", maxWidth: "56ch" }}>
+        <h2 style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(1.7rem, 5vw, 2.3rem)", lineHeight: 1.2, color: "var(--color-ink)", margin: "0 0 1.2rem" }}>
+          tập một mình, vẫn không đi một mình
+        </h2>
+        {appIntro.map((t) => (
+          <p key={t} style={{ fontFamily: "var(--font-sans)", fontSize: "1.05rem", lineHeight: 1.85, color: "var(--color-ink)", margin: "0 0 0.9rem" }}>{t}</p>
+        ))}
+      </Reveal>
+      <RevealStagger className="wrap" style={{ marginBottom: "3rem", maxWidth: "56ch" }}>
+        {appFeatures.map((f) => (
+          <Disclosure
+            key={f.n}
+            trigger={
+              <span style={{ fontFamily: "var(--font-sans)", fontWeight: 500, fontSize: "1.05rem", color: "var(--color-ink)" }}>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.08em", color: "var(--color-stone)", marginRight: "0.8rem" }}>0{f.n}</span>
+                {f.title}
+              </span>
+            }
+          >
+            <p style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", lineHeight: 1.8, color: "var(--color-ink)", margin: "0 0 0.8rem" }}>{f.intro}</p>
+            {f.points.map((p) => (
+              <div key={p} className="li-item">
+                <span className="li-mark">·</span>
+                <span>{p}</span>
+              </div>
+            ))}
+            <p style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "0.95rem", lineHeight: 1.6, color: "var(--color-ink)", margin: "0.8rem 0 0" }}>{f.close}</p>
+          </Disclosure>
+        ))}
+      </RevealStagger>
+
+      <div className="wrap" style={{ marginBottom: "1.2rem" }}>
+        <span className="eyebrow" style={{ color: "var(--color-ink)" }}>một ngày với app</span>
+      </div>
+      <RevealStagger className="wrap" style={{ marginBottom: "3rem", maxWidth: "56ch" }}>
+        {appDay.map((d) => (
+          <div key={d.time} style={{ display: "grid", gridTemplateColumns: "7rem 1fr", gap: "1rem", alignItems: "baseline", padding: "0.7rem 0", borderBottom: "1px dashed var(--color-mist)" }}>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-cham-dem)" }}>{d.time}</span>
+            <span style={{ fontFamily: "var(--font-sans)", fontSize: "0.95rem", lineHeight: 1.7, color: "var(--color-ink)" }}>{d.text}</span>
+          </div>
+        ))}
+      </RevealStagger>
+
+      <div className="wrap" style={{ marginBottom: "1.2rem" }}>
+        <span className="eyebrow" style={{ color: "var(--color-ink)" }}>nguyên tắc của app</span>
+      </div>
+      <Reveal className="wrap" style={{ marginBottom: "3rem", maxWidth: "56ch" }}>
+        {appPrinciples.map((p) => (
+          <div key={p} className="li-item">
+            <span className="li-mark">·</span>
+            <span>{p}</span>
+          </div>
+        ))}
+      </Reveal>
+
+      <Reveal className="wrap" style={{ marginBottom: "5rem", maxWidth: "56ch" }}>
+        <div style={{ border: "1px solid var(--color-mist)", padding: "1.8rem 1.6rem" }}>
+          <span style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--color-stone)", marginBottom: "0.7rem" }}>ai dùng được app</span>
+          <p style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", lineHeight: 1.85, color: "var(--color-ink)", margin: "0 0 0.9rem" }}>
+            App chỉ dành cho học viên thuận dưỡng đang theo lớp cộng đồng hoặc lớp cá nhân hoá (PT). Nếu bạn là học viên và chưa có quyền vào app, hãy nhắn Thuận để được hướng dẫn.
+          </p>
+          <a className="mono-link tap" href="tel:0988039296" style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.06em", color: "var(--color-ink)" }}>
+            098 803 92 96 · zalo/sms/call
+          </a>
+        </div>
+      </Reveal>
 
       <div className="wrap" style={{ marginBottom: "5rem" }}>
         <span className="eyebrow" style={{ marginBottom: "1.5rem", color: "var(--color-ink)" }}>

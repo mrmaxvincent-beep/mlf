@@ -75,9 +75,9 @@ export default function TuanDuPage() {
         </div>
         <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "1.5rem", background: "rgba(20, 18, 15, 0.32)", padding: "1.5rem" }}>
           <span style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontWeight: 300, fontSize: "clamp(1.5rem, 3.5vw, 2.2rem)", color: "#fff", textAlign: "center" }}>
-            tuần-du tới · 05 · chuông vọng đôi bờ
+            tuần-du tới · 06 · điệu hoà phù sa
           </span>
-          <Link href={routes.tuanDu05} className="cta-btn cta-btn--solid">
+          <Link href={routes.tuanDu06} className="cta-btn cta-btn--solid">
             khám phá <span className="ar">→</span>
           </Link>
         </div>
@@ -93,7 +93,8 @@ export default function TuanDuPage() {
               { n: "02", tier: "past" as const },
               { n: "03", tier: "past" as const },
               { n: "04", tier: "past" as const },
-              { n: "05", tier: "next" as const, href: routes.tuanDu05, status: "đã mở đăng ký" },
+              { n: "05", tier: "current" as const, href: routes.tuanDu05, status: "hết chỗ" },
+              { n: "06", tier: "next" as const, href: routes.tuanDu06, status: "đang cập nhật" },
             ] as { n: string; tier: "past" | "current" | "next"; href?: string; status?: string; hoverText?: string }[]
           ).map((t) => {
             const dotSize = t.tier === "next" ? 10 : t.tier === "current" ? 8 : 6;
@@ -399,8 +400,8 @@ export default function TuanDuPage() {
           mỗi chuyến tuần-du chỉ có một ít chỗ, vì một nhóm nhỏ mới đủ để mỗi người thực sự được nghe thấy.
         </p>
         <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <Link href={routes.tuanDu05} className="cta-btn cta-btn--solid">
-            xem tuần-du 05 <span className="ar">→</span>
+          <Link href={routes.tuanDu06} className="cta-btn cta-btn--solid">
+            xem tuần-du 06 <span className="ar">→</span>
           </Link>
         </div>
       </div>

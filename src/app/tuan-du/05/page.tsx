@@ -9,7 +9,6 @@ import { Motif } from "@/components/Motif";
 import { DayItinerary } from "@/components/DayItinerary";
 import { Accordion } from "@/components/Accordion";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { RegistrationLink } from "@/components/RegistrationLink";
 import { routes } from "@/lib/nav";
 import {
   heroMeta,
@@ -505,11 +504,9 @@ export default function TuanDu05Page() {
         </h2>
         <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.1em", color: "var(--color-stone)", margin: "0 0 2rem" }}>26.03 – 30.03.2027</p>
         <div style={{ display: "flex", justifyContent: "center", gap: "1rem", flexWrap: "wrap" }}>
-          <RegistrationLink href="https://forms.gle/fBbYr3dUDHqZkh9bA" programName="tuần-du 05 · chuông vọng đôi bờ" className="cta-btn cta-btn--solid">
-            đăng ký tuần-du 05 <span className="ar">→</span>
-          </RegistrationLink>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.78rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--color-cham-dem)", padding: "0.9rem 1.6rem", border: "1px solid var(--color-cham-dem)" }}>tuần-du 05 đã hết chỗ</span>
         </div>
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.08em", color: "var(--color-stone)", margin: "1rem 0 0" }}>hạn chót đăng ký: 26.02.2027</p>
+        <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.08em", color: "var(--color-stone)", margin: "1rem 0 0" }}>cảm ơn những người đã đăng ký</p>
       </div>
 
       <div className="wrap" style={{ marginBottom: "3rem", textAlign: "center" }}>

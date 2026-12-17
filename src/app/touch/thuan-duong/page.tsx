@@ -9,6 +9,7 @@ import { ChangTabs } from "@/components/ChangTabs";
 import { InfoTabs } from "@/components/InfoTabs";
 import { Disclosure } from "@/components/Disclosure";
 import { DayCard } from "@/components/DayCard";
+import { DayPhotos } from "@/components/DayPhotos";
 import { LazyYoutubeEmbed } from "@/components/LazyYoutubeEmbed";
 import { RegistrationLink } from "@/components/RegistrationLink";
 import { Motif } from "@/components/Motif";
@@ -217,19 +218,17 @@ export default function ThuanDuongPage() {
           </p>
         </div>
       </Reveal>
-      <div className="wrap" style={{ marginTop: "-3.2rem", marginBottom: "5rem", maxWidth: "56ch" }}>
-        <div style={{ display: "flex", gap: "0.7rem", overflowX: "auto", paddingBottom: "0.4rem" }}>
-          {[
-            { src: "/assets/app-thuanduong-1-hom-nay.webp", cap: "hôm nay" },
-            { src: "/assets/app-thuanduong-2-tho.webp", cap: "thở" },
-            { src: "/assets/app-thuanduong-4-lop.webp", cap: "lớp" },
-            { src: "/assets/app-thuanduong-5-bai-tho.webp", cap: "bài thở" },
-          ].map((p) => (
-            <figure key={p.src} style={{ flex: "0 0 9.6rem", margin: 0 }}>
-              <ImagePlaceholder label={"ảnh · app thuận-dưỡng · " + p.cap} aspectRatio="780/1688" src={p.src} alt={"app thuận-dưỡng, màn hình " + p.cap} style={{ width: "100%", height: "auto", borderRadius: "0.9rem", overflow: "hidden", border: "1px solid var(--color-mist)" }} />
-              <figcaption style={{ fontFamily: "var(--font-mono)", fontSize: "0.64rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--color-stone)", textAlign: "center", marginTop: "0.5rem" }}>{p.cap}</figcaption>
-            </figure>
-          ))}
+      <div className="wrap" style={{ marginTop: "-3rem", marginBottom: "5rem", maxWidth: "56ch" }}>
+        <div style={{ maxWidth: "17rem", margin: "0 auto" }}>
+          <DayPhotos
+            ratio="780 / 1688"
+            photos={[
+              { src: "/assets/app-thuanduong-1-hom-nay.webp", alt: "app thuận-dưỡng, màn hình hôm nay", caption: "hôm nay" },
+              { src: "/assets/app-thuanduong-2-tho.webp", alt: "app thuận-dưỡng, màn hình thở", caption: "thở" },
+              { src: "/assets/app-thuanduong-4-lop.webp", alt: "app thuận-dưỡng, màn hình lớp", caption: "lớp" },
+              { src: "/assets/app-thuanduong-5-bai-tho.webp", alt: "app thuận-dưỡng, màn hình bài thở", caption: "bài thở" },
+            ]}
+          />
         </div>
       </div>
 

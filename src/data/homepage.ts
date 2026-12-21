@@ -41,22 +41,22 @@ export const entries = [
 
 export const fallbackUpcoming = [
   {
-    when: "THÁNG 9",
-    name: "ngày-hiền",
-    desc: "ba ngày trú lại giữa rừng và đất trời Măng Đen.",
-    href: routes.ngayHien,
+    when: "THÁNG 03.2027",
+    name: "im lặng chữ nghĩa",
+    desc: "lớp học viết online tại be-still",
+    href: routes.imLangChuNghia,
   },
   {
-    when: "THÁNG 10",
-    name: "tuần-du · miền Trung",
-    desc: "một chuyến đi chậm rãi, nhìn đời sống mình từ một nhịp khác.",
+    when: "THÁNG 03.2027",
+    name: "retreat hàm-dưỡng",
+    desc: "retreat mùa xuân",
+    href: routes.retreatHamDuong,
+  },
+  {
+    when: "THÁNG 07.2027",
+    name: "tuần-du 06",
+    desc: "điệu hòa phù sa",
     href: routes.tuanDu,
-  },
-  {
-    when: "THÁNG 11",
-    name: "be-still",
-    desc: "một khoá làm việc sâu với tâm, cho ai đang ở ngã rẽ.",
-    href: routes.beStill,
   },
 ];
 

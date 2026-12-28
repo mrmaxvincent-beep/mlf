@@ -21,6 +21,8 @@ export const closures: Closure[] = [
   { label: "nghỉ Tết", title: "nhà mộc nghỉ Tết Bính Ngọ", note: "25 tháng chạp – mùng 9 tháng giêng", start: "2026-02-12", end: "2026-02-25" },
   { label: "nghỉ Tết", title: "nhà mộc nghỉ Tết Đinh Mùi", note: "25 tháng chạp – mùng 9 tháng giêng", start: "2027-02-01", end: "2027-02-14" },
   { label: "nghỉ an cư", title: "nhà mộc nghỉ an cư", note: "nghỉ trọn tháng 10", start: "2027-10-01", end: "2027-10-31" },
+  { label: "nghỉ Tết", title: "nhà mộc nghỉ Tết Mậu Thân", note: "25 tháng chạp – mùng 9 tháng giêng", start: "2028-01-21", end: "2028-02-03" },
+  { label: "nghỉ an cư", title: "nhà mộc nghỉ an cư", note: "nghỉ trọn tháng 10", start: "2028-10-01", end: "2028-10-31" },
 ];
 
 /** Nhóm hàng trên dải năm, theo đúng các nhóm trên menu của site. */
@@ -94,6 +96,20 @@ export const events: CalEvent[] = [
   { program: "nhat-hien", title: "trung ngươn", start: "2027-08-01", end: "2027-10-31" },
   { program: "nhat-hien", title: "hạ ngươn", start: "2027-11-01", end: "2028-01-31" },
   { program: "nhat-hien", title: "hoàn ngươn", start: "2028-02-01", end: "2028-04-30" },
+
+  // 2028: các mục lặp theo quy luật, những sự kiện chưa có ngày sẽ bổ sung sau
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-01-02" },
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-03-05" },
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-05-07" },
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-07-02" },
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-09-03" },
+  { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2028-11-05" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 01", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-01-01" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 03", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-03-01" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 05", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-05-01" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 07", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-07-01" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 09", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-09-01" },
+  { program: "podcast", title: "podcast ở-yên · tập tháng 11", note: "phát hành ngày 1 · hai tháng một tập", start: "2028-11-01" },
 
   // lớp học viết im lặng chữ nghĩa 2027
   { program: "be-still", title: "lớp học viết khóa 4", note: "online", start: "2027-03-06", end: "2027-04-06", href: routes.imLangChuNghia },

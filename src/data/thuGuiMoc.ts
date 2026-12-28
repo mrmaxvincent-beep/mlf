@@ -1308,4 +1308,22 @@ export const entries: Entry[] = [
       p("— Thủy"),
     ],
   },
+  {
+    no: 64,
+    date: "26.12.2026",
+    name: "THNT",
+    role: "retreat 88 · sao bên đồi thông",
+    blocks: [
+      p("Quay lại nơi đây lần thứ 5."),
+      p("3 năm trước lần đầu tới đây."),
+      p("Lần này có lẽ là lần cuối gặp mlf ở Măng Đen. Chắc sẽ nhớ căn nhà gỗ này lắm! Mỗi góc nơi đây đều rất nhẹ nhàng, đáng yêu như các chủ nhân của nó!"),
+      p("Tiếng chuông gió chắc sẽ còn ngân nga lâu trong ký ức của chị. Căn bếp ấm áp của Vũ sẽ còn được lưu giữ cùng những hình ảnh bữa ăn đẹp không tưởng với mùi vị thức ăn khó tìm thấy ở nơi khác!"),
+      p("Biết là ở nơi mới sẽ vẫn còn gặp được các em, sẽ có những cái mới hơn - và có lẽ sẽ tốt đẹp hơn đang chờ đón các em, vậy mà sao cứ luyến tiếc nơi này!"),
+      p("3 năm trước tới đây một mình, thấy mọi sự đều chông chênh, với niềm tin đổ vỡ…"),
+      p("3 năm sau tới đây, thấy mọi sự nhẹ nhàng hơn, không để bất cứ điều gì có thể kiểm soát cảm xúc - niềm vui nỗi buồn của mình nữa…"),
+      p("Câu hỏi của Tâm về ĐƯỢC & MẤT của năm qua làm chị hơi giật mình! Và rất cảm ơn chuyến đi cuối năm giúp mình nhìn lại năm qua, nghĩ về tương lai gần & xa…"),
+      p("Và dù được gì hay đã mất gì, thì chị vẫn biết chị luôn có một nơi để tới, trải qua những ngày thong dong - nhàn nhã cùng với 3 bạn nhỏ TÂM - VŨ - THUẬN như chị đã từng được…"),
+      p("♡ – THNT – :)"),
+    ],
+  },
 ];

@@ -98,6 +98,12 @@ export const events: CalEvent[] = [
   { program: "nhat-hien", title: "hoàn ngươn", start: "2028-02-01", end: "2028-04-30" },
 
   // 2028: các mục lặp theo quy luật, những sự kiện chưa có ngày sẽ bổ sung sau
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 1", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-02-09" },
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 3", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-04-09" },
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 5", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-06-07" },
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 7", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-08-05" },
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 9", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-11-01" },
+  { program: "trang-yen", title: "trăng-yên · rằm tháng 11", note: "2 tháng một lần · 18:00 – 21:00 · vườn mlf Huế", start: "2028-12-30" },
   { program: "an-pham", title: "lịch tea·mind 2029", note: "chén trà tâm", month: "2028-11" },
   { program: "ham-duong", title: "retreat mùa xuân", note: "ngày cụ thể sẽ cập nhật", month: "2028-03" },
   { program: "ham-duong", title: "retreat mùa hạ", note: "ngày cụ thể sẽ cập nhật", month: "2028-06" },

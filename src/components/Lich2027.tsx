@@ -2,11 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { Reveal } from "@/components/Reveal";
-import { RegistrationLink } from "@/components/RegistrationLink";
 import { fontHand } from "@/lib/fontHand";
 import { theme2027, bridge, concept2027, stages2027, look2027, back2027, type Month2027 } from "@/data/teaMindLich2027";
 
-const ORDER_FORM = "https://forms.gle/Mkn4fEbdLGtj1hQD6";
 const months: Month2027[] = stages2027.flatMap((st) => st.months);
 const noSave = (e: MouseEvent) => e.preventDefault();
 
@@ -52,9 +50,9 @@ function MonthVisual({ m, small = false }: { m: Month2027; small?: boolean }) {
 
 function OrderButton({ big = false }: { big?: boolean }) {
   return (
-    <RegistrationLink href={ORDER_FORM} programName="tea.mind calendar 2027" className={big ? "l27-order l27-order--big" : "l27-order"}>
-      đặt hàng <span aria-hidden="true">→</span>
-    </RegistrationLink>
+    <span className={big ? "l27-order l27-order--big l27-order--off" : "l27-order l27-order--off"} aria-disabled="true">
+      đã hết lịch 2027
+    </span>
   );
 }
 
@@ -251,10 +249,10 @@ export function Lich2027({ specs }: { specs: Spec[] }) {
       </section>
 
       <div className={`l27-bar${showBar ? " is-on" : ""}`} aria-hidden={!showBar}>
-        <span>lịch tea.mind 2027 · 150.000đ</span>
-        <RegistrationLink href={ORDER_FORM} programName="tea.mind calendar 2027" className="l27-order">
-          đặt hàng
-        </RegistrationLink>
+        <span>lịch tea.mind 2027</span>
+        <span className="l27-order l27-order--off" aria-disabled="true">
+          đã hết
+        </span>
       </div>
     </div>
   );

@@ -4087,6 +4087,7 @@ details[open] > summary .acc-icon {
 
 .l27-order { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; padding: 0.75rem 1.5rem; border-radius: 999px; background: var(--l27-plum); color: #fff; font-family: var(--font-sans); font-size: 0.95rem; letter-spacing: 0.02em; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .l27-order:hover { color: #fff; transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(138, 31, 60, 0.7); }
+.l27-order--off { background: #b9aeb2; color: #fff; cursor: default; pointer-events: none; box-shadow: none; }
 .l27-order--big { font-size: 1.05rem; padding: 0.95rem 2.2rem; }
 
 /* 1 · mở đầu */

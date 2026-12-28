@@ -82,7 +82,6 @@ export const events: CalEvent[] = [
   { program: "cong-dong", title: "online meet-up cộng đồng ở-yên", note: "2 tháng một lần · chủ nhật đầu tháng · 20:00 – 21:30", start: "2027-11-07" },
 
   // podcast ở-yên: ngày 1, hai tháng một tập, từ 01.01.2027
-  { program: "podcast", title: "podcast ở-yên · tập tháng 01", note: "phát hành ngày 1 · hai tháng một tập", start: "2027-01-01" },
   { program: "podcast", title: "podcast ở-yên · tập tháng 03", note: "phát hành ngày 1 · hai tháng một tập", start: "2027-03-01" },
   { program: "podcast", title: "podcast ở-yên · tập tháng 05", note: "phát hành ngày 1 · hai tháng một tập", start: "2027-05-01" },
   { program: "podcast", title: "podcast ở-yên · tập tháng 07", note: "phát hành ngày 1 · hai tháng một tập", start: "2027-07-01" },

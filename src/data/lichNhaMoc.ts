@@ -98,6 +98,7 @@ export const events: CalEvent[] = [
   { program: "nhat-hien", title: "hoàn ngươn", start: "2028-02-01", end: "2028-04-30" },
 
   // 2028: các mục lặp theo quy luật, những sự kiện chưa có ngày sẽ bổ sung sau
+  { program: "an-pham", title: "lịch tea·mind 2029", note: "chén trà tâm", month: "2028-11" },
   { program: "ham-duong", title: "retreat mùa xuân", note: "ngày cụ thể sẽ cập nhật", month: "2028-03" },
   { program: "ham-duong", title: "retreat mùa hạ", note: "ngày cụ thể sẽ cập nhật", month: "2028-06" },
   { program: "ham-duong", title: "retreat mùa thu", note: "ngày cụ thể sẽ cập nhật", month: "2028-09" },

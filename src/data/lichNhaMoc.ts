@@ -90,11 +90,11 @@ export const events: CalEvent[] = [
   { program: "podcast", title: "podcast ở-yên · tập tháng 11", note: "phát hành ngày 1 · hai tháng một tập", start: "2027-11-01" },
 
   // nhất-hiện 2027: các giai đoạn nối tiếp nhau, vẽ thành dải có ghi tên
-  { program: "nhat-hien", title: "tuyển sinh", start: "2027-01-01", end: "2027-02-28" },
-  { program: "nhat-hien", title: "thượng ngươn", start: "2027-03-01", end: "2027-05-31" },
-  { program: "nhat-hien", title: "trung ngươn", start: "2027-06-01", end: "2027-08-31" },
-  { program: "nhat-hien", title: "hạ ngươn", start: "2027-09-01", end: "2027-11-30" },
-  { program: "nhat-hien", title: "hoàn ngươn", start: "2027-12-01", end: "2028-02-29" },
+  { program: "nhat-hien", title: "tuyển sinh", start: "2027-03-01", end: "2027-04-30" },
+  { program: "nhat-hien", title: "thượng ngươn", start: "2027-05-01", end: "2027-07-31" },
+  { program: "nhat-hien", title: "trung ngươn", start: "2027-08-01", end: "2027-10-31" },
+  { program: "nhat-hien", title: "hạ ngươn", start: "2027-11-01", end: "2028-01-31" },
+  { program: "nhat-hien", title: "hoàn ngươn", start: "2028-02-01", end: "2028-04-30" },
 
   // lớp học viết im lặng chữ nghĩa 2027
   { program: "be-still", title: "lớp học viết khóa 4", note: "online", start: "2027-03-06", end: "2027-04-06", href: routes.imLangChuNghia },

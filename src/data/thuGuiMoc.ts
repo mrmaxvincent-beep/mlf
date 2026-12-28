@@ -1292,4 +1292,20 @@ export const entries: Entry[] = [
       p("Nhà là ở bên trong, không phải năm châu bốn bể."),
     ],
   },
+  {
+    no: 63,
+    date: "6.12.2026",
+    name: "Thủy",
+    role: "Măng Đen",
+    blocks: [
+      p("Nhân duyên biết Tâm từ mấy chục năm do một lần công việc. Đứt quãng hơn mười mấy năm, cho đến cuộc gặp lại MLF ở Sài Gòn. Từ đó gắn bó coi các em như em của mình, có khi là người lắng nghe, nâng đỡ và thầy khi trò chuyện."),
+      p("Với mình từ lâu MLF như người thân và MLF ở Măng Đen là ngôi nhà thân yêu mà mình luôn nhớ và trở về. Mình đã đồng hành từ ngày đầu các em đặt chân đến Măng Đen. Đến đây không nhớ mỗi bao nhiêu lần, mình đến đây vì ở đây là một ngôi nhà đẹp giản dị, nó ấm áp dịu giữa mùa đông. Những thành viên ở đây tinh tế, ân cần. Khi đến đây mình như được ôm ấp trong vòng tay êm dịu."),
+      p("Những điều nhỏ nhất trong việc ăn, việc chơi, mình thích ăn gì, mọi người đều âm thầm chăm sóc. Lặng lẽ theo dõi hành trình của mình, nâng đỡ, hỏi thăm. Mình thật may mắn khi trong cuộc đời đã được làm chị, làm bạn của mộc."),
+      p("Vì yêu mộc, nên đã đưa rất nhiều người thân, bạn đến MLF, để mọi người được nhận sự đẹp, tình yêu và nâng đỡ của mộc. Tất cả không thể dùng ngôn từ. Chỉ biết rằng cảm ơn mộc đã hiện diện, để cuộc sống của mình biết đến, dù là những người không cùng một gia đình, nhưng nhân duyên đã cho chúng ta một sự yêu thương trìu mến."),
+      p("Trong tim mình luôn có mộc, khi vui cũng nhớ và khi buồn thì gọi cho mộc. Một sự nương tựa không dễ có trong cuộc đời."),
+      p("Yêu mộc rất nhiều"),
+      p("Ôm các em"),
+      p("— Thủy"),
+    ],
+  },
 ];

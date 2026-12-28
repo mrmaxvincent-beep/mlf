@@ -1350,4 +1350,23 @@ export const entries: Entry[] = [
       p("Slow down • Breathe • Be present • Be grateful"),
     ],
   },
+  {
+    no: 66,
+    date: "24–27.12.2026",
+    name: "Q.D",
+    role: "Măng Đen mùa Giáng Sinh 2026",
+    blocks: [
+      p("Duyên lành đưa D. đến cùng Mlf vào mùa cuối cùng tại Măng Đen."),
+      p("Cảm nhận sự tử tế, tinh tế từ ngoài cổng đi vào với các bày trí thật đẹp, giúp người đến với Mlf bình yên."),
+      p("Sự tử tế trong từng chi tiết, từng góc của ngôi nhà, đầu tiên ấn tượng là bình hoa nhẹ nhàng uyển chuyển đặt ngay phía trước nhà, đến cái bảng chào đón các chị: chị Th., chị Th., chị L., chị N., chị T., chị D., chị Th.."),
+      p("Từng bữa ăn, từng ly nước, từng bản nhạc và đặc biệt bộ phim Hành trình 100 bước chân được chọn lọc kỹ cho đoàn, thật tuyệt vời."),
+      p("Và cả những hoạt động, thật thú vị: vào vườn cam, đi phát quà, lội suối, xem thác, giúp mọi người đến gần với thiên nhiên, cảm nhận đất trời, thiên nhiên."),
+      p("Thiền trà giúp mình học được nhiều vấn đề hơn."),
+      p("Và nhiều hoạt động nối tiếp nhau."),
+      p("Cuối cùng là Chuông xoay, thật tuyệt vời."),
+      p("Cảm ơn Tâm Thuận Vũ đã cho D. và cả đoàn trải nghiệm cuộc sống tươi đẹp này, gác lại những lo toan bộn bề của phố thị."),
+      p("Mong một ngày không xa sẽ được đồng hành cùng Mlf với các hoạt động khác ở nơi mới."),
+      p("— Q.D"),
+    ],
+  },
 ];

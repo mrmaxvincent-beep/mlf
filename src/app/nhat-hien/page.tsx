@@ -84,7 +84,7 @@ export default function NhatHienPage() {
         <a className="go mono-link tap" href="https://www.bestill.life/p/phap.html" target="_blank" rel="noopener" style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-ink)" }}>
           tìm hiểu thêm về nhất-hiện <span className="ar">→</span>
         </a>
-        <span style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.06em", color: "var(--color-ink)", marginTop: "0.7rem" }}>nhat-hien.com (đang phát triển)</span>
+        <a href="https://nhat-hien.com" target="_blank" rel="noopener" className="tap" style={{ display: "block", fontFamily: "var(--font-mono)", fontSize: "0.6rem", letterSpacing: "0.06em", color: "var(--color-ink)", marginTop: "0.7rem" }}>nhat-hien.com</a>
       </div>
 
       <Footer />

@@ -1,10 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 type Event = { when: string; name: string; desc: string; href: string };
+
+/** Ảnh thẻ chọn theo tên sự kiện (bảng Supabase chưa có cột ảnh); tên lạ dùng ảnh chung. */
+const covers: [RegExp, string][] = [
+  [/chữ nghĩa|be-still/i, "/assets/imlangchunghia.webp"],
+  [/hàm-dưỡng/i, "/assets/ngayhien_hamduong_2.webp"],
+  [/tuần-du/i, "/assets/tuandu02.webp"],
+];
+const coverOf = (name: string) => covers.find(([re]) => re.test(name))?.[1] ?? "/assets/home_split.webp";
 
 /** Homepage "sắp diễn ra" grid — reads `upcoming_events` top-3 by sort_order, live via
  * Realtime, falling back to the static list until Supabase is configured (see .env.local.example). */
@@ -37,32 +46,15 @@ export function UpcomingEvents({ fallback }: { fallback: Event[] }) {
   }, []);
 
   return (
-    <div
-      className="upcoming-grid wrap"
-      style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}
-    >
-      {events.map((u, i) => (
-        <Link
-          key={u.href}
-          href={u.href}
-          className="go"
-          style={{
-            display: "block",
-            padding: "1.5rem 1.5rem",
-            minWidth: 0,
-            overflowWrap: "break-word",
-            borderRight: i < 2 ? "1px solid var(--color-mist)" : "none",
-          }}
-        >
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.12em", color: "var(--color-stone)", display: "block", marginBottom: "0.75rem" }}>
-            {u.when}
+    <div className="wrap ue-grid">
+      {events.map((u) => (
+        <Link key={u.name} href={u.href} className="ue-card go">
+          <span className="ue-img">
+            <Image src={coverOf(u.name)} alt="" fill sizes="(max-width: 700px) 100vw, 260px" style={{ objectFit: "cover" }} />
           </span>
-          <span style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginBottom: "0.5rem" }}>
-            <span className="nm" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic", fontSize: "1.3rem", color: "var(--color-ink)" }}>
-              {u.name}
-            </span>
-          </span>
-          <span style={{ fontSize: "0.8rem", color: "var(--color-ink)", lineHeight: 1.55, display: "block" }}>{u.desc}</span>
+          <span className="ue-when">{u.when}</span>
+          <span className="ue-name nm">{u.name}</span>
+          <span className="ue-desc">{u.desc}</span>
         </Link>
       ))}
     </div>

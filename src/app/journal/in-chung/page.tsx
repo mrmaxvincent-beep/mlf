@@ -36,8 +36,8 @@ const specs = [
 ];
 
 const flow = [
-  { when: "đến 01.01.2027", text: "Bạn đăng ký số lượng muốn đặt. Lúc này chưa cần thanh toán." },
-  { when: "02.01.2027", text: "mlf xác định việc có in hay không, và nếu có thì đơn giá cuối là bao nhiêu." },
+  { when: "đang mở", text: "Bạn đăng ký số lượng muốn đặt. Lúc này chưa cần thanh toán." },
+  { when: "ngày sẽ cập nhật", text: "mlf xác định việc có in hay không, và nếu có thì đơn giá cuối là bao nhiêu." },
   { when: "sau đó", text: "Bạn thanh toán 100% chi phí." },
   { when: "khi nhận hàng", text: "Chi phí vận chuyển thanh toán khi nhận hàng." },
 ];
@@ -94,8 +94,8 @@ export default function InChungPage() {
               <span className="ic-v">{tiers[tiers.length - 1].price} / quyển</span>
             </div>
             <div>
-              <span className="ic-k">hạn chót đăng ký</span>
-              <span className="ic-v">01.01.2027</span>
+              <span className="ic-k">đăng ký</span>
+              <span className="ic-v">đang mở</span>
             </div>
             <div>
               <span className="ic-k">nhận sách</span>
@@ -245,7 +245,7 @@ export default function InChungPage() {
           </div>
           <div>
             <p style={{ ...small, margin: "0 0 1.4rem" }}>
-              Hạn chót đăng ký: <b style={{ fontWeight: 600 }}>01.01.2027</b>.
+              Form đăng ký <b style={{ fontWeight: 600 }}>đang mở</b>. Ngày chốt in sẽ được cập nhật sau.
             </p>
             <JournalOrderForm />
           </div>

@@ -93,8 +93,8 @@ const labelStyle: React.CSSProperties = {
   marginBottom: "0.4rem",
 };
 
-/** Hết ngày 01.01.2027 (giờ Việt Nam) thì ngừng nhận đơn trên form. */
-const CLOSES_AT = new Date("2027-01-02T00:00:00+07:00").getTime();
+/** Form mở không ghi hạn; đổi thành false để ngừng nhận đơn. */
+const ORDERS_OPEN: boolean = true;
 
 const FALLBACK_MAIL = "mailto:hello@moclittlefarm.com?subject=" + encodeURIComponent("Đặt in mlf journal – quyển 02 Xanh lại");
 
@@ -102,10 +102,6 @@ const FALLBACK_MAIL = "mailto:hello@moclittlefarm.com?subject=" + encodeURICompo
 export function JournalOrderForm() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [qty, setQty] = useState(1);
-  const [closed, setClosed] = useState(false);
-  useEffect(() => {
-    setClosed(Date.now() >= CLOSES_AT);
-  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -141,11 +137,11 @@ export function JournalOrderForm() {
     );
   }
 
-  if (closed) {
+  if (!ORDERS_OPEN) {
     return (
       <div style={{ border: "1px solid var(--color-mist)", background: "#fff", padding: "1.8rem 1.4rem", textAlign: "center" }}>
         <p style={{ fontFamily: "var(--font-sans)", fontSize: "1rem", lineHeight: 1.8, color: "var(--color-ink)", margin: 0 }}>
-          Đợt đăng ký in chung đã kết thúc vào ngày 01.01.2027. Cảm ơn bạn đã quan tâm đến mlf journal.
+          Đợt đăng ký in chung đã kết thúc. Cảm ơn bạn đã quan tâm đến mlf journal.
         </p>
       </div>
     );
@@ -158,7 +154,7 @@ export function JournalOrderForm() {
           cảm ơn bạn đã đặt in.
         </span>
         <p style={{ fontFamily: "var(--font-sans)", fontSize: "0.98rem", lineHeight: 1.85, color: "var(--color-ink)", margin: 0 }}>
-          mlf đã nhận đơn của bạn. Ngày 02.01.2027, mlf sẽ xác định việc có in hay không và đơn giá cuối. Lúc đó mlf sẽ liên hệ qua email và số điện thoại bạn để lại để gửi hướng dẫn thanh toán 100% chi phí. Chi phí vận chuyển bạn thanh toán khi nhận hàng.
+          mlf đã nhận đơn của bạn. Khi xác định được việc có in hay không và đơn giá cuối, mlf sẽ liên hệ qua email và số điện thoại bạn để lại để gửi hướng dẫn thanh toán 100% chi phí. Chi phí vận chuyển bạn thanh toán khi nhận hàng.
         </p>
       </div>
     );
